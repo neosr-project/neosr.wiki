@@ -1,5 +1,3 @@
-# Configuration Walkthrough
-
 In this document each configuration option for `neosr` will be explained. [Templates]() can be used for convenience.
 
 ## Initial Notes
