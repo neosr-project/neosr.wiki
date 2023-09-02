@@ -1,4 +1,4 @@
-In this document each configuration option for `neosr` will be explained. [Templates]() can be used for convenience.
+In this document each configuration option for `neosr` will be explained. [Templates](https://github.com/muslll/neosr/tree/master/options) can be used for convenience.
 
 ## Initial Notes
 
@@ -49,7 +49,7 @@ python --launch slurm -opt config.yml
 
 ## Header Options
 
-In this document we will use [train_compact.yml]() as the base configuration file.
+In this document we will use [train_compact.yml](https://github.com/muslll/neosr/blob/master/options/train_compact.yml) as the base configuration file.
 
 ---
 #### `name`
@@ -166,7 +166,7 @@ dataroot_lq: '/home/user/dataset_lq.lmdb'
 
 The `meta_info` (*optional*) option is a text file describing the image file names. This is *optional*, but recommended to avoid unexpected training aborts due to dataset errors such as file name mismatches.
 
-To generate the meta_info, you can use the script [generate_meta_info.py](dataset/util/generate_meta_info.py).
+To generate the meta_info, you can use the script [generate_meta_info.py](https://github.com/muslll/neosr/tree/master/dataset/util).
 
 **Note**: If you use `create_lmdb.py` to convert all your images into an LMDB database, the `meta_info` option is not necessary, as the script will automatically generate and link it.
 
