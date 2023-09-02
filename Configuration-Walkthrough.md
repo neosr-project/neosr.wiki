@@ -319,7 +319,7 @@ If you have problems loading a pretrain and you have made sure that both your `s
 
 ```
 param_key_g: params_ema
-strict: false
+strict_load_g: false
 ```
 
 If you have a `.state` file that you want to load, comment out the `pretrain_network_*` option and use `resume_state` instead:
