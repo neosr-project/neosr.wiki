@@ -320,8 +320,6 @@ If you have problems loading a pretrain and you have made sure that both your `s
 ```
 # loading models saved by chaiNNer:
 param_key_g: ~ 
-# loading models trained with EMA:
-param_key_g: params_ema
 # loading models with different scales:
 strict_load_g: false
 ```
