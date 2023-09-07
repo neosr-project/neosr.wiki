@@ -318,7 +318,11 @@ pretrain_network_d: '/path/to/pretrain.pth'
 If you have problems loading a pretrain and you have made sure that both your `scale` and `network_g`/`network_d` parameters are the same as the pretrained model, you can try using one of the following options:
 
 ```
+# loading models saved by chaiNNer:
+param_key_g: ~ 
+# loading models trained with EMA:
 param_key_g: params_ema
+# loading models with different scales:
 strict_load_g: false
 ```
 
