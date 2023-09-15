@@ -428,17 +428,6 @@ total_iter: 500000 # end of training will be 500k iter
 ```
 
 ---
-### `ema_decay`
-
-This option uses exponential moving averaging on the model weights. This is a common technique supposed to improve generalization.
-
-```
-ema_decay: 0.999
-```
-
-**Note**: ema_decay may cause conflicts, be advised.
-
----
 ### Losses
 
 These options specify which losses to use and their respective parameters like weight.
