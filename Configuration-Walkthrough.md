@@ -432,7 +432,7 @@ total_iter: 500000 # end of training will be 500k iter
 ---
 ### Losses
 
-These options specify which losses to use and their respective parameters like weight.
+These options specify which losses to use and their respective parameters.
 
 
 ---
@@ -461,11 +461,11 @@ train:
     perceptual_opt:
         type: PerceptualLoss
         layer_weights:
-            "conv1_2": 0.1
-            "conv2_2": 0.1
-            "conv3_4": 1
-            "conv4_4": 1
-            "conv5_4": 1
+            'conv1_2': 0.1
+            'conv2_2': 0.1
+            'conv3_4': 1
+            'conv4_4': 1
+            'conv5_4': 1
         vgg_type: vgg19
         use_input_norm: true
         range_norm: false
@@ -491,12 +491,12 @@ train:
         loss_weight: 0.1
 ```
 
-Possible values for `gan_type` are: `vanilla` or `lsgan`.
+Possible values for `gan_type` are: `vanilla`, `lsgan` or `huber`.
 
 ---
 ### `color_opt`
 
-This option sets the color loss. In this loss, images are linearized from sRGB to Linear RGB and then converted to CIE XYZ. The X and Z channels (colors) are used to calculate the distance between GT and LQ.
+This option sets the color loss. In this loss, images are transformed to YUV, and only UV channels (colors) are stacked in a tensor to calculate the distance between GT and LQ.
 
 ```
 train:
@@ -534,6 +534,8 @@ train:
         type: focalfrequencyloss
         loss_weight: 1.0
 ```
+
+**Note**: Focal Frequency loss can cause instabilities, in particular at the beginning of training without a pretrained.
 
 ---
 ### `net_d_iters` and `net_d_init_iters`
