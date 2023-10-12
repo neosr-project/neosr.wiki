@@ -393,7 +393,7 @@ The above option will set [AdamW](https://pytorch.org/docs/stable/generated/torc
 ---
 ### `scheduler`
 
-This option sets the learning rate scheduler. Supported types are `MultiStepLR` and `CosineAnnealingLR`.
+This option sets the learning rate scheduler. Supported types are `MultiStepLR` and `CAWR` (CosineAnnealing with Warm Restarts) and [`OneCycleLR`](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.OneCycleLR.html).
 
 ```
 train:
