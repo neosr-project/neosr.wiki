@@ -4,6 +4,7 @@ This wiki entry details some known issues and what features are planned to be wo
 
 - On `KeyboardInterrupt`, only models are saved, but not `.state` files. Fixing this issue is not trivial and since it doesn't affect the basic function of the software it's low priority for now.
 
+- While doing inference with HAT, some images shapes lead to error
 
 # Roadmap
 
