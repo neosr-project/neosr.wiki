@@ -1,6 +1,6 @@
 ## Introduction
 
-In this tutorial we will learn how to convert models using the neosr [`convert.py`]() script.
+In this tutorial we will learn how to convert models using the neosr [`convert.py`](https://github.com/muslll/neosr/blob/master/convert.py) script.
 
 Before starting, make sure you have the [dependencies installed](https://github.com/muslll/neosr?tab=readme-ov-file#installation):
 
