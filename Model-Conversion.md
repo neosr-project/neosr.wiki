@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 In this tutorial we will learn how to convert models using the neosr [`convert.py`]() script.
 
@@ -18,7 +18,7 @@ pip install onnx onnxruntime-gpu onnxconverter-common onnxsim
 
 - Although it should be safe in most situations, conversion to fp16 doesn't guarantee total precision. 
 
-# Examples
+## Examples
 
 Basic usage example:
 
@@ -36,7 +36,7 @@ python convert.py --input omnisr.pth -net omnisr -s 2 -window 16 -fp16 --fullopt
 The example above will take model `omnisr.pth` of the network `omnisr`, which was trained with upscaling ratio of 2x and window_size 16, convert to fp32 and fp16 ONNX and then optimize using [onnxsim](https://github.com/daquexian/onnx-simplifier).
 
 
-# Options
+## Options
 
 Bellow are all options for `convert.py`:
 
@@ -52,43 +52,43 @@ This option is required for conversion.
 The `--input` argument specifies the output ONNX model. This option is required for conversion.
 
 ---
-### `-net`
+#### `-net`
 
 The `-net` argument specifies the network which the input model was trained. The network must be [supported by neosr](https://github.com/muslll/neosr?tab=readme-ov-file#supported-archs) and have the same hyper-parameters set by default in neosr.
 This option is required for conversion.
 
 ---
-### `-s`, `--scale`
+#### `-s`, `--scale`
 
 The `-s` argument specifies the upscaling ratio the input model was trained on. This value should be the same as [`scale`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#scale). Default: 4.
 
 ---
-### `-window`, `--window`
+#### `-window`, `--window`
 
 The `-window` argument specifies the `window_size` used on transformers. It must be the same as the input model. Default: 8.
 
 ---
-### `-opset`, `--opset`
+#### `-opset`, `--opset`
 
 The `-opset` argument specifies the ONNX [opset version](https://github.com/onnx/onnx/blob/main/docs/Operators.md) to use. Unless you encounter some error with default, it should not be changed. Default: 17.
 
 ---
-### `-nokey`, `--nokey`
+#### `-nokey`, `--nokey`
 
 The `-nokey` argument specifies to not use a param key when reading the input model. Unless the model was resaved on other software before, this argument should not be needed. Default: False.
 
 ---
-### `-fp16`, `--fp16`
+#### `-fp16`, `--fp16`
 
 The `-fp16` argument specifies to convert the full-precision model to half-precision. This increases inference speed. While this conversion is safe in most cases, it doesn't guarantee output identical to fp32. Default: False.
 
 ---
-### `-optimize`, `--optimize`
+#### `-optimize`, `--optimize`
 
 The `-optimize` argument specifies to optimize the fp32 model (and fp16, if set) using [ONNX Optimizer](https://github.com/onnx/optimizer) in [`EXTENDED`](https://onnxruntime.ai/docs/performance/model-optimizations/graph-optimizations.html#levels) level. This is usually a safe and relatively fast optimization.
 
 ---
-### `-fulloptimization`, `--fulloptimization`
+#### `-fulloptimization`, `--fulloptimization`
 
 The `-fulloptimization` argument speicifies to run [`onnxsim`](https://github.com/daquexian/onnx-simplifier) on the fp32 model (and fp16, if set). This is a costly operation and can take many minutes (or hours, if the network is complex).
 
