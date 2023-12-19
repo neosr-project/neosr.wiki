@@ -73,11 +73,6 @@ The `-window` argument specifies the `window_size` used on transformers. It must
 The `-opset` argument specifies the ONNX [opset version](https://github.com/onnx/onnx/blob/main/docs/Operators.md) to use. Unless you encounter some error with default, it should not be changed. *Default: 17.*
 
 ---
-#### `-nokey`, `--nokey`
-
-The `-nokey` argument specifies to not use a param key when reading the input model. Unless the model was resaved on other software before, this argument should not be needed. *Default: False.*
-
----
 #### `-fp16`, `--fp16`
 
 The `-fp16` argument specifies to convert the full-precision model to half-precision, which increases inference speed. While this conversion is safe in most cases, it doesn't guarantee outputs identical to fp32. *Default: False.*
