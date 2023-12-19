@@ -1,4 +1,5 @@
-Bellow are all arch-specific options. The values listed here are the defaults. You don't need to change any of those values and should use the default [template configuration files](https://github.com/muslll/neosr/tree/master/options), unless you have a specific user-case.
+
+Bellow are all arch-specific options. The values listed here are the defaults. **You don't need to change any of those values and should use the default [template configuration files](https://github.com/muslll/neosr/tree/master/options)**, unless you have a specific user-case.
 
 ---
 ### `compact`
@@ -46,7 +47,7 @@ network_g:
 ```
 
 ---
-### `dat`
+### `dat_small`, `dat_medium`, `dat_2`
 
 ```
 network_g:
@@ -129,11 +130,12 @@ network_g:
 ```
 
 ---
-### `edat`
+### `edat`, `edat_light`
 
 ```
 network_g:
     type: edat
+    #type: edat_light
     window_size: 8
     img_size: 64
     patch_size: 1
@@ -157,7 +159,7 @@ network_g:
 ```
 
 ---
-### `hat`
+### `hat_s`, `hat_m`, `hat_l`
 
 ```
 network_g:
@@ -189,10 +191,102 @@ network_g:
 ```
 
 ---
-### ``
+### `omnisr`
 
 ```
 network_g:
-    type: 
+    type: omnisr
+    upsampling: 4 # value required, no defaults
+    window_size: 8 # value required, no defaults
+    num_in_ch: 3
+    num_out_ch: 3
+    num_feat: 64
+    res_num: 5
+    block_num: 1
+    bias: true
+    pe: true
+    ffn_bias: true
+```
 
+---
+### `esrgan`
+
+```
+network_g:
+    type: esrgan
+    num_in_ch: 3
+    num_out_ch: 3
+    num_feat: 64
+    num_block: 23
+    num_grow_ch: 32
+```
+
+---
+### `span`
+
+```
+network_g:
+    type: span
+    num_in_ch: 3
+    num_out_ch: 3
+    feature_channels: 48
+    bias: true
+    img_range: 255
+    rgb_mean: [0.4488, 0.4371, 0.4040] 
+```
+
+---
+### `srformer_light`, `srformer_medium`
+
+```
+network_g:
+    type: srformer_light
+    #type: srformer_medium
+    window_size: 16
+    img_size: 64
+    patch_size: 1
+    in_chans: 3
+    embed_dim: 60
+    depths: [6, 6, 6, 6]
+    num_heads: [6, 6, 6, 6]
+    mlp_ratio: 2
+    qkv_bias: true
+    qk_scale: ~
+    drop_rate: 0
+    attn_drop_rate: 0
+    drop_path_rate: 0.1
+    ape: false
+    patch_norm: true
+    use_checkpoint: false
+    img_range: 1
+    upsampler: 'pixelshuffledirect'
+    resi_connection: '1conv'
+```
+
+---
+### `swinir_small`, `swinir_medium`
+
+```
+network_g:
+    type: swinir_small
+    #type: swinir_medium
+    window_size: 8
+    img_size: 32
+    patch_size: 1
+    in_chans: 3
+    embed_dim: 60
+    depths: [6, 6, 6, 6],
+    num_heads=[6, 6, 6, 6],
+    mlp_ratio: 2
+    qkv_bias: true
+    qk_scale: ~
+    drop_rate: 0
+    attn_drop_rate: 0
+    drop_path_rate: 0.1
+    ape: false
+    patch_norm: true
+    use_checkpoint: false
+    img_range: 1
+    upsampler: 'pixelshuffle'
+    resi_connection: '1conv'
 ```
