@@ -29,7 +29,7 @@ network_g:
     split_size_1: 16
     mlp_ratio: 2
     qkv_bias: true
-    qk_scale: None
+    qk_scale: ~
     img_range: 1
     resi_connection: '1conv'
 ```
@@ -61,7 +61,7 @@ network_g:
     num_heads: [2, 2, 2, 2]
     expansion_factor: 4
     qkv_bias: true
-    qk_scale: None
+    qk_scale: ~
     drop_rate: 0
     attn_drop_rate: 0
     drop_path_rate: 0.1
@@ -90,34 +90,102 @@ network_g:
 ```
 network_g:
     type: ditn 
-
+    patch_size: 8
+    inp:channels: 3
+    dim: 60
+    ITL_blocks: 4
+    SAL_blocks: 4
+    UFONE_blocks: 1
+    ffn_expansion_factor: 2
+    bias: false
+    LayerNorm_type: 'WithBias'
 ```
 
 ---
-### ``
+### `dwt`
 
 ```
 network_g:
-    type: 
-
+    type: dwt
+    window_size: 8
+    img_size: 64
+    patch_size: 1
+    in_chans: 3
+    embed_dim: 180
+    depths: [6, 6, 6, 6, 6, 6]
+    num_heads: [6, 6, 6, 6, 6, 6]
+    mlp_ratio: 2
+    qkv_bias: true
+    qk_scale: ~
+    drop_rate: 0
+    attn_drop_rate: 0
+    drop_path_rate: 0.1
+    ape: false
+    patch_norm: true,
+    use_checkpoint: false
+    img_range: 1
+    upsampler: 'pixelshuffle'
+    resi_connection: '1conv'
 ```
 
 ---
-### ``
+### `edat`
 
 ```
 network_g:
-    type: 
-
+    type: edat
+    window_size: 8
+    img_size: 64
+    patch_size: 1
+    in_chans: 3
+    embed_dim: 180
+    depths: [6, 6, 6, 6, 6, 6]
+    num_heads: [6, 6, 6, 6, 6, 6]
+    squeeze_factor: 30
+    mlp_ratio: 2
+    qkv_bias: true
+    qk_scale: None
+    drop_rate: 0
+    attn_drop_rate: 0
+    drop_path_rate: 0.1
+    ape: false
+    patch_norm: true
+    use_checkpoint: false
+    img_range: 1
+    upsampler: 'pixelshuffle'
+    resi_connection: '1conv'
 ```
 
 ---
-### ``
+### `hat`
 
 ```
 network_g:
-    type: 
-
+    type: hat_m
+    #type: hat_s
+    #type: hat_l
+    window_size: 16
+    img_size: 64
+    patch_size: 1
+    in_chans: 3
+    embed_dim: 96
+    depths: [6, 6, 6, 6]
+    num_heads: [6, 6, 6, 6]
+    compress_ratio: 3
+    squeeze_factor: 30
+    conv_scale: 0.01
+    overlap_ratio: 0.5
+    mlp_ratio: 4
+    qkv_bias: true
+    qk_scale: ~
+    drop_rate: 0
+    attn_drop_rate: 0
+    drop_path_rate: 0.1
+    ape: false
+    patch_norm: true
+    img_range: 1
+    upsampler: 'pixelshuffle'
+    resi_connection: '1conv'
 ```
 
 ---
