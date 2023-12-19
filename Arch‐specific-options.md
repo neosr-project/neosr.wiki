@@ -35,38 +35,61 @@ network_g:
 ```
 
 ---
-### ``
+### `cugan`
 
 ```
 network_g:
-    type: 
-
+    type: cugan
+    in_channels: 3
+    out_channels: 3
+    pro_mode: true
 ```
 
 ---
-### ``
+### `dat`
 
 ```
 network_g:
-    type: 
-
+    type: dat_small
+    #type: dat_medium
+    #type: dat_2
+    img_size: 64
+    in_chans: 3
+    embed_dim: 180
+    split_size: [2, 4]
+    depth: [2, 2, 2, 2]
+    num_heads: [2, 2, 2, 2]
+    expansion_factor: 4
+    qkv_bias: true
+    qk_scale: None
+    drop_rate: 0
+    attn_drop_rate: 0
+    drop_path_rate: 0.1
+    use_chk: false
+    img_range: 1
+    resi_connection: '1conv'
+    upsampler: 'pixelshuffle'
 ```
 
 ---
-### ``
+### `dctlsa`
 
 ```
 network_g:
-    type: 
-
+    type: dctlsa
+    in_nc: 3
+    out_nc: 3
+    nf: 55
+    num_modules: 6
+    num_head: 5
 ```
 
 ---
-### ``
+### `ditn`
 
 ```
 network_g:
-    type: 
+    type: ditn 
 
 ```
 
