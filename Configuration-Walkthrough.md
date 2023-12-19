@@ -10,6 +10,8 @@ In this document each configuration option for `neosr` will be explained. [Templ
 
 - Use single quotation marks (`'`)for all paths (especially if they contain spaces or special characters in it).
 
+- Sub-directories (recursive search) are not supported. All dataset images must be on the same directory that your configuration path specified.
+
 - Pay attention to indentation. The configuration is done in yaml (for now), so if the indentation is wrong, you may find problems.
 
 - **Do not** mix OTF degradations with `paired` and `default`. OTF should always be used with model `otf` and dataloader `otf`.
@@ -299,10 +301,8 @@ val:
     metrics:
         psnr:
             type: calculate_psnr
-            crop_border 4
         ssim:
             type: calculate_ssim
-            crop_border: 4
 ```
 Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, with `tensorboard` or `wandb` (see Logger options below).
 
@@ -317,14 +317,13 @@ pretrain_network_g: '/path/to/pretrain.pth'
 # Discriminator Pretrain
 pretrain_network_d: '/path/to/pretrain.pth'
 ```
-If you have problems loading a pretrain and you have made sure that both your `scale` and `network_g`/`network_d` parameters are the same as the pretrained model, you can try using one of the following options:
+
+If you want to use a pretrain that has a different upscale ratio and/or you want to load a pretrain that was trained on a slight different version of the arch, you can use the following option:
 
 ```
-# loading models saved by chaiNNer:
-param_key_g: ~ 
-# loading models with different scales:
 strict_load_g: false
 ```
+*NOTE*: unless you have a very specific need, do not change the configuration above.
 
 If you have a `.state` file that you want to load, comment out the `pretrain_network_*` option and use `resume_state` instead:
 
