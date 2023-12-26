@@ -109,7 +109,7 @@ bfloat16: true
 ---
 #### `compile`
 
-The `compile` option is experimental. This option enables pytorch's new [`torch.compile()`](https://pytorch.org/get-started/pytorch-2.0/#pytorch-2x-faster-more-pythonic-and-as-dynamic-as-ever), which can speed up training. As of this writing, pytorch 2.0.0 does not have support for `compile` using Python 3.11. Pytorch version 2.1 is expected to fix this, as well as better Windows support.
+The `compile` option is experimental. This option enables pytorch's new [`torch.compile()`](https://pytorch.org/get-started/pytorch-2.0/#pytorch-2x-faster-more-pythonic-and-as-dynamic-as-ever), which can speed up training.
 
 ```
 compile: true
@@ -120,7 +120,10 @@ compile: true
 ---
 #### `manual_seed`
 
-The `manual_seed` option enables deterministic training. If you're not doing precise comparisons, this option *should* be commented out, otherwise training performance will decrease.
+The `manual_seed` option enables [deterministic](https://pytorch.org/docs/stable/generated/torch.use_deterministic_algorithms.html) training. You should use it if your goal is to make precise tests/comparisons. It is recommended that you use manual seed values =>1024.
+
+**Important Note**: If you are not making experiments and just want to train a real-world model, leave this option commented, otherwise training performance will decrease significantly.
+
 
 ```
 manual_seed: 1024
@@ -199,7 +202,7 @@ datasets:
 ---
 #### `gt_size`
 
-The `gt_size` is one of the most important options you have to change. It sets the size that each image will be cropped before being sent to the network.
+The `gt_size` is one of the most important options you have to change. It sets the size that each image will be cropped before being sent to the network. A random area of each image is cropped at every new epoch.
 
 Notes on `gt_size`:
 - gt_size is the crop size being applied to your GT. The LQ pair will be cropped to gt_size divided by your scale ratio. For example, if you set `gt_size: 128` and `scale: 4` that means your GT will be 128px and your LQ will be 32px. This is important, because if you have a different `scale` you have to adapt your gt_size, otherwise you might run out of VRAM due to your LQ crop being bigger than before. For example, using `gt_size: 128` with `scale: 1` will lead to your LQ crop being the same as your GT, which means it will consume a great amount of VRAM.
