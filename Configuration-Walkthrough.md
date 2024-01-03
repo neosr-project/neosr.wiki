@@ -561,7 +561,7 @@ net_d_iter: 500000
 The above option will stop the discriminator at 500k iter count.
 
 ---
-### Logger
+## Logger
 
 These options describe the logger configuration.
 
