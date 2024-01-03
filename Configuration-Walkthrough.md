@@ -131,7 +131,7 @@ manual_seed: 1024
 **Note**: Using high seeds is recommended because of `torch.Generator`.
 
 ---
-### Dataset options
+## Dataset options
 
 This section describes the options within:
 
@@ -264,7 +264,7 @@ dataset_enlarge_ratio: 10
 ```
 
 ---
-### Validation
+## Validation
 
 The validation options, when enabled, will automatically run your model in a folder of images every time the `val_freq` iter is reached.
 For example:
@@ -310,7 +310,7 @@ val:
 Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, with `tensorboard` or `wandb` (see Logger options below).
 
 ---
-### `path`
+## `path`
 
 The `path` options describe the path for pretrained models or resume state.
 
@@ -335,7 +335,7 @@ resume_state: '/path/to/pretrain.state'
 ```
 
 ---
-### `network_g` and `network_d`
+## `network_g` and `network_d`
 
 These options describe which network architecture should be used. For a list of supported architectures, see the neosr [`readme.md`](readme.md).
 Unless the template files has some network parameter explicitly commented, all network parameters are set to defaults based on their research papers. This means that you don't need to manually type any parameters, just use their names. For example:
@@ -363,7 +363,7 @@ print_network: false
 ```
 
 ---
-### Train
+## Train
 
 These options describe the main training options, such as optimizers and losses.
 
