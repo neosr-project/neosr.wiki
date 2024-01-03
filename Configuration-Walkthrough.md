@@ -614,7 +614,7 @@ logger:
 The option `use_tb_logger: true` is required to use `wandb`.
 
 ---
-### Distributed Training
+## Distributed Training
 
 These options describe the distributed training configuration.
 
