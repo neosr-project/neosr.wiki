@@ -236,6 +236,17 @@ Notes on `batch_size`:
 - `batch_size` sets batches **per gpu**.
 
 ---
+#### `color: y`
+
+The `color` option specifies to convert all dataset images to grayscale. This is only useful if you're training a monochrome model, and should not be on your configuration file at all unless you want your model to generate monochrome images.
+Note: you need to change the [network options](https://github.com/muslll/neosr/wiki/Arch%E2%80%90specific-options) to match the number of channels of your dataset. If you use `color: y`, the number of input and output channels of your network should be set to `1`.
+
+```
+color: y
+```
+
+
+---
 #### `use_hflip`, `use_rot`
 
 The `use_hflip` and `use_rot` options are augmentations. It will rotate and flip images during training to increase variety. This is a standard basic augmentation that has been shown to improve models.
