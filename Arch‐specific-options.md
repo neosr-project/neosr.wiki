@@ -23,6 +23,7 @@ network_g:
 ```
 network_g:
     type: craft
+    flash_attn: true
     in_chans: 3
     img_size: 64
     window_size: 16
