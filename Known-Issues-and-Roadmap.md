@@ -2,13 +2,11 @@ This wiki entry details some known issues and what features are planned to be wo
 
 # Known Issues
 
-- Learning rate changes after starting training and some schedulers are not working properly. This is high priority fix.
+- Learning rate changes after starting training are not working as it should. While using Adan optimizer, some schedulers such as `MultiStepLR` don't work as expected. For now, `ConsideAnnealing` use is recommended for Adan.
 
 - On `KeyboardInterrupt`, only models are saved, but not `.state` files. Fixing this issue is not trivial and since it doesn't affect the basic function of the software it's low priority for now.
 
 - While doing inference with HAT and CRAFT, some images shapes lead to error
-
-- While using Adan optimizer, some schedulers such as `MultiStepLR` don't work as expected. For now, `ConsideAnnealing` use is recommended for Adan.
 
 # Roadmap
 
