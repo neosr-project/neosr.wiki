@@ -51,8 +51,6 @@ python --launch slurm -opt config.yml
 
 ## Header Options
 
-In this document we will use [train_compact.yml](https://github.com/muslll/neosr/blob/master/options/train_compact.yml) as the base configuration file.
-
 ---
 #### `name`
 
@@ -96,7 +94,8 @@ num_gpu: 1
 
 The `use_amp` option enables [Automatic Mixed Precision](https://pytorch.org/blog/accelerating-training-on-nvidia-gpus-with-pytorch-automatic-mixed-precision/) to speed up training. If you are using a GPU with tensor cores (Nvidia Turing or higher), using AMP is recommended. The `bfloat16` option sets the dtype to [BFloat16](https://en.wikipedia.org/wiki/Bfloat16_floating-point_format) instead of the default float16. Using this is recommended if your GPU has support (Nvidia Ampere or higher).
 
-*Note*: Beware AMP can cause loss of precision and **may cause instabilities**. Not all functions are yet implemented in `bfloat16`, so if you find an error while using it, update to Pytorch Nightly.
+> [!IMPORTANT]
+> Beware AMP can cause loss of precision and **may cause instabilities**. Not all functions are yet implemented in `bfloat16`, so if you find an error while using it, please update to Pytorch Nightly and report on [issue](https://github.com/muslll/neosr/issues).
 
 ```
 # Turing or above
@@ -115,14 +114,16 @@ The `compile` option is experimental. This option enables pytorch's new [`torch.
 compile: true
 ```
 
-**Note**: For now, this option won't work if you enable `ema_decay`.
+> [!NOTE]
+> For now, only linux has support for torch.compile, due to Triton not being officially supported on Windows yet.
 
 ---
 #### `manual_seed`
 
 The `manual_seed` option enables [deterministic](https://pytorch.org/docs/stable/generated/torch.use_deterministic_algorithms.html) training. You should use it if your goal is to make precise tests/comparisons. It is recommended that you use manual seed values =>1024.
 
-**Important Note**: If you are not making experiments and just want to train a real-world model, leave this option commented, otherwise training performance will decrease significantly.
+> [!IMPORTANT]
+> If you are not making experiments and just want to train a real-world model, leave this option commented, otherwise training performance will decrease significantly.
 
 
 ```
@@ -175,7 +176,8 @@ The `meta_info` (*optional*) option is a text file describing the image file nam
 
 To generate the meta_info, you can use the script [generate_meta_info.py](https://github.com/muslll/neosr/tree/master/dataset/util).
 
-**Note**: If you use `create_lmdb.py` to convert all your images into an LMDB database, the `meta_info` option is not necessary, as the script will automatically generate and link it.
+> [!NOTE]
+> If you use `create_lmdb.py` to convert all your images into an LMDB database, the `meta_info` option is not necessary, as the script will automatically generate and link it.
 
 ```
 meta_info: 'C:\meta_info.txt'
@@ -337,7 +339,9 @@ If you want to use a pretrain that has a different upscale ratio and/or you want
 ```
 strict_load_g: false
 ```
-*NOTE*: unless you have a very specific need, do not change the configuration above.
+
+> [!NOTE]
+> Unless you have a very specific need, do not change the configuration above.
 
 If you have a `.state` file that you want to load, comment out the `pretrain_network_*` option and use `resume_state` instead:
 
@@ -361,7 +365,8 @@ network_d:
 ```
 The above option will train the DAT-S generator with the U-net discriminator.
 
-**Note**: Some networks have a parameter to specify the upscaling factor. These should be set to the same value as your `scale` option.
+> [!IMPORTANT]
+> Some networks have a parameter to specify the upscaling factor. These should be set to the same value as your `scale` option.
 The name of this parameter varies for each arch (`upscale`, `upsampling`, etc). By default, it's will always be set to `4`, so if you're training a 2x model make sure this parameter is the same.
 
 ---
@@ -401,12 +406,13 @@ train:
 
 The above option will set [AdamW](https://pytorch.org/docs/stable/generated/torch.optim.AdamW.html) to a learning rate of 1e-4 (scientific notation).
 
-**Note**: The `fused: true` option can only be used with Adam and AdamW and is experimental. Some networks may not work properly when set to true.
+> [!NOTE]
+> The `fused: true` option can only be used with Adam and AdamW and is experimental. Some networks may not work properly when set to true.
 
 ---
 ### `scheduler`
 
-This option sets the learning rate scheduler. Supported types are `MultiStepLR` and `CAWR` (CosineAnnealing with Warm Restarts) and `CosineAnnealingLR`.
+This option sets the learning rate scheduler. Supported types are `MultiStepLR` and `CAWR` (CosineAnnealing with Warm Restarts) and `CosineAnnealing`.
 
 ```
 train:
@@ -417,7 +423,19 @@ train:
 ```
 
 The above option sets the MultiStepLR scheduler to reduce the learning by `gamma: 0.5` at iter counts of 60k and 120k.
-For more information, see the [pytorch documentation](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.MultiStepLR.html)
+Example using CosineAnnealing:
+
+```
+train:
+    scheduler:
+        type: cosineannealing
+        T_max: 350000
+        eta_min: !!float 4e-5
+```
+The setting above will set CosineAnnealing scheduler, reducing learning rate to `4e-5` when it reaches 350k iters.
+
+> [!NOTE]
+> For more information, see the [pytorch documentation](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.MultiStepLR.html)
 
 ---
 ### `warmup_iter`
@@ -548,7 +566,8 @@ train:
         loss_weight: 1.0
 ```
 
-**Note**: Focal Frequency loss can cause instabilities, in particular at the beginning of training without a pretrained.
+> [!CAUTION]
+> Focal Frequency loss can cause instabilities, in particular at the beginning of training without a pretrained. It is recommended you only enable it at higher iters, with lower learning rates.
 
 ---
 ### `net_d_iters` and `net_d_init_iters`
