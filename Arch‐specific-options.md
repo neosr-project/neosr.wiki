@@ -175,6 +175,18 @@ network_g:
 ```
 
 ---
+### `safmn`, `safmn_l`
+
+```
+network_g:
+    type: safmn
+    #type: safmn_l
+    dim: 36
+    n_blocks: 8
+    ffn_scale: 2.0
+```
+
+---
 ### `span`
 
 ```
@@ -184,8 +196,9 @@ network_g:
     num_out_ch: 3
     feature_channels: 48
     bias: true
-    img_range: 255
-    rgb_mean: [0.4488, 0.4371, 0.4040] 
+    norm: false
+    img_range: 255 # only applied if norm=True
+    rgb_mean: [0.4488, 0.4371, 0.4040] # only applied if norm=True
 ```
 
 ---
