@@ -162,6 +162,33 @@ network_g:
 ```
 
 ---
+### `rgt`, `rgt_s`
+
+```
+network_g:
+    type: rgt
+    #type: rgt_s
+    img_size: 64
+    in_chans: 3
+    embed_dim: 180
+    depth: [6, 6, 6, 6, 6, 6, 6, 6]
+    num_heads: [6, 6, 6, 6, 6, 6, 6, 6]
+    mlp_ratio: 2
+    qkv_bias: true
+    qk_scale: ~
+    drop_rate: 0.0
+    attn_drop_rate: 0.0
+    drop_path_rate: 0.1
+    act_layer: "nn.GELU"
+    norm_layer: "nn.LayerNorm"
+    use_chk: false
+    img_range: 1.0
+    resi_connection: "1conv"
+    split_size: [8, 32]
+    c_ratio: 0.5
+```
+
+---
 ### `esrgan`
 
 ```
