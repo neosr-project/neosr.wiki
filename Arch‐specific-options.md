@@ -2,7 +2,7 @@
 Bellow are all arch-specific options. The values listed here are the defaults. **You don't need to change any of those values and should use the default [template configuration files](https://github.com/muslll/neosr/tree/master/options)**, unless you have a specific user-case.
 
 > [!NOTE]
-> If you want to train a monochrome model, you need to switch the input and output number of channels to `1`, as well as use the [`color: y`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#color-y) option on your configuration file. Also note that some losses will not work on those conditions (such as `color_opt`) and some networks can expect more channels to work properly (such as DAT and OmniSR).
+> If you want to train a monochrome model, you need to switch the input and output number of channels to `1`, as well as use the [`color: y`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#color-y) option on your configuration file (for both dataset and the validation). This does not work with OTF, only `paired` and `single`. Also note that some losses will not work on those conditions (such as `color_opt`) and some networks can expect more channels to work properly (such as DAT and OmniSR).
 
 > [!IMPORTANT]
 > The option `flash_attn` breaks compatibility with official code. Take this into consideration in case you want to deploy your model on third-party software such as chaiNNer.
