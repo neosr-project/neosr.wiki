@@ -458,6 +458,18 @@ If you start training with a learning rate of 1e-4 using the above option, the l
 This technique is used to reduce overfitting when fine-tuning models.
 
 ---
+### `grad_clip`
+
+This option disables [Gradient Clipping](https://pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html). By default, `grad_clip` is enabled, however it can be disabled by passing False:
+
+```
+train:
+    grad_clip: false
+```
+
+Gradient Clipping provides more stable training and allows for training with higher learning rates.
+
+---
 ### `total_iter`
 
 Sets the total number of iterations for training. When the `total_iter` value is reached, the model will stop the training script and save the last models.
