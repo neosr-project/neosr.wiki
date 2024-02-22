@@ -238,6 +238,12 @@ Notes on `batch_size`:
 - `batch_size` sets batches **per gpu**.
 
 ---
+#### `accumulate`
+
+The `accumulate` option specifies the number of batches to be accumulated, also known as Gradient Accumulation.
+Using this option allows for effectively trading training speed for less vram usage. Your `batch_size` number will be multiplied by the `accumulate` value to effectively train at that resulting batch, without increasing vram use, but decreasing training speed. For example: if `batch_size` is 2 and `accumulate` is 8, your effective batch will be 16. Default: 1.
+
+---
 #### `color: y`
 
 The `color` option specifies to convert all dataset images to grayscale. This is only useful if you're training a monochrome model, and should not be on your configuration file at all unless you want your model to generate monochrome images.
