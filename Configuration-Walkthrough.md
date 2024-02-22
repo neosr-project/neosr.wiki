@@ -83,10 +83,11 @@ scale: 4
 ---
 #### `num_gpu`
 
-The `num_gpu` sets the number of GPUs. Typically, you should set it to `1` unless you're doing distributed training. For distributed training, see below.
+The `num_gpu` sets the number of GPUs. You don't have to specify this option, unless you're doing distributed training.
+Default is 'auto', which gets the number of gpus using [`torch.cuda.device_count`](https://pytorch.org/docs/stable/generated/torch.cuda.device_count.html).
 
 ```
-num_gpu: 1
+num_gpu: auto
 ```
 
 ---
