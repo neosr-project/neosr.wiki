@@ -241,7 +241,7 @@ Notes on `batch_size`:
 #### `accumulate`
 
 The `accumulate` option specifies the number of batches to be accumulated, also known as Gradient Accumulation.
-Using this option allows for effectively trading training speed for less vram usage. Your `batch_size` number will be multiplied by the `accumulate` value to effectively train at that resulting batch, without increasing vram use, but decreasing training speed. For example: if `batch_size` is 2 and `accumulate` is 8, your effective batch will be 16. Default: 1.
+Using this option allows for effectively trading training speed for less vram usage. Your `batch_size` number will be multiplied by the `accumulate` value to train at that resulting batch. For example: if `batch_size` is 2 and `accumulate` is 8, your effective batch will be 16. Default: 1.
 
 ---
 #### `color: y`
