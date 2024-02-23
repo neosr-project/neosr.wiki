@@ -519,9 +519,9 @@ Possible values for `type` are:
 
     - [`HuberLoss`](https://pytorch.org/docs/stable/generated/torch.nn.HuberLoss.html#torch.nn.HuberLoss)
 
-    - `chc`: Clipped Huber with Cosine Similarity Loss. Can improve color consistency and decrease noise. Reduction is done using Huber loss.
+    - `chc` - Clipped Huber with Cosine Similarity Loss. Can improve color consistency and decrease noise. Reduction is done using Huber loss.
 
-    - `chc_l2`: Same as `chc`, but reduction is done using MSELoss.
+    - `chc_l2` - Same as `chc`, but reduction is done using MSELoss.
 
 ---
 ### `perceptual_opt`
