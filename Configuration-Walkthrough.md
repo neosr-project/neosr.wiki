@@ -107,6 +107,15 @@ bfloat16: true
 ```
 
 ---
+#### `fast_matmul`
+
+This option specifies to use [TF32](https://blogs.nvidia.com/blog/tensorfloat-32-precision-format/) or double bfloat16 (determined by your hardware and the heuristics of [`set_float32_matmul_precision`](https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html)) in all float32 precision operations. In practice, it increases performance without affecting final results in most cases. 
+
+```
+fast_matmul: true
+```
+
+---
 #### `compile`
 
 The `compile` option is experimental. This option enables pytorch's new [`torch.compile()`](https://pytorch.org/get-started/pytorch-2.0/#pytorch-2x-faster-more-pythonic-and-as-dynamic-as-ever), which can speed up training.
@@ -546,20 +555,6 @@ train:
 
 Possible values for `gan_type` are: `vanilla`, `lsgan` or `huber`.
 
----
-### `color_opt`
-
-This option sets the color loss. In this loss, images are transformed to YUV, and only UV channels (colors) are stacked in a tensor to calculate the distance between GT and LQ.
-
-```
-train:
-    color__opt:
-        type: colorloss
-        loss_weight: 1.0
-        criterion: l1
-```
-
-Possible values for `criterion` are: `l1`, `l2` and `huber`.
 
 ---
 ### `ldl_opt`
@@ -590,6 +585,46 @@ train:
 
 > [!CAUTION]
 > Focal Frequency loss can cause instabilities, in particular at the beginning of training without a pretrained. It is recommended you only enable it at higher iters, with lower learning rates.
+
+---
+### `match_lq`
+
+This option specifies to match color and luma from your LQ images, instead of the GT images. Can increase stability if your dataset has too much variations in color/luma.
+
+```
+train:
+    match_lq: true
+```
+
+---
+### `color_opt`
+
+This option sets the color loss. In this loss, images are transformed to YCbCr, and only CbCr channels (colors) are stacked in a tensor to calculate the distance between GT and LQ.
+
+```
+train:
+    color_opt:
+        type: colorloss
+        loss_weight: 1.0
+        criterion: l1
+```
+
+Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2`.
+
+---
+### `luma_opt`
+
+This option sets the luma loss. Allows for matching the brightness of your generated images to GT or LQ (see `match_lq` option). In this loss, images have the gamma linearized, transformed from sRGB to Y from CIE XYZ (luma only), and then transformed to Y to L* (from CIE L*a*b*).
+
+```
+train:
+    luma_opt:
+        type: lumaloss
+        loss_weight: 1.0
+        criterion: l1
+```
+
+Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2`.
 
 ---
 ### `net_d_iters` and `net_d_init_iters`
