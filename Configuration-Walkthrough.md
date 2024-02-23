@@ -286,6 +286,9 @@ dataset_enlarge_ratio: 10
 ---
 ## Validation
 
+> [!WARNING]
+> Validation doesn't tile the inputs. This means if your val images have large resolution, you might run out of VRAM while validation is running. For this reason, it is **highly** recommended that you tile all your validation images to smaller resolutions (such as 256x256 or 512x512) before starting training.
+
 The validation options, when enabled, will automatically run your model in a folder of images every time the `val_freq` iter is reached.
 For example:
 
@@ -306,9 +309,6 @@ val:
 
 The above configuration will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`).
 Alternatively, you can use a paired validation set (both GT and LQ) and calculate metrics such as PSNR and SSIM:
-
-> [!WARNING]
-> Validation doesn't tile the inputs. This means if your val images have large resolution, you might run out of VRAM while validation is running. For this reason, it is **highly** recommended that you tile all your validation images to smaller resolutions (such as 256x256 or 512x512) before starting training.
 
 ```
 datasets:
