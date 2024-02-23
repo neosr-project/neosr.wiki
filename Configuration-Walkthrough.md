@@ -512,10 +512,15 @@ train:
 
 The above option sets pixel loss with L1 criteria and weight of 1.0.
 Possible values for `type` are:
+
     - `L1Loss`
+
     - `MSELoss` (also known as L2)
+
     - [`HuberLoss`](https://pytorch.org/docs/stable/generated/torch.nn.HuberLoss.html#torch.nn.HuberLoss)
+
     - `chc`: Clipped Huber with Cosine Similarity Loss. Can improve color consistency and decrease noise. Reduction is done using Huber loss.
+
     - `chc_l2`: Same as `chc`, but reduction is done using MSELoss.
 
 ---
