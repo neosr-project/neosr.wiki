@@ -96,7 +96,7 @@ num_gpu: auto
 The `use_amp` option enables [Automatic Mixed Precision](https://pytorch.org/blog/accelerating-training-on-nvidia-gpus-with-pytorch-automatic-mixed-precision/) to speed up training. If you are using a GPU with tensor cores (Nvidia Turing or higher), using AMP is recommended. The `bfloat16` option sets the dtype to [BFloat16](https://en.wikipedia.org/wiki/Bfloat16_floating-point_format) instead of the default float16. Using this is recommended if your GPU has support (Nvidia Ampere or higher).
 
 > [!IMPORTANT]
-> Beware AMP can cause loss of precision and **may cause instabilities**. Not all functions are yet implemented in `bfloat16`, so if you find an error while using it, please update to Pytorch Nightly and report on [issue](https://github.com/muslll/neosr/issues).
+> Beware AMP can cause loss of precision and **may cause instabilities**. Not all functions are yet implemented in `bfloat16`, so if you find an error while using it, please update to Pytorch Nightly and report on [issues](https://github.com/muslll/neosr/issues).
 
 ```
 # Turing or above
@@ -306,6 +306,9 @@ val:
 
 The above configuration will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`).
 Alternatively, you can use a paired validation set (both GT and LQ) and calculate metrics such as PSNR and SSIM:
+
+> [!WARNING]
+> Validation doesn't tile the inputs. This means if your val images have large resolution, you might run out of VRAM while validation is running. For this reason, it is **highly** recommended that you tile all your validation images to smaller resolutions (such as 256x256 or 512x512) before starting training.
 
 ```
 datasets:
