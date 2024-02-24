@@ -511,7 +511,7 @@ train:
 ```
 
 The above option sets pixel loss with L1 criteria and weight of 1.0.
-Possible values for `type` are: `L1Loss`, `MSELoss` (also known as L2), [`HuberLoss`](https://pytorch.org/docs/stable/generated/torch.nn.HuberLoss.html#torch.nn.HuberLoss), `chc` (Clipped Huber with Cosine Similarity Loss - can improve color consistency and decrease noise, reduction is done using Huber loss), `chc_l2` (same as `chc`, but reduction is done using MSELoss).
+Possible values for `type` are: `L1Loss`, `MSELoss` (also known as L2), [`HuberLoss`](https://pytorch.org/docs/stable/generated/torch.nn.HuberLoss.html#torch.nn.HuberLoss) and `chc` (Clipped Huber with Cosine Similarity Loss - can improve color consistency and decrease noise, reduction is done using Huber loss).
 
 ---
 ### `perceptual_opt`
@@ -536,7 +536,7 @@ train:
         criterion: l1
 ```
 
-Possible values for `criterion` are: `l1`, `l2`, `fro`, `huber`, `chc` and `chc_l2`.
+Possible values for `criterion` are: `l1`, `l2`, `fro`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
 
 ---
 ### `gan_opt`
@@ -569,7 +569,7 @@ train:
         reduction: mean
 ```
 
-Possible values for `type` are: `L1Loss`, `MSELoss`, `HuberLoss`, `chc` and `chc_l2`.
+Possible values for `type` are: `L1Loss`, `MSELoss`, `HuberLoss`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
 
 ---
 ### `ff_opt`
@@ -609,7 +609,7 @@ train:
         criterion: l1
 ```
 
-Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2`.
+Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
 
 ---
 ### `luma_opt`
@@ -624,7 +624,7 @@ train:
         criterion: l1
 ```
 
-Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2`.
+Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
 
 ---
 ### `net_d_iters` and `net_d_init_iters`
