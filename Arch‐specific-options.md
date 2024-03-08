@@ -13,6 +13,7 @@ Bellow are all arch-specific options. The values listed here are the defaults. *
 ```
 network_g:
     type: atd
+    norm=False
     img_size: 96
     patch_size: 1
     in_chans: 3
@@ -32,7 +33,6 @@ network_g:
     img_range: 1.0
     upsampler: "pixelshuffle"
     resi_connection: "1conv"
-    norm=False
 ```
 
 ---
