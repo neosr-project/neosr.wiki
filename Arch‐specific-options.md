@@ -7,6 +7,33 @@ Bellow are all arch-specific options. The values listed here are the defaults. *
 > [!IMPORTANT]
 > The option `flash_attn` breaks compatibility with official code. Take this into consideration in case you want to deploy your model on third-party software such as chaiNNer.
 
+---
+### `atd`, `atd_light`
+
+```
+network_g:
+    type: atd
+    img_size: 96
+    patch_size: 1
+    in_chans: 3
+    embed_dim: 210
+    depths: [6, 6, 6, 6, 6, 6]
+    num_heads: [6, 6, 6, 6, 6, 6]
+    window_size: 16
+    category_size: 256
+    num_tokens: 128
+    reducted_dim: 20
+    convffn_kernel_size: 5
+    mlp_ratio: 2.0
+    qkv_bias: true
+    norm_layer: 'nn.LayerNorm'
+    ape: false
+    patch_norm: true
+    img_range: 1.0
+    upsampler: "pixelshuffle"
+    resi_connection: "1conv"
+    norm=False
+```
 
 ---
 ### `compact`
