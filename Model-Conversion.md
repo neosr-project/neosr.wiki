@@ -64,6 +64,11 @@ This option is required for conversion.
 The `-s` argument specifies the upscaling ratio the input model was trained on. This value should be the same as [`scale`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#scale). *Default: 4.*
 
 ---
+#### `-no-check`, `--no-check`
+
+The `-no-check` argument skips model checking against original pytorch. Not recommended, unless absolutely needed.
+
+---
 #### `-window`, `--window`
 
 The `-window` argument specifies the `window_size` used on transformers. It must be the same as the input model. If you didn't specify the window_size while training you should not use this option. *Default: None.*
