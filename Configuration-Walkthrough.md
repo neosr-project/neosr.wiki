@@ -376,17 +376,16 @@ Unless the template files has some network parameter explicitly commented, all n
 
 ```
 network_g:
-    type: dat_s
-    upscale: 2
+    type: atd_light
 
 network_d:
-    type: unet
+    type: patchgan
 ```
-The above option will train the DAT-S generator with the U-net discriminator.
+The above option will train the ATD-light generator with the PatchGAN discriminator.
 
 > [!IMPORTANT]
 > Some networks have a parameter to specify the upscaling factor. These should be set to the same value as your `scale` option.
-The name of this parameter varies for each arch (`upscale`, `upsampling`, etc). By default, it's will always be set to `4`, so if you're training a 2x model make sure this parameter is the same.
+The name of this parameter varies for each arch (`upsampling`, `upscale`, etc), see [arch-specific options](https://github.com/muslll/neosr/wiki/Arch%E2%80%90specific-options). By default, it's will always be set to `4`, so if you're training a 2x model make sure this parameter is the same.
 
 ---
 ### `print_network`
@@ -572,7 +571,7 @@ train:
 Possible values for `type` are: `L1Loss`, `MSELoss`, `HuberLoss`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
 
 ---
-### `ff_opt`
+### `ff_opt`, `focalfrequencyloss`
 
 This option sets the [Focal-Frequency Loss](https://github.com/EndlessSora/focal-frequency-loss). See the [research paper](https://arxiv.org/abs/2012.12821) for details.
 
@@ -587,6 +586,19 @@ train:
 > Focal Frequency loss can cause instabilities, in particular at the beginning of training without a pretrained. It is recommended you only enable it at higher iters, with lower learning rates.
 
 ---
+### `gv_opt`, `gradvarloss`
+
+This option specifies to use [Gradient Variance Loss](https://github.com/lusinlu/gradient-variance-loss). See [research paper](https://arxiv.org/abs/2202.00997) for details. In practice, it may increase perceived sharpness of your model.
+
+```
+train:
+    ff_opt:
+        type: gradvarloss
+        loss_weight: 1.0
+        criterion: huber
+```
+
+---
 ### `match_lq`
 
 This option specifies to match color and luma from your LQ images, instead of the GT images. Can increase stability if your dataset has too much variations in color/luma.
@@ -597,7 +609,7 @@ train:
 ```
 
 ---
-### `color_opt`
+### `color_opt`, `colorloss`
 
 This option sets the color loss. In this loss, images are transformed to YCbCr, and only CbCr channels (colors) are stacked in a tensor to calculate the distance between GT and LQ.
 
@@ -612,7 +624,7 @@ train:
 Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
 
 ---
-### `luma_opt`
+### `luma_opt`, `lumaloss`
 
 This option sets the luma loss. Allows for matching the brightness of your generated images to GT or LQ (see `match_lq` option). In this loss, images have the gamma linearized, transformed from sRGB to Y from CIE XYZ (luma only), and then transformed to Y to L* (from CIE L*a*b*).
 
