@@ -1,4 +1,4 @@
-This page describes all losses and their options currently implemented in `neosr`.
+#This page describes all losses and their options currently implemented in `neosr`.
 
 ---
 ### `wavelet_guided`
