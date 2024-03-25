@@ -338,8 +338,11 @@ val:
             type: calculate_psnr
         ssim:
             type: calculate_ssim
+        dists:
+            type: calculate_dists
+            better: lower
 ```
-Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, with `tensorboard` or `wandb` (see Logger options below).
+Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, and/or with `tensorboard` or `wandb` (see Logger options below).
 
 ---
 ## `path`
