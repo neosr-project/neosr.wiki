@@ -235,6 +235,7 @@ network_g:
 network_g:
     type: safmn
     #type: safmn_l
+    bcie: false
     dim: 36
     n_blocks: 8
     ffn_scale: 2.0
