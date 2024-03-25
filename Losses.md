@@ -1,3 +1,4 @@
+This page describes all losses and their options currently implemented in `neosr`.
 
 ---
 ### `pixel_opt`
