@@ -1,6 +1,6 @@
-## This page describes all losses and their options currently implemented in `neosr`.
+### This page describes all losses and their options currently implemented in `neosr`.
 
----
+
 ### `wavelet_guided`
 
 The `wavelet_guided` (bool) loss enables the use of [WGSR](https://github.com/mandalinadagi/WGSR). As explained in the [paper](https://arxiv.org/abs/2402.19215), the purpose of this is to stability gan training and reduce artifacts.
