@@ -1,16 +1,28 @@
 This page describes all losses and their options currently implemented in `neosr`.
 
 ---
+### `wavelet_guided`
+
+The `wavelet_guided` (bool) loss enables the use of [WGSR](https://github.com/mandalinadagi/WGSR). As explained in the [paper](https://arxiv.org/abs/2402.19215), the purpose of this is to stability gan training and reduce artifacts.
+
+```
+train:
+  wavelet_guided: true
+```
+> [!NOTE]
+> Wavelet-Guided can only be used if at least one of the perceptual losses is enabled, and with weight =>1.0.
+
+---
 ### `pixel_opt`
 
 The `pixel_opt` option defines the pixel loss.
 
 ```
 train:
-    pixel_opt:
-        type: L1Loss
-        loss_weight: 1.0
-        reduction: mean
+  pixel_opt:
+    type: L1Loss
+    loss_weight: 1.0
+    reduction: mean
 ```
 
 The above option sets pixel loss with L1 criteria and weight of 1.0.
@@ -23,23 +35,35 @@ This option sets the perceptual loss. It uses the VGG19 network to extract featu
 
 ```
 train:
-    perceptual_opt:
-        type: PerceptualLoss
-        layer_weights:
-            'conv1_2': 0.1
-            'conv2_2': 0.1
-            'conv3_4': 1
-            'conv4_4': 1
-            'conv5_4': 1
-        vgg_type: vgg19
-        use_input_norm: true
-        range_norm: false
-        perceptual_weight: 1.0
-        style_weight: 0
-        criterion: l1
+  perceptual_opt:
+    type: PerceptualLoss
+    layer_weights:
+      'conv1_2': 0.1
+      'conv2_2': 0.1
+      'conv3_4': 1
+      'conv4_4': 1
+      'conv5_4': 1
+    vgg_type: vgg19
+    use_input_norm: true
+    range_norm: false
+    perceptual_weight: 1.0
+    style_weight: 0
+    criterion: l1
 ```
 
-Possible values for `criterion` are: `l1`, `l2`, `fro`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
+Possible values for `criterion` are: `l1`, `l2`, `fro`, `huber`, and `chc`.
+
+---
+### `dists_opt`
+
+This option enables [DISTS](https://github.com/dingkeyan93/DISTS) (vgg16) as a perceptual loss. Can be used in combination with `perceptual_opt`.
+
+```
+train:
+  dists_opt:
+    type: dists
+    loss_weight: 0.5
+```
 
 ---
 ### `gan_opt`
@@ -48,12 +72,12 @@ This option enables GAN training.
 
 ```
 train:
-    gan_opt:
-        type: GANLoss
-        gan_type: vanilla
-        real_label_val: 1.0
-        fake_label_val: 0.0
-        loss_weight: 0.1
+  gan_opt:
+    type: GANLoss
+    gan_type: vanilla
+    real_label_val: 1.0
+    fake_label_val: 0.0
+    loss_weight: 0.1
 ```
 
 Possible values for `gan_type` are: `vanilla`, `lsgan` or `huber`.
@@ -66,13 +90,13 @@ This option sets the [LDL loss](https://github.com/csjliang/LDL). See the [resea
 
 ```
 train:
-    ldl_opt:
-        type: L1Loss
-        loss_weight: 1.0
-        reduction: mean
+  ldl_opt:
+    type: L1Loss
+    loss_weight: 1.0
+    reduction: mean
 ```
 
-Possible values for `type` are: `L1Loss`, `MSELoss`, `HuberLoss`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
+Possible values for `type` are: `L1Loss`, `MSELoss`, `HuberLoss`, and `chc`.
 
 ---
 ### `ff_opt`, `focalfrequencyloss`
@@ -81,9 +105,9 @@ This option sets the [Focal-Frequency Loss](https://github.com/EndlessSora/focal
 
 ```
 train:
-    ff_opt:
-        type: focalfrequencyloss
-        loss_weight: 1.0
+  ff_opt:
+    type: focalfrequencyloss
+    loss_weight: 1.0
 ```
 
 > [!CAUTION]
@@ -96,10 +120,10 @@ This option specifies to use [Gradient Variance Loss](https://github.com/lusinlu
 
 ```
 train:
-    ff_opt:
-        type: gradvarloss
-        loss_weight: 1.0
-        criterion: huber
+  gv_opt:
+    type: gradvarloss
+    loss_weight: 1.0
+    criterion: huber
 ```
 
 ---
@@ -119,13 +143,13 @@ This option sets the color loss. In this loss, images are transformed to YCbCr, 
 
 ```
 train:
-    color_opt:
-        type: colorloss
-        loss_weight: 1.0
-        criterion: l1
+  color_opt:
+    type: colorloss
+    loss_weight: 1.0
+    criterion: l1
 ```
 
-Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
+Possible values for `criterion` are: `l1`, `l2`, `huber`, and `chc`.
 
 ---
 ### `luma_opt`, `lumaloss`
@@ -134,10 +158,10 @@ This option sets the luma loss. Allows for matching the brightness of your gener
 
 ```
 train:
-    luma_opt:
-        type: lumaloss
-        loss_weight: 1.0
-        criterion: l1
+  luma_opt:
+    type: lumaloss
+    loss_weight: 1.0
+    criterion: l1
 ```
 
-Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
+Possible values for `criterion` are: `l1`, `l2`, `huber`, and `chc`.
