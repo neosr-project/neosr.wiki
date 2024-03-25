@@ -491,154 +491,6 @@ total_iter: 500000 # end of training will be 500k iter
 ```
 
 ---
-### Losses
-
-These options specify which losses to use and their respective parameters.
-
-
----
-### `pixel_opt`
-
-The `pixel_opt` option defines the pixel loss.
-
-```
-train:
-    pixel_opt:
-        type: L1Loss
-        loss_weight: 1.0
-        reduction: mean
-```
-
-The above option sets pixel loss with L1 criteria and weight of 1.0.
-Possible values for `type` are: `L1Loss`, `MSELoss` (also known as L2), [`HuberLoss`](https://pytorch.org/docs/stable/generated/torch.nn.HuberLoss.html#torch.nn.HuberLoss) and `chc` (Clipped Huber with Cosine Similarity Loss - can improve color consistency and decrease noise, reduction is done using Huber loss).
-
----
-### `perceptual_opt`
-
-This option sets the perceptual loss. It uses the VGG19 network to extract features from images.
-
-```
-train:
-    perceptual_opt:
-        type: PerceptualLoss
-        layer_weights:
-            'conv1_2': 0.1
-            'conv2_2': 0.1
-            'conv3_4': 1
-            'conv4_4': 1
-            'conv5_4': 1
-        vgg_type: vgg19
-        use_input_norm: true
-        range_norm: false
-        perceptual_weight: 1.0
-        style_weight: 0
-        criterion: l1
-```
-
-Possible values for `criterion` are: `l1`, `l2`, `fro`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
-
----
-### `gan_opt`
-
-This option enables GAN training.
-
-```
-train:
-    gan_opt:
-        type: GANLoss
-        gan_type: vanilla
-        real_label_val: 1.0
-        fake_label_val: 0.0
-        loss_weight: 0.1
-```
-
-Possible values for `gan_type` are: `vanilla`, `lsgan` or `huber`.
-
-
----
-### `ldl_opt`
-
-This option sets the [LDL loss](https://github.com/csjliang/LDL). See the [research paper](https://arxiv.org/abs/2203.09195) for details.
-
-```
-train:
-    ldl_opt:
-        type: L1Loss
-        loss_weight: 1.0
-        reduction: mean
-```
-
-Possible values for `type` are: `L1Loss`, `MSELoss`, `HuberLoss`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
-
----
-### `ff_opt`, `focalfrequencyloss`
-
-This option sets the [Focal-Frequency Loss](https://github.com/EndlessSora/focal-frequency-loss). See the [research paper](https://arxiv.org/abs/2012.12821) for details.
-
-```
-train:
-    ff_opt:
-        type: focalfrequencyloss
-        loss_weight: 1.0
-```
-
-> [!CAUTION]
-> Focal Frequency loss can cause instabilities, in particular at the beginning of training without a pretrained. It is recommended you only enable it at higher iters, with lower learning rates.
-
----
-### `gv_opt`, `gradvarloss`
-
-This option specifies to use [Gradient Variance Loss](https://github.com/lusinlu/gradient-variance-loss). See [research paper](https://arxiv.org/abs/2202.00997) for details. In practice, it may increase perceived sharpness of your model.
-
-```
-train:
-    ff_opt:
-        type: gradvarloss
-        loss_weight: 1.0
-        criterion: huber
-```
-
----
-### `match_lq`
-
-This option specifies to match color and luma from your LQ images, instead of the GT images. Can increase stability if your dataset has too much variations in color/luma.
-
-```
-train:
-    match_lq: true
-```
-
----
-### `color_opt`, `colorloss`
-
-This option sets the color loss. In this loss, images are transformed to YCbCr, and only CbCr channels (colors) are stacked in a tensor to calculate the distance between GT and LQ.
-
-```
-train:
-    color_opt:
-        type: colorloss
-        loss_weight: 1.0
-        criterion: l1
-```
-
-Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
-
----
-### `luma_opt`, `lumaloss`
-
-This option sets the luma loss. Allows for matching the brightness of your generated images to GT or LQ (see `match_lq` option). In this loss, images have the gamma linearized, transformed from sRGB to Y from CIE XYZ (luma only), and then transformed to Y to L* (from CIE L*a*b*).
-
-```
-train:
-    luma_opt:
-        type: lumaloss
-        loss_weight: 1.0
-        criterion: l1
-```
-
-Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `chc_l2` (same as `chc` with `criterion='l2'`).
-
----
 ### `net_d_iters` and `net_d_init_iters`
 
 This option defines when to start and stop the discriminator.
@@ -658,6 +510,13 @@ net_d_iter: 500000
 ```
 
 The above option will stop the discriminator at 500k iter count.
+
+
+---
+### Losses
+
+For options on all losses, please [read the dedicated wiki page](https://github.com/muslll/neosr/wiki/Losses).
+
 
 ---
 ## Logger
