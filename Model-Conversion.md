@@ -64,6 +64,16 @@ This option is required for conversion.
 The `-s` argument specifies the upscaling ratio the input model was trained on. This value should be the same as [`scale`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#scale). *Default: 4.*
 
 ---
+#### `-static`, `--static`
+
+The `-static` argument specifies to use a static shape instead of dynamic. You must pass three separated `int` values. For example:
+
+```
+python convert.py --input model.pth -net compact -static 3 256 256 --output model.onnx
+```
+The example above will output a ONNX file with static shape of (1, 3, 256, 256).
+
+---
 #### `-no-check`, `--no-check`
 
 The `-no-check` argument skips model checking against original pytorch. Not recommended, unless absolutely needed.
