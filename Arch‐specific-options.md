@@ -13,7 +13,7 @@ Bellow are all arch-specific options. The values listed here are the defaults. *
 ```
 network_g:
     type: atd
-    norm=False
+    norm: false
     img_size: 96
     patch_size: 1
     in_chans: 3
@@ -35,6 +35,8 @@ network_g:
     resi_connection: "1conv"
 ```
 
+> [!NOTE]
+> By default, ATD is not fully compatible with original implementation. To make it compatible, use option `norm: true`.
 ---
 ### `compact`
 
@@ -69,6 +71,8 @@ network_g:
     img_range: 1
     resi_connection: '1conv'
 ```
+> [!NOTE]
+> The option `flash_attn: true` makes it incompatible with official implementation.
 
 ---
 ### `cugan`
@@ -119,6 +123,8 @@ network_g:
     num_modules: 6
     num_head: 5
 ```
+> [!NOTE]
+> Added Dropout to DCTLSA may not be compatible with official implementation.
 
 ---
 ### `ditn`
@@ -312,3 +318,6 @@ network_g:
     upsampler: 'pixelshuffle'
     resi_connection: '1conv'
 ```
+
+> [!NOTE]
+> The option `flash_attn: true` makes it incompatible with official implementation.
