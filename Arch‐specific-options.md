@@ -262,6 +262,9 @@ network_g:
     rgb_mean: [0.4488, 0.4371, 0.4040] # only applied if norm=True
 ```
 
+> [!NOTE]
+> By default, SPAN is not fully compatible with original implementation. To make it compatible, use option `norm: true`.
+
 ---
 ### `srformer_light`, `srformer_medium`
 
