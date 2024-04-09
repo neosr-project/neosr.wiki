@@ -10,7 +10,7 @@ In this document each configuration option for `neosr` will be explained. [Templ
 
 - Use single quotation marks (`'`)for all paths (especially if they contain spaces or special characters in it).
 
-- Sub-directories (recursive search) are not supported. All dataset images must be on the same directory that your configuration path specified.
+- Sub-directories are parsed by default.
 
 - Pay attention to indentation. The configuration is done in yaml (for now), so if the indentation is wrong, you may find problems.
 
@@ -470,7 +470,7 @@ train:
 
 If you start training with a learning rate of 1e-4 using the above option, the learning rate will start from 0 and increase to 1e-4 (linearly) when it reaches 10k iterations.
 
-This technique is used to reduce overfitting when fine-tuning models.
+This technique is used to reduce overfitting when fine-tuning models. The reference value is 2% the total iters you want to train your model for. If unsure, use value between `3200` and `10000`. If `-1` is specified, warmup is disabled.
 
 ---
 ### `grad_clip`
