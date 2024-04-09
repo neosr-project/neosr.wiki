@@ -29,6 +29,26 @@ The above option sets pixel loss with L1 criteria and weight of 1.0.
 Possible values for `type` are: `L1Loss`, `MSELoss` (also known as L2), [`HuberLoss`](https://pytorch.org/docs/stable/generated/torch.nn.HuberLoss.html#torch.nn.HuberLoss) and `chc` (Clipped Huber with Cosine Similarity Loss - can improve color consistency and decrease noise, reduction is done using Huber loss).
 
 ---
+### `mssim_opt`
+
+The `mssim_opt` option defines the Multi-scale [SSIM](https://en.wikipedia.org/wiki/Structural_similarity_index_measure) loss. The implementation on neosr has been adapted from ["A better pytorch-based implementation for the mean structural similarity. Differentiable simpler SSIM and MS-SSIM."](https://github.com/lartpang/mssim.pytorch), and modified to support [CosineSimilarity](https://en.wikipedia.org/wiki/Cosine_similarity) and clipping, which allows better color consistency and less noise.
+The options bellow are the defaults when calling `mssim` function by itself:
+
+```
+  mssim_opt:
+    type: mssim
+    loss_weight: 1.0
+    window_size: 11
+    sigma: 1.5
+    in_channels: 3
+    cosim: true
+    clip: true
+    cosim_lambda: 5
+    K1: 0.01
+    K2: 0.03
+```
+
+---
 ### `perceptual_opt`
 
 This option sets the perceptual loss. It uses the VGG19 network to extract features from images.
