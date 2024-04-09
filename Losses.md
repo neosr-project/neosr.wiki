@@ -11,7 +11,7 @@ train:
 ```
 > [!NOTE]
 > Wavelet-Guided can only be used if at least one of the perceptual losses is enabled, and with weight =>1.0.
-> This loss works better for finetunning than for training from scratch.
+> This loss works better for finetuning than for training from scratch.
 
 ---
 ### `pixel_opt`
@@ -148,7 +148,7 @@ train:
 ```
 
 > [!NOTE]
-> This loss works better for finetunning than for training from scratch.
+> This loss works better for finetuning than for training from scratch.
 ---
 ### `match_lq`
 
