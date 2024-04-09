@@ -275,6 +275,24 @@ use_rot: true
 ```
 
 ---
+### `augmentations`, `aug_prob`
+
+The `augmentations` and `aug_prob` specifies to use augmentations and their probability, respectively. Currently supported are [`MixUp`](https://arxiv.org/abs/1710.09412), [`CutMix`](https://arxiv.org/abs/1905.04899), [`ResizeMix`](https://arxiv.org/abs/2012.11101) and [`CutBlur`](https://github.com/clovaai/cutblur/). This option is specified as a list. Each probability value corresponds to their respective position in the `augmentation` list. For example:
+
+```
+datasets:
+  train:
+    augmentation: ['none', 'mixup', 'cutmix', 'resizemix', 'cutblur']
+    aug_prob: [0, 0.5, 0.5, 0.7, 0.7]
+```
+
+The configuration above will run all 4 augmentations, giving probability 0 to none (meaning some augmentation will always be applied), 0.5 for MixUp and CutMix (50% chance of applying), and 0.7 for ResizeMix and CutBlur (70% chance). Make sure the amount of probability values and the amount of augmentation types are the same.
+
+> [!NOTE]
+> `CutBlur` is meant to be applied to real-world SR. If applied to bicubic-only it may cause undesired effects.
+
+
+---
 ### `num_worker_per_gpu`
 
 The `num_worker_per_gpu` option is the number of threads used by the [Pytorch Dataloader](https://pytorch.org/docs/stable/data.html#torch.utils.data.DataLoader).
