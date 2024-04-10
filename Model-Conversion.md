@@ -74,7 +74,7 @@ python convert.py --input model.pth -net compact -static 3 256 256 --output mode
 The example above will output a ONNX file with static shape of (1, 3, 256, 256).
 
 ---
-#### `-no-check`, `--no-check`
+#### `-nocheck`, `--nocheck`
 
 The `-no-check` argument skips model checking against original pytorch. Not recommended, unless absolutely needed.
 
