@@ -195,7 +195,7 @@ network_g:
 ```
 
 ---
-### `realplksr`, `realplksr_s`
+### `plksr`, `plksr_tiny`
 
 ```
 network_g:
