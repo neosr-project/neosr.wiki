@@ -143,6 +143,49 @@ network_g:
     LayerNorm_type: 'WithBias'
 ```
 
+---
+### `drct`, `drct_l`, `drct_s`
+
+```
+network_g:
+    type: drct
+    #type: drct_l
+    #type: drct_s
+    img_size: 64
+    patch_size:1
+    in_chans: 3
+    embed_dim: 180
+    depths: [6, 6, 6, 6, 6, 6]
+    num_heads: [6, 6, 6, 6, 6, 6]
+    window_size: 16
+    compress_ratio: 3
+    squeeze_factor: 30
+    conv_scale: 0.01
+    overlap_ratio: 0.5
+    mlp_ratio: 2
+    qkv_bias: true
+    qk_scale: ~
+    drop_rate: 0.0
+    attn_drop_rate: 0.0
+    drop_path_rate: 0.1
+    norm_layer: "nn.LayerNorm"
+    ape: false
+    patch_norm: true
+    img_range: 1.0
+    upsampler: "pixelshuffle"
+    resi_connection: "1conv"
+    gc: 32
+```
+---
+### `efen`
+
+```
+network_g:
+    type: efen
+    channels: 48
+    num_DFEB: 8
+```
+
 
 ---
 ### `hat_s`, `hat_m`, `hat_l`
