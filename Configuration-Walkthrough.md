@@ -314,7 +314,7 @@ dataset_enlarge_ratio: 10
 ## Validation
 
 > [!WARNING]
-> Validation doesn't tile the inputs. This means if your val images have large resolution, you might run out of VRAM while validation is running. For this reason, it is **highly** recommended that you tile all your validation images to smaller resolutions (such as 256x256 or 512x512) before starting training.
+> By default. validation doesn't tile the inputs. This means if your val images have large resolution, you might run out of VRAM while validation is running. For this reason, it is recommended that you tile all your validation images to smaller resolutions (such as 256x256 or 512x512) before starting training. Alternatively, use the `tile` option as mentioned bellow.
 
 The validation options, when enabled, will automatically run your model in a folder of images every time the `val_freq` iter is reached.
 For example:
