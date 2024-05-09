@@ -195,6 +195,41 @@ network_g:
 ```
 
 ---
+### `realplksr`, `realplksr_s`
+
+```
+network_g:
+    type: plksr
+    #type: plksr_tiny
+    dim: 64
+    n_blocks: 28
+    kernel_size: 17
+    split_ratio: 0.25
+    use_ea: true
+    ccm_type: "DCCM" # 'CCM', 'ICCM', 'DCCM'
+    lk_type: "PLK" # 'PLK', 'SparsePLK', 'RectSparsePLK'
+    sparse_kernels: [5, 5, 5, 5]
+    sparse_dilations: [1, 2, 3, 4]
+    with_idt: false
+```
+
+---
+### `realplksr`, `realplksr_s`
+
+```
+network_g:
+    type: realplksr
+    #type: realplksr_s
+    dim: 64
+    n_blocks: 28
+    kernel_size: 17
+    split_ratio: 0.25
+    use_ea: true
+    norm_groups: 4
+    dropout: 0
+```
+
+---
 ### `rgt`, `rgt_s`
 
 ```
