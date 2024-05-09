@@ -351,6 +351,7 @@ datasets:
 val:
     val_freq: 1000
     save_img: true
+    tile: 200
     metrics:
         psnr:
             type: calculate_psnr
@@ -360,6 +361,8 @@ val:
             type: calculate_dists
             better: lower
 ```
+
+The option `tile` sets the number of tiles each image will be cut to during validation. This might prevent out of memory errors.
 Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, and/or with `tensorboard` or `wandb` (see Logger options below).
 
 ---
