@@ -135,20 +135,21 @@ train:
 > Focal Frequency loss can cause instabilities, in particular at the beginning of training without a pretrained. It is recommended you only enable it at higher iters, with lower learning rates.
 
 ---
-### `gv_opt`, `gradvarloss`
+### `gw_opt`, `gw_loss`
 
-This option specifies to use [Gradient Variance Loss](https://github.com/lusinlu/gradient-variance-loss). See [research paper](https://arxiv.org/abs/2202.00997) for details. In practice, it may increase perceived sharpness of your model.
+This option specifies to use Gradient-Weighted Loss from the [CDC](https://github.com/xiezw5/Component-Divide-and-Conquer-for-Real-World-Image-Super-Resolution/) research. In practice, this loss makes the network focus more on high-frequencies.
 
 ```
 train:
-  gv_opt:
-    type: gradvarloss
+  gw_opt:
+    type: gw_loss
     loss_weight: 1.0
-    criterion: huber
+    criterion: ~
+    corner: true
 ```
 
-> [!NOTE]
-> This loss works better for finetuning than for training from scratch.
+Possible values for `criterion` are: `l1`, `l2`, `huber`, and `chc`.
+
 ---
 ### `match_lq`
 
