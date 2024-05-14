@@ -304,7 +304,7 @@ num_worker_per_gpu: 6
 ---
 ### `dataset_enlarge_ratio`
 
-The `dataset_enlarge_ratio` option is used to artificially increase the size of the dataset. If your dataset is too small, training will reach an epoch too fast, causing slowdowns. Using this option will virtually duplicate the dataset by N times, so epochs will take longer to reach.
+The `dataset_enlarge_ratio` option is used to artificially increase the size of the dataset. If your dataset is too small, training will reach an epoch too fast, causing slowdowns. Using this option will virtually multiply the dataset by N times, so epochs will take longer to reach.
 
 ```
 dataset_enlarge_ratio: 10
