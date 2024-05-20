@@ -3,15 +3,15 @@
 ---
 ### `wavelet_guided`
 
-The `wavelet_guided` (bool) loss enables the use of [WGSR](https://github.com/mandalinadagi/WGSR). As explained in the [paper](https://arxiv.org/abs/2402.19215), the purpose of this is to stability gan training and reduce artifacts.
+The `wavelet_guided` loss enables the use of [WGSR](https://github.com/mandalinadagi/WGSR). As explained in the [paper](https://arxiv.org/abs/2402.19215), the purpose of this is to stability gan training and reduce artifacts.
+This option accepts the strings: "off", "on" and "disc". Where "off" means completely disabled, "on" means that Wavelet transformation will be applied to pixel/mssim loss and on discriminator, and "disc" means it runs only on the discriminator.
 
 ```
 train:
-  wavelet_guided: true
+  wavelet_guided: "disc"
 ```
 > [!NOTE]
-> Wavelet-Guided can only be used if at least one of the perceptual losses is enabled, and with weight =>1.0.
-> This loss works better for finetuning than for training from scratch.
+> This loss works better for finetuning than for training from scratch. It is recommended you train the model for at least ~40k before enabling it. The option "on" can be unstable in certain datasets, whereas "disc" should be stable on most datasets.
 
 ---
 ### `pixel_opt`
