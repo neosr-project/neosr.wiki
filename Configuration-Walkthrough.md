@@ -332,9 +332,10 @@ datasets:
 val:
     val_freq: 1000
     save_img: true
+    save_tb: true
 ```
 
-The above configuration will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`).
+The above configuration will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`) and save the images at the `visualization/` folder. The option `save_tb` saves the images to tensorboard.
 Alternatively, you can use a paired validation set (both GT and LQ) and calculate metrics such as PSNR and SSIM:
 
 ```
@@ -514,27 +515,8 @@ Sets the total number of iterations for training. When the `total_iter` value is
 total_iter: 500000 # end of training will be 500k iter
 ```
 
----
-### `net_d_iters` and `net_d_init_iters`
-
-This option defines when to start and stop the discriminator.
-
-The `net_d_init_iters` sets when the discriminator is enabled:
-
-```
-net_d_init_iters: 80000
-```
-
-The above option will start the discriminator at 80k iters.
-
-The `net_d_iter` sets the total iter count for the discriminator.
-
-```
-net_d_iter: 500000
-```
-
-The above option will stop the discriminator at 500k iter count.
-
+> [!NOTE]
+> The variable `total_iter` is based on epochs. If you modify the batch size or the dataset size mid-training it may reach end of training, even though it has not reached the amount of iterations specified. If you encounter such issue, increase `total_iter` to a high value and resume training.
 
 ---
 ### Losses
