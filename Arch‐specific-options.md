@@ -6,6 +6,7 @@ Bellow are all arch-specific options. The values listed here are the defaults. *
 
 > [!IMPORTANT]
 > The option `flash_attn` breaks compatibility with official code. Take this into consideration in case you want to deploy your model on third-party software such as chaiNNer.
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
 ### `atd`, `atd_light`
@@ -73,6 +74,7 @@ network_g:
 ```
 > [!NOTE]
 > The option `flash_attn: true` makes it incompatible with official implementation.
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
 ### `cugan`
@@ -110,6 +112,9 @@ network_g:
     resi_connection: '1conv'
     upsampler: 'pixelshuffle'
 ```
+> [!NOTE]
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
+
 
 ---
 ### `dctlsa`
@@ -176,6 +181,9 @@ network_g:
     resi_connection: "1conv"
     gc: 32
 ```
+> [!NOTE]
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
+
 ---
 ### `efen`
 
@@ -218,6 +226,8 @@ network_g:
     upsampler: 'pixelshuffle'
     resi_connection: '1conv'
 ```
+> [!NOTE]
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
 ### `omnisr`
@@ -298,6 +308,8 @@ network_g:
     split_size: [8, 32]
     c_ratio: 0.5
 ```
+> [!NOTE]
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
 ### `esrgan`
@@ -370,6 +382,8 @@ network_g:
     upsampler: 'pixelshuffledirect'
     resi_connection: '1conv'
 ```
+> [!NOTE]
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
 ### `swinir_small`, `swinir_medium`
@@ -402,3 +416,4 @@ network_g:
 
 > [!NOTE]
 > The option `flash_attn: true` makes it incompatible with official implementation.
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
