@@ -354,6 +354,7 @@ network_g:
 
 > [!NOTE]
 > By default, SPAN is not fully compatible with original implementation. To make it compatible, use option `norm: true`.
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
 ### `srformer_light`, `srformer_medium`
