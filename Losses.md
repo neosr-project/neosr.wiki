@@ -6,7 +6,7 @@
 The `wavelet_guided` loss enables the use of [WGSR](https://github.com/mandalinadagi/WGSR). As explained in the [paper](https://arxiv.org/abs/2402.19215), the purpose of this is to stability gan training and reduce artifacts.
 This option accepts the strings: "off", "on" and "disc". Where "off" means completely disabled, "on" means that Wavelet transformation will be applied to pixel/mssim loss and on discriminator, and "disc" means it runs only on the discriminator.
 
-```
+```yaml
 train:
   wavelet_guided: "disc"
 ```
