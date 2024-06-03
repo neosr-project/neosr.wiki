@@ -8,6 +8,8 @@ Articles:
 
 - [Losses](https://github.com/muslll/neosr/wiki/Losses) - All loss options
 
+- [Optimizers](https://github.com/muslll/neosr/wiki/Optimizer-Options) - All optimizers options
+
 - [Model Conversion](https://github.com/muslll/neosr/wiki/Model-Conversion) - for converting your models to other formats
 
 - [Known Issues and Roadmap](https://github.com/muslll/neosr/wiki/FAQ,-Known-Issues-and-Roadmap) - the future of `neosr` and some known issues
