@@ -210,6 +210,8 @@ datasets:
         io_backend:
             type: lmdb
 ```
+> [!WARNING]
+> The package `lmdb` must be installed. Currently, the PyPi package only works with python <3.11. If you wish to use `lmdb`, downgrade the python version to 3.11 and install it using `pip`.
 
 ---
 #### `gt_size`
