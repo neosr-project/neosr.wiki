@@ -439,6 +439,8 @@ train:
     eco_iters: 80000
     eco_init: 15000
 ```
+> [!IMPORTANT]
+> `eco` needs a pretrained network to work properly. If a pretrained network is not provided, it will skip the first 15k iters before enabling `eco`. Using a pretrained network is *highly recommended*.
 
 ---
 ### `optim_g` and `optim_d`
