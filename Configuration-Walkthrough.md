@@ -427,9 +427,21 @@ print_network: false
 These options describe the main training options, such as optimizers and losses.
 
 ---
+### `eco`, `eco_iters`, `eco_init`
+
+These options specify to enable [ECO](https://github.com/2minkyulee/ECO) (Empirical Centroid-oriented Optimization). This is a strategy to make optimization smoother, by blending LQ/GT with the model's output and gradually decrease such blend. The option `eco` is a *bool* flag that enables or disables it (default: false). `eco_iters` specifies the amount of iters ECO will reach its effect (default: 80000). `eco_init` specifies when ECO should start to take effect (default: 15000). `eco_init` only takes effect if [`pretrain_network_g`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#path) is *None*.
+
+```
+train:
+    eco: true
+    eco_iters: 80000
+    eco_init: 15000
+```
+
+---
 ### `optim_g` and `optim_d`
 
-The `optim_` options set the optimizers for the `g`enerator and `d`iscriminator, and their options. For the supported optimizers, see the [`readme`](readme.md). For their respective options, see [pytorch documentation](https://pytorch.org/docs/stable/optim.html) and [pytorch-optimizer](https://github.com/kozistr/pytorch_optimizer).
+The `optim_` options set the optimizers for the `g`enerator and `d`iscriminator, and their options. For the supported optimizers, see the [`wiki`](https://github.com/muslll/neosr/wiki/Optimizer-Options). For their respective options, see [pytorch documentation](https://pytorch.org/docs/stable/optim.html) and [pytorch-optimizer](https://github.com/kozistr/pytorch_optimizer).
 
 ```
 train:
