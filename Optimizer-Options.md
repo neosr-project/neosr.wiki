@@ -1,4 +1,4 @@
-### This page describes all optimizers and their options currently implemented in `neosr`.
+### This page describes all optimizers, schedulers and their options currently implemented in `neosr`.
 
 ---
 ### `Adam`, `adam`
@@ -75,3 +75,44 @@ train:
     max_grad_norm: 0.0
     acceleration_mode: "win2" # "win"
 ```
+
+---
+### `AdamW_SF`, `adamw_sf`
+
+```
+train:
+  optim_g:
+    type: adamw_sf
+    lr: !!float 8e-4
+    betas: [0.9, 0.999]
+    eps: 1e-8
+    weight_decay: 0
+    warmup_steps: 0
+    r: 0
+    weight_lr_power: 2.0
+    schedule_free: True
+```
+
+> [!NOTE]
+> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended.
+
+---
+### `Adan_SF`, `adan_sf`
+
+```
+train:
+  optim_g:
+    type: adan_sf
+    lr: !!float 8e-4
+    betas: [0.98, 0.92, 0.987]
+    eps: 1e-8
+    weight_decay: 0.02
+    max_grad_norm: 0
+    warmup_steps: 0
+    r: 0
+    weight_lr_power: 2.0
+    schedule_free: true
+```
+
+> [!NOTE]
+> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended.
