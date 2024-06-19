@@ -122,8 +122,7 @@ train:
 ---
 # Sharpness-Aware Minimization
 
----
-# `fsam`
+### `fsam`
 
 [FriendlySAM](https://github.com/nblt/F-SAM) can be enabled by using the following options:
 
