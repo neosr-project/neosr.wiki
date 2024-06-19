@@ -135,3 +135,30 @@ train:
 > [!IMPORTANT]
 > When training from scratch and with low batch sizes (less than 8), SAM could cause `NaN`. In that case, use `sam_init` to start SAM only after N iterations.
 > When using AMP (automatic mixed precision), be careful. Due to limitations on pytorch's GradScaler, SAM does not scale gradients to appropriate precision ranges, which could lead to `NaN`.
+
+---
+# Schedulers
+
+### [`MultiStepLR`](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.MultiStepLR.html), `multisteplr`
+
+```
+train:
+  scheduler:
+    type: multisteplr
+    milestones: [60000, 120000]
+    gamma: 0.5
+```
+This scheduler drops the learning rate by `gamma` at each `milestones` (iters).
+
+---
+### [`CosineAnnealing`](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.CosineAnnealingLR.html), `cosineannealing`
+
+```
+train:
+  scheduler:
+    type: cosineannealing
+    T_max: 160000
+    eta_min: !!float 4e-5
+```
+
+This scheduler drops the learning rate to `eta_min` until it reaches `T_max` (iters).
