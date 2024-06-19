@@ -86,7 +86,7 @@ train:
   optim_g:
     type: adamw_sf
     lr: !!float 8e-4
-    betas: [0.9, 0.999]
+    betas: [0.9, 0.99]
     eps: 1e-8
     weight_decay: 0
     warmup_steps: 0
@@ -96,7 +96,7 @@ train:
 ```
 
 > [!NOTE]
-> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended.
+> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended. Enabling `ema` is recommended.
 
 ---
 ### `Adan_SF`, `adan_sf`
@@ -117,7 +117,7 @@ train:
 ```
 
 > [!NOTE]
-> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended.
+> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended. Enabling `ema` is recommended.
 
 ---
 # Sharpness-Aware Minimization
