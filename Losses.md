@@ -44,9 +44,10 @@ The options bellow are the defaults when calling `mssim` function by itself:
     in_channels: 3
     cosim: true
     clip: true
-    cosim_lambda: 5
+    cosim_lambda: 2
     K1: 0.01
     K2: 0.03
+    L: 1
 ```
 
 > [!IMPORTANT]
