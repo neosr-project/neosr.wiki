@@ -8,7 +8,7 @@ Articles:
 
 - [Losses](https://github.com/muslll/neosr/wiki/Losses) - All loss options
 
-- [Optimizers](https://github.com/muslll/neosr/wiki/Optimizer-Options) - All optimizers options
+- [Optimizers](https://github.com/muslll/neosr/wiki/Optimizer-Options) - All optimizers and schedulers options
 
 - [Model Conversion](https://github.com/muslll/neosr/wiki/Model-Conversion) - for converting your models to other formats
 
