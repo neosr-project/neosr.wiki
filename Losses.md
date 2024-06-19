@@ -79,6 +79,8 @@ train:
 ```
 
 Possible values for `criterion` are: `l1`, `l2`, `fro`, `huber`, and `chc`.
+
+
 The options `patchloss`, `ipk` and `perceptual_patch_weight` specifies to use [Patch Loss](https://github.com/Suanmd/Patch-Loss-for-Super-Resolution). By default, those options are disabled. The option `patchloss` enables Feature Patch Kernel, as described in the [paper](https://www.sciencedirect.com/science/article/pii/S0031320323002108). The option `ipk` enables Image Patch Kernel.
 
 ---
