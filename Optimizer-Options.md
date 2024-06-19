@@ -118,3 +118,21 @@ train:
 
 > [!NOTE]
 > The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended.
+
+---
+# Sharpness-Aware Minimization
+
+---
+# `fsam`
+
+[FriendlySAM](https://github.com/nblt/F-SAM) can be enabled by using the following options:
+
+```
+train:
+  sam: "fsam"
+  sam_init: 1000
+```
+
+> [!IMPORTANT]
+> When training from scratch and with low batch sizes (less than 8), SAM could cause `NaN`. In that case, use `sam_init` to start SAM only after N iterations.
+> When using AMP (automatic mixed precision), be careful. Due to limitations on pytorch's GradScaler, SAM does not scale gradients to appropriate precision ranges, which could lead to `NaN`.
