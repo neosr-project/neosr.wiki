@@ -1,4 +1,6 @@
-### This page describes all optimizers, schedulers and their options currently implemented in `neosr`.
+This page describes all optimizers, schedulers and their options currently implemented in `neosr`.
+
+# Optimizers
 
 ---
 ### `Adam`, `adam`
