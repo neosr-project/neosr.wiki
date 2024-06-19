@@ -315,7 +315,7 @@ dataset_enlarge_ratio: 10
 ---
 ## Validation
 
-> [!WARNING]
+> [!IMPORTANT]
 > By default. validation doesn't tile the inputs. This means if your val images have large resolution, you might run out of VRAM while validation is running. For this reason, it is recommended that you tile all your validation images to smaller resolutions (such as 256x256 or 512x512) before starting training. Alternatively, use the `tile` option as mentioned bellow.
 
 The validation options, when enabled, will automatically run your model in a folder of images every time the `val_freq` iter is reached.
@@ -395,6 +395,12 @@ If you have a `.state` file that you want to load, comment out the `pretrain_net
 resume_state: '/path/to/pretrain.state'
 ```
 
+If you wish to save the `experiments/` folder to another location, you can specify it using `experiments_root`:
+
+```
+experiments_root: "/path/to/folder/"
+``` 
+
 ---
 ## `network_g` and `network_d`
 
@@ -441,6 +447,35 @@ train:
 ```
 > [!IMPORTANT]
 > `eco` needs a pretrained network to work properly. If a pretrained network is not provided, it will skip the first 15k iters before enabling `eco`. Using a pretrained network is *highly recommended*.
+
+---
+### `ema`
+
+This option specifies to use [Exponential Moving Average](https://en.wikipedia.org/wiki/Moving_average) on the weights between each iteration. This can lead to smoother convergence, and is particularly recommended if `sam` and `schedule_free` are enabled. 
+
+```
+train:
+    ema: 0.999
+```
+
+Where `0.999` is the decay rate.
+
+---
+### `sam`, `sam_init`
+
+This option specifies to use [Sharpness-Aware Minimization](https://arxiv.org/abs/2010.01412), which is a technique to improve optimization, leading to more smooth convergence and better generalization. However, SAM requires two forward-backward passes, which results in a decrease of ~50% in training speed. Currently, [FriendlySAM](https://github.com/nblt/F-SAM) can be enabled by using the following options:
+
+```
+train:
+  sam: "fsam"
+  sam_init: 1000
+```
+
+Where `sam_init` specifies the iteration when SAM will be enabled.
+
+> [!IMPORTANT]
+> When training from scratch and with low batch sizes (less than 8), SAM could cause `NaN`. In that case, use `sam_init` to start SAM only after N iterations.
+> When using AMP (automatic mixed precision), be careful. Due to limitations on pytorch's GradScaler, SAM does not scale gradients to appropriate precision ranges, which could lead to `NaN`.
 
 ---
 ### `optim_g` and `optim_d`
