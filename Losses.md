@@ -49,6 +49,9 @@ The options bellow are the defaults when calling `mssim` function by itself:
     K2: 0.03
 ```
 
+> [!IMPORTANT]
+> `mssim` loss should be avoided if training from scratch. It is recommended to start models using `L1Loss` or `chc` first, and then switch to `mssim` after a couple of iters (~10k) to avoid instability.
+
 ---
 ### `perceptual_opt`
 
