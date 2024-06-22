@@ -334,10 +334,9 @@ datasets:
 val:
     val_freq: 1000
     save_img: true
-    save_tb: true
 ```
 
-The above configuration will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`) and save the images at the `visualization/` folder. The option `save_tb` saves the images to tensorboard.
+The above configuration will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`) and save the images at the `visualization/` folder.
 Alternatively, you can use a paired validation set (both GT and LQ) and calculate metrics such as PSNR and SSIM:
 
 ```
@@ -612,7 +611,11 @@ This option enables to use [`tensorboard`](https://www.tensorflow.org/tensorboar
 ```
 logger:
     use_tb_logger: true
+    save_tb_img: true
 ```
+
+The option `save_tb_img` saves the validation images to tensorboard. Note: tensorboard initialization can be slow and log could get big when `save_tb_img` is enabled.
+
 
 For details on using tensorboard, see the [documentation](https://www.tensorflow.org/tensorboard/).
 
