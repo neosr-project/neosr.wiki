@@ -604,7 +604,7 @@ logger:
 The above option will save models and state at every 1k iter count.
 
 ---
-### `use_tb_logger` and `wandb`
+### `use_tb_logger`, `save_tb_img` and `wandb`
 
 This option enables to use [`tensorboard`](https://www.tensorflow.org/tensorboard/). A folder will be created inside `experiments/` containing files needed to initialize tensorboard.
 
