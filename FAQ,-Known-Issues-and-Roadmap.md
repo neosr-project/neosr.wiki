@@ -11,10 +11,6 @@ No. Currently only NVIDIA gpus are supported. There's two reasons for it:
 
 - Learning rate changes after starting training are not working as it should. While using Adan optimizer, some schedulers such as `MultiStepLR` don't work as expected. For now, `ConsideAnnealing` use is recommended for Adan.
 
-- On `KeyboardInterrupt`, only models are saved, but not `.state` files. Fixing this issue is not trivial and since it doesn't affect the basic function of the software it's low priority for now.
-
-- While doing inference with HAT and CRAFT, some images shapes lead to error
-
 # Roadmap
 
 Bellow is a TODO list, in order of importance and the current status. Feel free to send PRs in case you feel like contributing!
