@@ -1,17 +1,19 @@
 ### This page describes all losses and their options currently implemented in `neosr`.
 
 ---
-### `wavelet_guided`
+### `wavelet_guided`, `wavelet_init`
 
 The `wavelet_guided` loss enables the use of [WGSR](https://github.com/mandalinadagi/WGSR). As explained in the [paper](https://arxiv.org/abs/2402.19215), the purpose of this is to stability gan training and reduce artifacts.
-This option accepts the strings: "off", "on" and "disc". Where "off" means completely disabled, "on" means that Wavelet transformation will be applied to pixel/mssim loss and on discriminator, and "disc" means it runs only on the discriminator.
+The option `wavelet_init` specifies the number of iterations before to enable wavelet_guided.
 
 ```
 train:
-  wavelet_guided: "disc"
+  wavelet_guided: true
+  wavelet_init: 80000
 ```
+
 > [!NOTE]
-> This loss works better for finetuning than for training from scratch. It is recommended you train the model for at least ~40k before enabling it. The option "on" can be unstable in certain datasets, whereas "disc" should be stable on most datasets.
+> This loss works better for finetuning than for training from scratch. It is recommended you train the model for at least ~40k before enabling it.
 
 ---
 ### `pixel_opt`
