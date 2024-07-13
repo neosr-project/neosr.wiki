@@ -119,14 +119,14 @@ upsampler = "pixelshuffle"
 ---
 ### `dctlsa`
 
-```
-network_g:
-    type: dctlsa
-    in_nc: 3
-    out_nc: 3
-    nf: 55
-    num_modules: 6
-    num_head: 5
+```toml
+[network_g]
+type = "dctlsa"
+in_nc = 3
+out_nc = 3
+nf = 55
+num_modules = 6
+num_head = 5
 ```
 > [!NOTE]
 > Added Dropout to DCTLSA may not be compatible with official implementation.
@@ -134,52 +134,52 @@ network_g:
 ---
 ### `ditn`
 
-```
-network_g:
-    type: ditn 
-    patch_size: 8
-    inp:channels: 3
-    dim: 60
-    ITL_blocks: 4
-    SAL_blocks: 4
-    UFONE_blocks: 1
-    ffn_expansion_factor: 2
-    bias: false
-    LayerNorm_type: 'WithBias'
+```toml
+[network_g]
+type = "ditn"
+patch_size = 8
+inp_channels = 3
+dim = 60
+ITL_blocks = 4
+SAL_blocks = 4
+UFONE_blocks = 1
+ffn_expansion_factor = 2.0
+bias = false
+LayerNorm_type = "WithBias"
 ```
 
 ---
 ### `drct`, `drct_l`, `drct_s`
 
-```
-network_g:
-    type: drct
-    #type: drct_l
-    #type: drct_s
-    img_size: 64
-    patch_size:1
-    in_chans: 3
-    embed_dim: 180
-    depths: [6, 6, 6, 6, 6, 6]
-    num_heads: [6, 6, 6, 6, 6, 6]
-    window_size: 16
-    compress_ratio: 3
-    squeeze_factor: 30
-    conv_scale: 0.01
-    overlap_ratio: 0.5
-    mlp_ratio: 2
-    qkv_bias: true
-    qk_scale: ~
-    drop_rate: 0.0
-    attn_drop_rate: 0.0
-    drop_path_rate: 0.1
-    norm_layer: "nn.LayerNorm"
-    ape: false
-    patch_norm: true
-    img_range: 1.0
-    upsampler: "pixelshuffle"
-    resi_connection: "1conv"
-    gc: 32
+```toml
+[network_g]
+type = "drct"
+#type = "drct_l"
+#type = "drct_s"
+img_size = 64
+patch_size = 1
+in_chans = 3
+embed_dim = 180
+depths = [ 6, 6, 6, 6, 6, 6 ]
+num_heads = [ 6, 6, 6, 6, 6, 6 ]
+window_size = 16
+compress_ratio = 3
+squeeze_factor = 30
+conv_scale = 0.01
+overlap_ratio: 0.5
+mlp_ratio = 2.0
+qkv_bias = true
+#qk_scale = # None
+drop_rate = 0.0
+attn_drop_rate = 0.0
+drop_path_rate = 0.1
+norm_layer = "nn.LayerNorm"
+ape = false
+patch_norm = true
+img_range = 1.0
+upsampler = "pixelshuffle"
+resi_connection = "1conv"
+gc = 32
 ```
 > [!NOTE]
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
@@ -187,44 +187,44 @@ network_g:
 ---
 ### `efen`
 
-```
-network_g:
-    type: efen
-    channels: 48
-    num_DFEB: 8
+```toml
+[network_g]
+type = "efen"
+channels = 48
+num_DFEB = 8
 ```
 
 
 ---
 ### `hat_s`, `hat_m`, `hat_l`
 
-```
-network_g:
-    type: hat_m
-    #type: hat_s
-    #type: hat_l
-    window_size: 16
-    img_size: 64
-    patch_size: 1
-    in_chans: 3
-    embed_dim: 96
-    depths: [6, 6, 6, 6]
-    num_heads: [6, 6, 6, 6]
-    compress_ratio: 3
-    squeeze_factor: 30
-    conv_scale: 0.01
-    overlap_ratio: 0.5
-    mlp_ratio: 4
-    qkv_bias: true
-    qk_scale: ~
-    drop_rate: 0
-    attn_drop_rate: 0
-    drop_path_rate: 0.1
-    ape: false
-    patch_norm: true
-    img_range: 1
-    upsampler: 'pixelshuffle'
-    resi_connection: '1conv'
+```toml
+[network_g]
+type = "hat_m"
+#type = "hat_s"
+#type = "hat_l"
+window_size = 16
+img_size = 64
+patch_size = 1
+in_chans = 3
+embed_dim = 96
+depths = [ 6, 6, 6, 6 ]
+num_heads = [ 6, 6, 6, 6 ]
+compress_ratio = 3
+squeeze_factor = 30
+conv_scale = 0.01
+overlap_ratio = 0.5
+mlp_ratio = 4.0
+qkv_bias = true
+#qk_scale = # None
+drop_rate = 0.0
+attn_drop_rate = 0.0
+drop_path_rate = 0.1
+ape = false
+patch_norm = true
+img_range = 1.0
+upsampler = "pixelshuffle"
+resi_connection = "1conv"
 ```
 > [!NOTE]
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
