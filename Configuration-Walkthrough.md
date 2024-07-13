@@ -83,7 +83,7 @@ The `num_gpu` sets the number of GPUs. You don't have to specify this option, un
 Default is 'auto', which gets the number of gpus using [`torch.cuda.device_count`](https://pytorch.org/docs/stable/generated/torch.cuda.device_count.html).
 
 ```toml
-num_gpu = auto
+num_gpu = "auto"
 ```
 
 ---
