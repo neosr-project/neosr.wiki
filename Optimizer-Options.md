@@ -7,13 +7,12 @@ This page describes all optimizers, schedulers and their options currently imple
 
 See [pytorch documentation](https://pytorch.org/docs/stable/generated/torch.optim.Adam.html) for all options.
 
-```
-train:
-  optim_g:
-    type: adam
-    lr: !!float 5e-4
-    betas: [0.9, 0.99]
-    weight_decay: 0
+```toml
+[train.optim_g]
+type = "adam"
+lr = 5e-4
+betas = [ 0.9, 0.99 ]
+weight_decay = 0
 ```
 
 ---
@@ -21,13 +20,12 @@ train:
 
 See [pytorch documentation](https://pytorch.org/docs/stable/generated/torch.optim.AdamW.html) for all options.
 
-```
-train:
-  optim_g:
-    type: adamw
-    lr: !!float 5e-4
-    betas: [0.9, 0.99]
-    weight_decay: 0
+```toml
+[train.optim_g]
+type = "adamw"
+lr = 5e-4
+betas = [ 0.9, 0.99 ]
+weight_decay = 0
 ```
 
 ---
@@ -35,64 +33,60 @@ train:
 
 See [pytorch documentation](https://pytorch.org/docs/stable/generated/torch.optim.NAdam.html) for all options.
 
-```
-train:
-  optim_g:
-    type: nadam
-    lr: !!float 5e-4
-    betas: [0.98, 0.99]
-    weight_decay: 0.01
-    decoupled_weight_decay: true
+```toml
+[train.optim_g]
+type = "nadam"
+lr = 5e-4
+betas = [ 0.98, 0.99 ]
+weight_decay = 0.01
+decoupled_weight_decay = true
 ```
 
 ---
 ### `Adan`, `adan`
 
 ```
-train:
-  optim_g:
-    type: adan
-    lr: !!float 5e-4
-    betas: [0.98, 0.92, 0.99]
-    eps: !!float 1e-8
-    weight_decay: 0.02
-    max_grad_norm: 0.0
-    no_prox: true
-    forearch: true
+[train.optim_g]
+type = "adan"
+lr = 5e-4
+betas = [ 0.98, 0.92, 0.99 ]
+eps = 1e-8
+weight_decay = 0.02
+max_grad_norm = 0.0
+no_prox = true
+forearch = true
 ```
 
 ---
 ### `AdamW_Win`, `adamw_win`
 
 ```
-train:
-  optim_g:
-    type: adamw_win
-    lr: !!float 5e-4
-    betas: [0.98, 0.999]
-    reckless_steps: [2.0, 8.0]
-    eps: !!float 1e-8
-    weight_decay: 0.02
-    amsgrad: false
-    max_grad_norm: 0.0
-    acceleration_mode: "win2" # "win"
+[train.optim_g]
+type = "adamw_win"
+lr = 5e-4
+betas = [ 0.98, 0.999 ]
+reckless_steps = [ 2.0, 8.0 ]
+eps = 1e-8
+weight_decay = 0.02
+amsgrad = false
+max_grad_norm = 0.0
+acceleration_mode = "win2" # "win"
 ```
 
 ---
 ### `AdamW_SF`, `adamw_sf`
 
 ```
-train:
-  optim_g:
-    type: adamw_sf
-    lr: !!float 8e-4
-    betas: [0.9, 0.99]
-    eps: 1e-8
-    weight_decay: 0
-    warmup_steps: 0
-    r: 0
-    weight_lr_power: 2.0
-    schedule_free: True
+[train.optim_g]
+type = "adamw_sf"
+lr = 8e-4
+betas = [ 0.9, 0.99 ]
+eps = 1e-8
+weight_decay = 0
+warmup_steps = 0
+r = 0
+weight_lr_power = 2.0
+schedule_free = true
 ```
 
 > [!NOTE]
@@ -102,18 +96,17 @@ train:
 ### `Adan_SF`, `adan_sf`
 
 ```
-train:
-  optim_g:
-    type: adan_sf
-    lr: !!float 8e-4
-    betas: [0.98, 0.92, 0.987]
-    eps: 1e-8
-    weight_decay: 0.02
-    max_grad_norm: 0
-    warmup_steps: 0
-    r: 0
-    weight_lr_power: 2.0
-    schedule_free: true
+[train.optim_g]
+type = "adan_sf"
+lr = 8e-4
+betas = [ 0.98, 0.92, 0.987 ]
+eps = 1e-8
+weight_decay = 0.02
+max_grad_norm = 0
+warmup_steps = 0
+r = 0
+weight_lr_power = 2.0
+schedule_free = true
 ```
 
 > [!NOTE]
@@ -127,9 +120,9 @@ train:
 [FriendlySAM](https://github.com/nblt/F-SAM) can be enabled by using the following options:
 
 ```
-train:
-  sam: "fsam"
-  sam_init: 1000
+[train]
+sam = "fsam"
+sam_init = 1000
 ```
 
 > [!IMPORTANT]
@@ -142,11 +135,10 @@ train:
 ### [`MultiStepLR`](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.MultiStepLR.html), `multisteplr`
 
 ```
-train:
-  scheduler:
-    type: multisteplr
-    milestones: [60000, 120000]
-    gamma: 0.5
+[train.scheduler]
+type = "multisteplr"
+milestones = [ 60000, 120000 ]
+gamma = 0.5
 ```
 This scheduler drops the learning rate by `gamma` at each `milestones` (iters).
 
@@ -154,11 +146,10 @@ This scheduler drops the learning rate by `gamma` at each `milestones` (iters).
 ### [`CosineAnnealing`](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.CosineAnnealingLR.html), `cosineannealing`
 
 ```
-train:
-  scheduler:
-    type: cosineannealing
-    T_max: 160000
-    eta_min: !!float 4e-5
+[train.scheduler]
+type = "cosineannealing"
+T_max = 160000
+eta_min = 4e-5
 ```
 
 This scheduler drops the learning rate to `eta_min` until it reaches `T_max` (iters).
