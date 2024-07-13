@@ -2,7 +2,7 @@ In this document each configuration option for `neosr` will be explained. [Templ
 
 ## Initial Notes
 
-- Avoid special characters in both your paths and on filenames. Although parsing UTF-8 isn't a problem in most cases, it can still potentially cause problems.
+- Avoid special characters in both your paths and on filenames. Although parsing UTF-8 isn't a problem in most cases, it can still potentially cause problems. If you must use special characters and you're having issues, initialize python in utf-8 mode: `python -X utf8 train.py -opt config.toml`
 
 - Prefer full paths over of relative paths. Both can be used, but full paths avoid user confusion.
 
