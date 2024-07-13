@@ -345,7 +345,7 @@ name = "any_name"
 type = "single"
 dataroot_lq = "C:\\folder\\path\\"
 [val]
-val_freq: 1000
+val_freq = 1000
 ```
 
 The configuration above will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`) and save the images at the `visualization/` folder of your model.
@@ -409,6 +409,13 @@ If you wish to save the `experiments/` folder to another location, you can speci
 experiments_root = "C:\\path\\to\\folder\\"
 ``` 
 
+If you wish to print the network structure on the logger, for debugging purposes, use `print_network`:
+
+```toml
+[path]
+print_network = true
+```
+
 ---
 ## `network_g` and `network_d`
 
@@ -417,9 +424,9 @@ Unless the template files has some network parameter explicitly commented, all n
 
 ```toml
 [network_g]
-type = rgt
+type = "rgt"
 [network_d]
-type = unet
+type = "unet"
 ```
 
 The above option will train the RGT generator with the U-Net discriminator.
@@ -427,15 +434,6 @@ The above option will train the RGT generator with the U-Net discriminator.
 > [!IMPORTANT]
 > Some networks have a parameter to specify the upscaling factor. These should be set to the same value as your `scale` option.
 The name of this parameter varies for each arch (`upsampling`, `upscale`, etc), see [arch-specific options](https://github.com/muslll/neosr/wiki/Arch%E2%80%90specific-options). By default, it's will always be set to `4`, so if you're training a 2x model make sure this parameter is the same.
-
----
-### `print_network`
-
-This option is for logging only. If set to `true`, it will prince the whole network in the terminal and save to your training log file.
-
-```
-print_network: false
-```
 
 ---
 ## Train
@@ -447,11 +445,11 @@ These options describe the main training options, such as optimizers and losses.
 
 These options specify to enable [ECO](https://github.com/2minkyulee/ECO) (Empirical Centroid-oriented Optimization). This is a strategy to make optimization smoother, by blending LQ/GT with the model's output and gradually decrease such blend. The option `eco` is a *bool* flag that enables or disables it (default: false). `eco_iters` specifies the amount of iters ECO will reach its effect (default: 80000). `eco_init` specifies when ECO should start to take effect (default: 15000). `eco_init` only takes effect if [`pretrain_network_g`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#path) is *None*.
 
-```
-train:
-    eco: true
-    eco_iters: 80000
-    eco_init: 15000
+```toml
+[train]
+eco = true
+eco_iters = 80000
+eco_init = 15000
 ```
 > [!IMPORTANT]
 > `eco` needs a pretrained network to work properly. If a pretrained network is not provided, it will skip the first 15k iters before enabling `eco`. Using a pretrained network is *highly recommended*.
@@ -461,9 +459,9 @@ train:
 
 This option specifies to use [Exponential Moving Average](https://en.wikipedia.org/wiki/Moving_average) on the weights between each iteration. This can lead to smoother convergence, and is particularly recommended if `sam` and `schedule_free` are enabled. 
 
-```
-train:
-    ema: 0.999
+```toml
+[train]
+ema = 0.999
 ```
 
 Where `0.999` is the decay rate.
@@ -473,10 +471,10 @@ Where `0.999` is the decay rate.
 
 This option specifies to use [Sharpness-Aware Minimization](https://arxiv.org/abs/2010.01412), which is a technique to improve optimization, leading to more smooth convergence and better generalization. However, SAM requires two forward-backward passes, which results in a decrease of ~50% in training speed. Currently, [FriendlySAM](https://github.com/nblt/F-SAM) can be enabled by using the following options:
 
-```
-train:
-  sam: "fsam"
-  sam_init: 1000
+```toml
+[train]
+sam = "fsam"
+sam_init = 1000
 ```
 
 Where `sam_init` specifies the iteration when SAM will be enabled.
@@ -486,24 +484,50 @@ Where `sam_init` specifies the iteration when SAM will be enabled.
 > When using AMP (automatic mixed precision), be careful. Due to limitations on pytorch's GradScaler, SAM does not scale gradients to appropriate precision ranges, which could lead to `NaN`.
 
 ---
+### `warmup_iter`
+
+This option linearly ramps up the learning rate for the specified iter count. For example:
+
+```toml
+[train]
+warmup_iter = 10000
+```
+
+If you start training with a learning rate of 1e-4 using the above option, the learning rate will start from 0 and increase to 1e-4 (linearly) when it reaches 10k iterations.
+
+This technique is used to reduce overfitting when fine-tuning models. The reference value is 2% the total iters you want to train your model for. If unsure, use value between `3200` and `10000`. If `-1` is specified, warmup is disabled.
+**Note**: `warmup_iter` should not be used on schedule-free optimizers. Instead, use `warmup_steps` from within the optimizer settings.
+
+---
+### `grad_clip`
+
+This option disables [Gradient Clipping](https://pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html). By default, `grad_clip` is enabled, however it can be disabled by passing False:
+
+```toml
+[train]
+grad_clip = false
+```
+
+Gradient Clipping provides more stable training and allows for training with higher learning rates.
+
+---
 ### `optim_g` and `optim_d`
 
 The `optim_` options set the optimizers for the `g`enerator and `d`iscriminator, and their options. For the supported optimizers, see the [`wiki`](https://github.com/muslll/neosr/wiki/Optimizer-Options). For their respective options, see [pytorch documentation](https://pytorch.org/docs/stable/optim.html) and [pytorch-optimizer](https://github.com/kozistr/pytorch_optimizer).
 
-```
-train:
-    optim_g:
-        type: adamw
-        lr: !!float 1e-4
-        weight_decay: 0
-        betas: [0.9, 0.99]
-        fused: true
-    optim_d:
-        type: adamw
-        lr: !!float 1e-4
-        weight_decay: 0
-        betas: [0.9, 0.99]
-        fused: true
+```toml
+[train.optim_g]
+type = "adamw"
+lr = 1e-4
+weight_decay = 0.0
+betas = [ 0.9, 0.99 ]
+fused = true
+[train.optim_d]
+type = "adamw"
+lr = 1e-4
+weight_decay = 0.0
+betas = [ 0.9, 0.99 ]
+fused = true
 ```
 
 The above option will set [AdamW](https://pytorch.org/docs/stable/generated/torch.optim.AdamW.html) to a learning rate of 1e-4 (scientific notation).
@@ -516,23 +540,21 @@ The above option will set [AdamW](https://pytorch.org/docs/stable/generated/torc
 
 This option sets the learning rate scheduler. Supported types are `MultiStepLR` and `CosineAnnealing`.
 
-```
-train:
-    scheduler:
-        type: multisteplr
-        milestones: [60000, 120000]
-        gamma: 0.5
+```toml
+[train.scheduler]
+type = "multisteplr"
+milestones = [ 60000, 120000 ]
+gamma = 0.5
 ```
 
 The above option sets the MultiStepLR scheduler to reduce the learning by `gamma: 0.5` at iter counts of 60k and 120k.
 Example using CosineAnnealing:
 
-```
-train:
-    scheduler:
-        type: cosineannealing
-        T_max: 350000
-        eta_min: !!float 4e-5
+```toml
+[train.scheduler]
+type = "cosineannealing"
+T_max = 350000
+eta_min = 4e-5
 ```
 The setting above will set CosineAnnealing scheduler, reducing learning rate to `4e-5` when it reaches 350k iters.
 
@@ -540,48 +562,9 @@ The setting above will set CosineAnnealing scheduler, reducing learning rate to 
 > For more information, see the [pytorch documentation](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.MultiStepLR.html)
 
 ---
-### `warmup_iter`
-
-This option linearly ramps up the learning rate for the specified iter count. For example:
-
-```
-train:
-    warmup_iter: 10000
-```
-
-If you start training with a learning rate of 1e-4 using the above option, the learning rate will start from 0 and increase to 1e-4 (linearly) when it reaches 10k iterations.
-
-This technique is used to reduce overfitting when fine-tuning models. The reference value is 2% the total iters you want to train your model for. If unsure, use value between `3200` and `10000`. If `-1` is specified, warmup is disabled.
-
----
-### `grad_clip`
-
-This option disables [Gradient Clipping](https://pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html). By default, `grad_clip` is enabled, however it can be disabled by passing False:
-
-```
-train:
-    grad_clip: false
-```
-
-Gradient Clipping provides more stable training and allows for training with higher learning rates.
-
----
-### `total_iter`
-
-Sets the total number of iterations for training. When the `total_iter` value is reached, the model will stop the training script and save the last models.
-
-```
-total_iter: 500000 # end of training will be 500k iter
-```
-
-> [!NOTE]
-> The variable `total_iter` is based on epochs. If you modify the batch size or the dataset size mid-training it may reach end of training, even though it has not reached the amount of iterations specified. If you encounter such issue, increase `total_iter` to a high value and resume training.
-
----
 ### Losses
 
 For options on all losses, please [read the dedicated wiki page](https://github.com/muslll/neosr/wiki/Losses).
-
 
 ---
 ## Logger
@@ -589,13 +572,26 @@ For options on all losses, please [read the dedicated wiki page](https://github.
 These options describe the logger configuration.
 
 ---
+### `total_iter`
+
+Sets the total number of iterations for training. When the `total_iter` value is reached, the model will stop the training script and save the last models.
+
+```toml
+[logger]
+total_iter = 500000 # end of training will be 500k iter
+```
+
+> [!NOTE]
+> The variable `total_iter` is based on epochs. If you modify the batch size or the dataset size mid-training it may reach end of training, even though it has not reached the amount of iterations specified. If you encounter such issue, increase `total_iter` to a high value and resume training.
+
+---
 ### `print_freq`
 
 This sets the terminal and log file printing of training information.
 
-```
-logger:
-    print_freq: 100
+```toml
+[logger]
+print_freq = 100
 ```
 
 The above option will print training information at every 100 iterations.
@@ -605,9 +601,9 @@ The above option will print training information at every 100 iterations.
 
 This option sets the frequency of saving model files and state file.
 
-```
-logger:
-    save_checkpoint_freq: 1000
+```toml
+[logger]
+save_checkpoint_freq = 1000
 ```
 
 The above option will save models and state at every 1k iter count.
@@ -617,10 +613,10 @@ The above option will save models and state at every 1k iter count.
 
 This option enables to use [`tensorboard`](https://www.tensorflow.org/tensorboard/). A folder will be created inside `experiments/` containing files needed to initialize tensorboard.
 
-```
-logger:
-    use_tb_logger: true
-    save_tb_img: true
+```toml
+[logger]
+use_tb_logger = true
+save_tb_img = true
 ```
 
 The option `save_tb_img` saves the validation images to tensorboard. Note: tensorboard initialization can be slow and log could get big when `save_tb_img` is enabled.
@@ -630,12 +626,12 @@ For details on using tensorboard, see the [documentation](https://www.tensorflow
 
 Alternatively, you can use [`wandb`](https://wandb.ai/) by using the following option:
 
-```
-logger:
-    use_tb_logger: true
-    wandb:
-        project: "experiments/tb_logger/project/"
-        resume_id: 1
+```toml
+[logger]
+use_tb_logger = true
+[logger.wandb]
+project = "experiments/tb_logger/project/"
+resume_id = 1
 ```
 
 The option `use_tb_logger: true` is required to use `wandb`.
@@ -650,15 +646,21 @@ These options describe the distributed training configuration.
 
 This option specifies the backend to use for distributed training.
 
-```
-dist_params:
-    backend: nccl
-    port: 29500
+```toml
+[dist_params]
+backend = "nccl"
+port = 29500
 ```
 
 The above option will set up distributed training using the nvidia [`nccl`](https://developer.nvidia.com/nccl) library on port 29500.
 You can also launch training with [`slurm`](https://slurm.schedmd.com/overview.html) by passing a command line argument:
 
-```
+```bash
 pytorch train.py --launcher slurm -opt options.yml
+```
+
+Or through pytorch:
+
+```bash
+python -m torch.distributed.launch --nproc_per_node=2 --master_port=4321 train.py -opt config.toml --launcher pytorch
 ```
