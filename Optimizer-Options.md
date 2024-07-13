@@ -45,7 +45,7 @@ decoupled_weight_decay = true
 ---
 ### `Adan`, `adan`
 
-```
+```toml
 [train.optim_g]
 type = "adan"
 lr = 5e-4
@@ -60,7 +60,7 @@ forearch = true
 ---
 ### `AdamW_Win`, `adamw_win`
 
-```
+```toml
 [train.optim_g]
 type = "adamw_win"
 lr = 5e-4
@@ -76,7 +76,7 @@ acceleration_mode = "win2" # "win"
 ---
 ### `AdamW_SF`, `adamw_sf`
 
-```
+```toml
 [train.optim_g]
 type = "adamw_sf"
 lr = 8e-4
@@ -95,7 +95,7 @@ schedule_free = true
 ---
 ### `Adan_SF`, `adan_sf`
 
-```
+```toml
 [train.optim_g]
 type = "adan_sf"
 lr = 8e-4
@@ -119,7 +119,7 @@ schedule_free = true
 
 [FriendlySAM](https://github.com/nblt/F-SAM) can be enabled by using the following options:
 
-```
+```toml
 [train]
 sam = "fsam"
 sam_init = 1000
@@ -134,7 +134,7 @@ sam_init = 1000
 
 ### [`MultiStepLR`](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.MultiStepLR.html), `multisteplr`
 
-```
+```toml
 [train.scheduler]
 type = "multisteplr"
 milestones = [ 60000, 120000 ]
@@ -145,7 +145,7 @@ This scheduler drops the learning rate by `gamma` at each `milestones` (iters).
 ---
 ### [`CosineAnnealing`](https://pytorch.org/docs/stable/generated/torch.optim.lr_scheduler.CosineAnnealingLR.html), `cosineannealing`
 
-```
+```toml
 [train.scheduler]
 type = "cosineannealing"
 T_max = 160000
