@@ -166,7 +166,7 @@ window_size = 16
 compress_ratio = 3
 squeeze_factor = 30
 conv_scale = 0.01
-overlap_ratio: 0.5
+overlap_ratio = 0.5
 mlp_ratio = 2.0
 qkv_bias = true
 #qk_scale = # None
@@ -232,81 +232,81 @@ resi_connection = "1conv"
 ---
 ### `omnisr`
 
-```
-network_g:
-    type: omnisr
-    upsampling: 4 # value required, no defaults
-    window_size: 8 # value required, no defaults
-    num_in_ch: 3
-    num_out_ch: 3
-    num_feat: 64
-    res_num: 5
-    block_num: 1
-    bias: true
-    pe: true
-    ffn_bias: true
+```toml
+[network_g]
+type = "omnisr"
+upsampling = 4 # value required, no defaults
+window_size = 8 # value required, no defaults
+num_in_ch = 3
+num_out_ch = 3
+num_feat = 64
+res_num = 5
+block_num = 1
+bias = true
+pe = true
+ffn_bias = true
 ```
 
 ---
 ### `plksr`, `plksr_tiny`
 
-```
-network_g:
-    type: plksr
-    #type: plksr_tiny
-    dim: 64
-    n_blocks: 28
-    kernel_size: 17
-    split_ratio: 0.25
-    use_ea: true
-    ccm_type: "DCCM" # 'CCM', 'ICCM', 'DCCM'
-    lk_type: "PLK" # 'PLK', 'SparsePLK', 'RectSparsePLK'
-    sparse_kernels: [5, 5, 5, 5]
-    sparse_dilations: [1, 2, 3, 4]
-    with_idt: false
+```toml
+[network_g]
+type = "plksr"
+#type = "plksr_tiny"
+dim = 64
+n_blocks = 28
+kernel_size = 17
+split_ratio = 0.25
+use_ea = true
+ccm_type = "DCCM" # "CCM", "ICCM", "DCCM"
+lk_type = "PLK" # "PLK", "SparsePLK", "RectSparsePLK"
+sparse_kernels = [ 5, 5, 5, 5 ]
+sparse_dilations = [ 1, 2, 3, 4 ]
+with_idt = false
 ```
 
 ---
 ### `realplksr`, `realplksr_s`
 
-```
-network_g:
-    type: realplksr
-    #type: realplksr_s
-    dim: 64
-    n_blocks: 28
-    kernel_size: 17
-    split_ratio: 0.25
-    use_ea: true
-    norm_groups: 4
-    dropout: 0
+```toml
+[network_g]
+type = "realplksr"
+#type = "realplksr_s"
+dim = 64
+n_blocks = 28
+kernel_size = 17
+split_ratio = 0.25
+use_ea = true
+norm_groups = 4
+dropout = 0.0
 ```
 
 ---
 ### `rgt`, `rgt_s`
 
-```
-network_g:
-    type: rgt
-    #type: rgt_s
-    img_size: 64
-    in_chans: 3
-    embed_dim: 180
-    depth: [6, 6, 6, 6, 6, 6, 6, 6]
-    num_heads: [6, 6, 6, 6, 6, 6, 6, 6]
-    mlp_ratio: 2
-    qkv_bias: true
-    qk_scale: ~
-    drop_rate: 0.0
-    attn_drop_rate: 0.0
-    drop_path_rate: 0.1
-    act_layer: "nn.GELU"
-    norm_layer: "nn.LayerNorm"
-    use_chk: false
-    img_range: 1.0
-    resi_connection: "1conv"
-    split_size: [8, 32]
-    c_ratio: 0.5
+```toml
+[network_g]
+type = "rgt"
+#type = "rgt_s"
+img_size = 64
+in_chans = 3
+embed_dim = 180
+depth = [ 6, 6, 6, 6, 6, 6, 6, 6 ]
+num_heads = [ 6, 6, 6, 6, 6, 6, 6, 6 ]
+mlp_ratio = 2.0
+qkv_bias = true
+#qk_scale = # None
+drop_rate = 0.0
+attn_drop_rate = 0.0
+drop_path_rate = 0.1
+act_layer = "nn.GELU"
+norm_layer = "nn.LayerNorm"
+use_chk = false
+img_range = 1.0
+resi_connection = "1conv"
+split_size = [ 8, 32 ]
+c_ratio = 0.5
 ```
 > [!NOTE]
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
@@ -314,42 +314,42 @@ network_g:
 ---
 ### `esrgan`
 
-```
-network_g:
-    type: esrgan
-    num_in_ch: 3
-    num_out_ch: 3
-    num_feat: 64
-    num_block: 23
-    num_grow_ch: 32
+```toml
+[network_g]
+type = "esrgan"
+num_in_ch = 3
+num_out_ch = 3
+num_feat = 64
+num_block = 23
+num_grow_ch = 32
 ```
 
 ---
 ### `safmn`, `safmn_l`
 
-```
+```toml
 network_g:
-    type: safmn
-    #type: safmn_l
-    bcie: false
-    dim: 36
-    n_blocks: 8
-    ffn_scale: 2.0
+type = "safmn"
+#type = "safmn_l"
+bcie = false
+dim = 36
+n_blocks = 8
+ffn_scale = 2.0
 ```
 
 ---
 ### `span`
 
-```
-network_g:
-    type: span
-    num_in_ch: 3
-    num_out_ch: 3
-    feature_channels: 48
-    bias: true
-    norm: false
-    img_range: 255 # only applied if norm=True
-    rgb_mean: [0.4488, 0.4371, 0.4040] # only applied if norm=True
+```toml
+[network_g]
+type = "span"
+num_in_ch = 3
+num_out_ch = 3
+feature_channels = 48
+bias = true
+norm = false
+img_range = 255 # only applied if norm = true
+rgb_mean = [ 0.4488, 0.4371, 0.4040 ] # only applied if norm = true
 ```
 
 > [!NOTE]
@@ -359,29 +359,29 @@ network_g:
 ---
 ### `srformer_light`, `srformer_medium`
 
-```
-network_g:
-    type: srformer_light
-    #type: srformer_medium
-    window_size: 16
-    img_size: 64
-    patch_size: 1
-    in_chans: 3
-    embed_dim: 60
-    depths: [6, 6, 6, 6]
-    num_heads: [6, 6, 6, 6]
-    mlp_ratio: 2
-    qkv_bias: true
-    qk_scale: ~
-    drop_rate: 0
-    attn_drop_rate: 0
-    drop_path_rate: 0.1
-    ape: false
-    patch_norm: true
-    use_checkpoint: false
-    img_range: 1
-    upsampler: 'pixelshuffledirect'
-    resi_connection: '1conv'
+```toml
+[network_g]
+type = "srformer_light"
+#type = "srformer_medium"
+window_size = 16
+img_size = 64
+patch_size = 1.0
+in_chans = 3
+embed_dim = 60
+depths = [ 6, 6, 6, 6 ]
+num_heads = [ 6, 6, 6, 6 ]
+mlp_ratio = 2.0
+qkv_bias = true
+#qk_scale = # None
+drop_rate = 0.0
+attn_drop_rate = 0.0
+drop_path_rate = 0.1
+ape = false
+patch_norm = true
+use_checkpoint = false
+img_range = 1.0
+upsampler = "pixelshuffledirect"
+resi_connection = "1conv"
 ```
 > [!NOTE]
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
@@ -389,30 +389,31 @@ network_g:
 ---
 ### `swinir_small`, `swinir_medium`
 
-```
-network_g:
-    type: swinir_small
-    #type: swinir_medium
-    flash_attn: false
-    window_size: 8
-    img_size: 32
-    patch_size: 1
-    in_chans: 3
-    embed_dim: 60
-    depths: [6, 6, 6, 6],
-    num_heads=[6, 6, 6, 6],
-    mlp_ratio: 2
-    qkv_bias: true
-    qk_scale: ~
-    drop_rate: 0
-    attn_drop_rate: 0
-    drop_path_rate: 0.1
-    ape: false
-    patch_norm: true
-    use_checkpoint: false
-    img_range: 1
-    upsampler: 'pixelshuffle'
-    resi_connection: '1conv'
+```toml
+[network_g]
+type = "swinir_small"
+#type = "swinir_medium"
+#type = "swinir_large"
+flash_attn = false
+window_size = 8
+img_size = 32
+patch_size = 1
+in_chans = 3
+embed_dim = 60
+depths = [ 6, 6, 6, 6 ]
+num_heads = [ 6, 6, 6, 6 ]
+mlp_ratio = 2
+qkv_bias = true
+#qk_scale = # None
+drop_rate = 0.0
+attn_drop_rate = 0.0
+drop_path_rate = 0.1
+ape = false
+patch_norm = true
+use_checkpoint = false
+img_range = 1.0
+upsampler = "pixelshuffle"
+resi_connection = "1conv"
 ```
 
 > [!NOTE]
