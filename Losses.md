@@ -193,7 +193,7 @@ This option sets the luma loss. Allows for matching the brightness of your gener
 [train.luma_opt]
 type = "luma_loss"
 loss_weight = 1.0
-criterion: "huber"
+criterion = "huber"
 ```
 
 Possible values for `criterion` are: `l1`, `l2` and `huber`.
