@@ -7,7 +7,7 @@ In this document each configuration option for `neosr` will be explained. [Templ
 ```toml
 [datasets.train]
 dataroot_gt = "C:\\My_Images_Folder\\gt\\"
-dataroot_lq = "C:\\My_Images_Folder\lq\\"
+dataroot_lq = "C:\\My_Images_Folder\\lq\\"
 ```
 
 - Avoid special characters in both your paths and on filenames. Although parsing UTF-8 isn't a problem in most cases, it can still potentially cause problems. If you must use special characters and you're having issues, initialize python in utf-8 mode: `python -X utf8 train.py -opt config.toml`
@@ -174,7 +174,7 @@ For a folder with images, just include the path:
 ```toml
 [datasets.train]
 dataroot_gt = "C:\\My_Images_Folder\\gt\\"
-dataroot_lq = "C:\\My_Images_Folder\lq\\"
+dataroot_lq = "C:\\My_Images_Folder\\lq\\"
 ```
 
 If you're using LMDB, both paths should end with the `.lmdb` suffix:
