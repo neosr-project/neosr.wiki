@@ -166,6 +166,7 @@ The "gt" (ground-truth) are the ideal images, the ones you want your model to tr
 For a folder with images, just include the path:
 
 ```toml
+[datasets.train]
 dataroot_gt = "C:\My_Images_Folder\gt\"
 dataroot_lq = "C:\My_Images_Folder\lq\"
 ```
@@ -173,6 +174,7 @@ dataroot_lq = "C:\My_Images_Folder\lq\"
 If you're using LMDB, both paths should end with the `.lmdb` suffix:
 
 ```toml
+[datasets.train]
 dataroot_gt = "/home/user/dataset_gt.lmdb"
 dataroot_lq = "/home/user/dataset_lq.lmdb"
 ```
@@ -186,6 +188,7 @@ The `meta_info` (*optional*) option is a text file describing the image file nam
 > If you use `create_lmdb.py` to convert all your images into an LMDB database, the `meta_info` option is not necessary, as the script will automatically generate and link it.
 
 ```toml
+[datasets.train]
 meta_info = "C:\meta_info.txt"
 ```
 
@@ -201,7 +204,7 @@ type = "disk"
 
 Or if you're using LMDB:
 
-```
+```toml
 [datasets.train.io_backend]
 type = "lmdb"
 ```
@@ -209,26 +212,22 @@ type = "lmdb"
 ---
 #### `patch_size`
 
-The `gt_size` is one of the most important options you have to change. It sets the size that each image will be cropped before being sent to the network. A random area of each image is cropped at every new epoch.
+The `patch_size` is one of the most important options you have to change. It sets the size that each image will be cropped before being sent to the network. A random area of each image is cropped at every new batch.
 
-Notes on `gt_size`:
-- gt_size is the crop size being applied to your GT. The LQ pair will be cropped to gt_size divided by your scale ratio. For example, if you set `gt_size: 128` and `scale: 4` that means your GT will be 128px and your LQ will be 32px. This is important, because if you have a different `scale` you have to adapt your gt_size, otherwise you might run out of VRAM due to your LQ crop being bigger than before. For example, using `gt_size: 128` with `scale: 1` will lead to your LQ crop being the same as your GT, which means it will consume a great amount of VRAM.
+Notes on `patch_size`:
+- patch_size is the crop size being applied to your LQ, in pixels. The GT pair will be cropped to patch_size multiplied by your scale ratio. For example, if you set `patch_size: 32` and `scale: 4` that means your GT will be 128px and your LQ will be 32px.
 
-- Commonly used *constant* values for `gt_size` are:
-    - For a *4x* model: `128`, `192`, `256`
-    - For a *2x* model: `64`, `96`, `128`
-    - For a *1x* model: `32`, `48` and `64`
+- Commonly used *constant* values for `patch_size` are: `32`, `48`, `64`, `96` and `128`.
 
-<br>
+- Depending on the arch you're using, you may encounter tensor size mismatches and other problems with some `patch_size` values. In general, multiples of 8 or 16 should work on most networks.
 
-- Depending on the arch you're using, you may encounter tensor size mismatches and other problems with some `gt_size` values. In general, multiples of 8 or 16 should work on most networks.
+- For transformers, your `patch_size` must be divisible by the window size. Standard values for window size are 8, 12, 16, 24 and 32.
 
-- For transformers, your `gt_size` must be divisible by the window size. Standard values for window size are 8, 12, 16, 24 and 32.
+- Increasing `patch_size` will lead to better end results (better model restoration accuracy), but VRAM usage will increase quadratically.
 
-- Increasing `gt_size` will lead to better end results (better model restoration accuracy), but VRAM usage will increase quadratically.
-
-```
-gt_size: 128
+```toml
+[datasets.train]
+patch_size = 48
 ```
 
 ---
@@ -242,11 +241,22 @@ Notes on `batch_size`:
 - Common batch_size values are: 4, 8 and 16. Anything higher than 64 can be considered "high batch" (in research).
 - `batch_size` sets batches **per gpu**.
 
+```toml
+[datasets.train]
+batch_size = 8
+```
+
 ---
 #### `accumulate`
 
 The `accumulate` option specifies the number of batches to be accumulated, also known as Gradient Accumulation.
 Using this option allows for effectively trading training speed for less vram usage. Your `batch_size` number will be multiplied by the `accumulate` value to train at that resulting batch. For example: if `batch_size` is 2 and `accumulate` is 8, your effective batch will be 16. Default: 1.
+
+```toml
+[datasets.train]
+accumulate = 1
+```
+
 
 ---
 #### `color: y`
@@ -254,19 +264,21 @@ Using this option allows for effectively trading training speed for less vram us
 The `color` option specifies to convert all dataset images to grayscale. This is only useful if you're training a monochrome model, and should not be on your configuration file at all unless you want your model to generate monochrome images.
 Note: you need to change the [network options](https://github.com/muslll/neosr/wiki/Arch%E2%80%90specific-options) to match the number of channels of your dataset. If you use `color: y`, the number of input and output channels of your network should be set to `1`.
 
-```
-color: y
+```toml
+[datasets.train]
+color = "y"
 ```
 
 
 ---
 #### `use_hflip`, `use_rot`
 
-The `use_hflip` and `use_rot` options are augmentations. It will rotate and flip images during training to increase variety. This is a standard basic augmentation that has been shown to improve models.
+The `use_hflip` and `use_rot` options are augmentations. It will rotate and flip images during training to increase variety. This is a standard basic augmentation that has been shown to improve models. Defaults to `true` even if not present in the configuration file.
 
-```
-use_hflip: true
-use_rot: true
+```toml
+[datasets.train]
+use_hflip = true
+use_rot = true
 ```
 
 ---
@@ -274,11 +286,10 @@ use_rot: true
 
 The `augmentations` and `aug_prob` specifies to use augmentations and their probability, respectively. Currently supported are [`MixUp`](https://arxiv.org/abs/1710.09412), [`CutMix`](https://arxiv.org/abs/1905.04899), [`ResizeMix`](https://arxiv.org/abs/2012.11101) and [`CutBlur`](https://github.com/clovaai/cutblur/). This option is specified as a list. Each probability value corresponds to their respective position in the `augmentation` list. For example:
 
-```
-datasets:
-  train:
-    augmentation: ['none', 'mixup', 'cutmix', 'resizemix', 'cutblur']
-    aug_prob: [0, 0.5, 0.5, 0.7, 0.7]
+```toml
+[datasets.train]
+augmentation = [ "none", "mixup", "cutmix", "resizemix", "cutblur" ]
+aug_prob = [ 0.0, 0.5, 0.5, 0.7, 0.7 ]
 ```
 
 The configuration above will run all 4 augmentations, giving probability 0 to none (meaning some augmentation will always be applied), 0.5 for MixUp and CutMix (50% chance of applying), and 0.7 for ResizeMix and CutBlur (70% chance). Make sure the amount of probability values and the amount of augmentation types are the same.
@@ -290,10 +301,11 @@ The configuration above will run all 4 augmentations, giving probability 0 to no
 ---
 ### `num_worker_per_gpu`
 
-The `num_worker_per_gpu` option is the number of threads used by the [Pytorch Dataloader](https://pytorch.org/docs/stable/data.html#torch.utils.data.DataLoader).
+The `num_worker_per_gpu` option is the number of threads used by the [Pytorch Dataloader](https://pytorch.org/docs/stable/data.html#torch.utils.data.DataLoader). By default, it automatically fetches the maximum amount of workers supported by the system, using python's [`os.sched_setaffinity`](https://docs.python.org/3/library/os.html#os.sched_setaffinity):
 
-```
-num_worker_per_gpu: 6
+```toml
+[datasets.train]
+num_worker_per_gpu = 6
 ```
 
 ---
@@ -301,8 +313,9 @@ num_worker_per_gpu: 6
 
 The `dataset_enlarge_ratio` option is used to artificially increase the size of the dataset. If your dataset is too small, training will reach an epoch too fast, causing slowdowns. Using this option will virtually multiply the dataset by N times, so epochs will take longer to reach.
 
-```
-dataset_enlarge_ratio: 10
+```toml
+[datasets.train]
+dataset_enlarge_ratio = 10
 ```
 
 ---
