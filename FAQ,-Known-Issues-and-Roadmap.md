@@ -15,8 +15,6 @@ No. Currently only NVIDIA gpus are supported. There's two reasons for it:
 
 Bellow is a TODO list, in order of importance and the current status. Feel free to send PRs in case you feel like contributing!
 
-- [*todo*] Remove YAML and switch all configs to TOML.
-
 - [*todo*] Switch dataloader to NVIDIA DALI.
 
 - [*todo*] Add VQGAN degradation learning from [VQD-SR](https://github.com/researchmm/VQD-SR).
