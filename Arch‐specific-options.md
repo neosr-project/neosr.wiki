@@ -11,29 +11,29 @@ Bellow are all arch-specific options. The values listed here are the defaults. *
 ---
 ### `atd`, `atd_light`
 
-```
-network_g:
-    type: atd
-    norm: false
-    img_size: 96
-    patch_size: 1
-    in_chans: 3
-    embed_dim: 210
-    depths: [6, 6, 6, 6, 6, 6]
-    num_heads: [6, 6, 6, 6, 6, 6]
-    window_size: 16
-    category_size: 256
-    num_tokens: 128
-    reducted_dim: 20
-    convffn_kernel_size: 5
-    mlp_ratio: 2.0
-    qkv_bias: true
-    norm_layer: 'nn.LayerNorm'
-    ape: false
-    patch_norm: true
-    img_range: 1.0
-    upsampler: "pixelshuffle"
-    resi_connection: "1conv"
+```toml
+[network_g]
+type = "atd" # "atd_light"
+norm = false
+img_size = 96
+patch_size = 1
+in_chans = 3
+embed_dim = 210
+depths = [ 6, 6, 6, 6, 6, 6 ]
+num_heads = [ 6, 6, 6, 6, 6, 6 ]
+window_size = 16
+category_size = 256
+num_tokens = 128
+reducted_dim = 20
+convffn_kernel_size = 5
+mlp_ratio = 2.0
+qkv_bias = true
+norm_layer = "nn.LayerNorm"
+ape = false
+patch_norm = true
+img_range = 1.0
+upsampler = "pixelshuffle"
+resi_connection = "1conv"
 ```
 
 > [!NOTE]
@@ -41,36 +41,36 @@ network_g:
 ---
 ### `compact`
 
-```
-network_g:
-    type: compact
-    num_in_ch: 3
-    num_out_ch: 3
-    num_feat: 64
-    num_conv: 16
-    act_type: 'prelu'
+```toml
+[network_g]
+type = "compact"
+num_in_ch = 3
+num_out_ch = 3
+num_feat = 64
+num_conv = 16
+act_type = "prelu"
 ```
 
 ---
 ### `craft`
 
-```
-network_g:
-    type: craft
-    flash_attn: true
-    in_chans: 3
-    img_size: 64
-    window_size: 16
-    embed_dim: 48
-    depths: [2, 2, 2, 2]
-    num_heads: [6, 6, 6, 6]
-    split_size_0: 4
-    split_size_1: 16
-    mlp_ratio: 2
-    qkv_bias: true
-    qk_scale: ~
-    img_range: 1
-    resi_connection: '1conv'
+```toml
+[network_g]
+type = "craft"
+flash_attn = true
+in_chans = 3
+img_size = 64
+window_size = 16
+embed_dim = 48
+depths = [ 2, 2, 2, 2 ]
+num_heads = [ 6, 6, 6, 6 ]
+split_size_0 = 4
+split_size_1 = 16
+mlp_ratio = 2.0
+qkv_bias = true
+#qk_scale = # None
+img_range = 1.0
+resi_connection = "1conv"
 ```
 > [!NOTE]
 > The option `flash_attn: true` makes it incompatible with official implementation.
@@ -79,38 +79,38 @@ network_g:
 ---
 ### `cugan`
 
-```
-network_g:
-    type: cugan
-    in_channels: 3
-    out_channels: 3
-    pro_mode: true
+```toml
+[network_g]
+type = "cugan"
+in_channels = 3
+out_channels = 3
+pro_mode = true
 ```
 
 ---
 ### `dat_small`, `dat_medium`, `dat_2`
 
-```
-network_g:
-    type: dat_small
-    #type: dat_medium
-    #type: dat_2
-    img_size: 64
-    in_chans: 3
-    embed_dim: 180
-    split_size: [2, 4]
-    depth: [2, 2, 2, 2]
-    num_heads: [2, 2, 2, 2]
-    expansion_factor: 4
-    qkv_bias: true
-    qk_scale: ~
-    drop_rate: 0
-    attn_drop_rate: 0
-    drop_path_rate: 0.1
-    use_chk: false
-    img_range: 1
-    resi_connection: '1conv'
-    upsampler: 'pixelshuffle'
+```toml
+[network_g]
+type = "dat_small"
+#type = "dat_medium"
+#type = "dat_2"
+img_size = 64
+in_chans = 3
+embed_dim = 180
+split_size = [ 2, 4 ]
+depth = [ 2, 2, 2, 2 ]
+num_heads = [ 2, 2, 2, 2 ]
+expansion_factor = 4
+qkv_bias = true
+#qk_scale = # None
+drop_rate = 0.0
+attn_drop_rate = 0.0
+drop_path_rate = 0.1
+use_chk = false
+img_range = 1.0
+resi_connection = "1conv"
+upsampler = "pixelshuffle"
 ```
 > [!NOTE]
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
