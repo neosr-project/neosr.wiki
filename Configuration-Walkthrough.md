@@ -4,15 +4,11 @@ In this document each configuration option for `neosr` will be explained. [Templ
 
 - Avoid special characters in both your paths and on filenames. Although parsing UTF-8 isn't a problem in most cases, it can still potentially cause problems. If you must use special characters and you're having issues, initialize python in utf-8 mode: `python -X utf8 train.py -opt config.toml`
 
-- Prefer full paths over of relative paths. Both can be used, but full paths avoid user confusion.
+- Prefer full paths over of relative paths. Both can be used, but full paths avoids user confusion.
 
 - Make sure to use slashes in the path that match your system. For Windows, backslashes should be used (`\`). For Unix-like systems (OSX and Linux), you should use normal slashes (`/`).
 
-- Use single quotation marks (`'`)for all paths (especially if they contain spaces or special characters in it).
-
 - Sub-directories are parsed by default.
-
-- Pay attention to indentation. The configuration is done in yaml (for now), so if the indentation is wrong, you may find problems.
 
 - **Do not** mix OTF degradations with `paired` and `default`. OTF should always be used with model `otf` and dataloader `otf`.
 
@@ -25,18 +21,18 @@ This section describes the relevant launch options.
 
 The `-opt` argument specifies the configuration file. It must be in YAML format.
 
-```
-python train.py -opt config.yml
+```bash
+python train.py -opt config.toml
 ```
 This option is required.
 
 ---
 #### `--auto_resume`
 
-The `--auto_resume` argument will resume training if the `name` option in your config file corresponds to an existing folder in `/experiments` and if a model is found under the `/experiments/modelname/models/` folder.
+The `--auto_resume` argument will resume training if the `name` option in your config file corresponds to an existing folder in `/experiments` and if a model is found under the `/experiments/model_name/models/` folder.
 
-```
-python train.py --auto_resume -opt config.yml
+```bash
+python train.py --auto_resume -opt config.toml
 ```
 
 ---
@@ -45,8 +41,8 @@ python train.py --auto_resume -opt config.yml
 The `--launcher` argument specifies the job launcher. This is only useful if you're doing distributed training (multiple GPUs).
 Possible options are `none`, `pytorch` and `slurm`. See the [distributed training](#distributed-training) section for more information.
 
-```
-python --launch slurm -opt config.yml
+```bash
+python -m torch.distributed.launch --nproc_per_node=2 --master_port=4321 train.py -opt options/train_realplksr.yml --launcher pytorch
 ```
 
 ## Header Options
