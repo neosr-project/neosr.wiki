@@ -73,9 +73,9 @@ range_norm = false
 [train.perceptual_opt.layer_weights]
 conv1_2 = 0.1
 conv2_2 = 0.1
-conv3_4 = 1
-conv4_4 = 1
-conv5_4 = 1
+conv3_4 = 1.0
+conv4_4 = 1.0
+conv5_4 = 1.0
 ```
 
 Possible values for `criterion` are: `l1`, `l2` and `huber`.
