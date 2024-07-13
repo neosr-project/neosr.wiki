@@ -331,74 +331,65 @@ dataset_enlarge_ratio = 10
 ---
 ## Validation
 
+This section describes the options within `[datasets.val]` and `[val]`.
+
 > [!IMPORTANT]
 > By default. validation doesn't tile the inputs. This means if your val images have large resolution, you might run out of VRAM while validation is running. For this reason, it is recommended that you tile all your validation images to smaller resolutions (such as 256x256 or 512x512) before starting training. Alternatively, use the `tile` option as mentioned bellow.
 
 The validation options, when enabled, will automatically run your model in a folder of images every time the `val_freq` iter is reached.
 For example:
 
-```
-datasets:
-    train:
-        val:
-            name: any_name
-            type: single
-            dataroot_lq: '/folder/path'
-            io_backend:
-                type: disk
-
-val:
-    val_freq: 1000
-    save_img: true
+```toml
+[datasets.val]
+name = "any_name"
+type = "single"
+dataroot_lq = "C:\\folder\\path\\"
+[val]
+val_freq: 1000
 ```
 
-The above configuration will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`) and save the images at the `visualization/` folder.
+The configuration above will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`) and save the images at the `visualization/` folder of your model.
 Alternatively, you can use a paired validation set (both GT and LQ) and calculate metrics such as PSNR and SSIM:
 
-```
-datasets:
-    train:
-        val:
-            name: any_name
-            type: paired
-            dataroot_gt: '/folder/path/gt/'
-            dataroot_lq: '/folder/path/lq/'
-            io_backend:
-                type: disk
-
-val:
-    val_freq: 1000
-    save_img: true
-    tile: 200
-    metrics:
-        psnr:
-            type: calculate_psnr
-        ssim:
-            type: calculate_ssim
-        dists:
-            type: calculate_dists
-            better: lower
+```toml
+[datasets.val]
+name = "any_name"
+type = "paired"
+dataroot_gt = "/folder/path/gt/"
+dataroot_lq = "/folder/path/lq/"
+[val]
+val_freq = 1000
+tile = 200
+[val.metrics.psnr]
+type = "calculate_psnr"
+[val.metrics.psnr]
+type = "calculate_ssim"
+[val.metrics.psnr]
+type = "calculate_dists"
+better = "lower"
 ```
 
 The option `tile` sets the number of tiles each image will be cut to during validation. This might prevent out of memory errors.
-Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, and/or with `tensorboard` or `wandb` (see Logger options below).
+Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, and/or with `tensorboard` or `wandb` (see Logger options below), as well as printed on the terminal.
 
 ---
 ## `path`
 
 The `path` options describe the path for pretrained models or resume state.
 
-```
+```toml
+[path]
 # Generator Pretrain
-pretrain_network_g: '/path/to/pretrain.pth'
+pretrain_network_g = "C:\\path\\to\\pretrain.pth"
 # Discriminator Pretrain
-pretrain_network_d: '/path/to/pretrain.pth'
+pretrain_network_d = "C:\\path\\to\\pretrain.pth"
 ```
 
 If you want to use a pretrain that has a different upscale ratio and/or you want to load a pretrain that was trained on a slight different version of the arch, you can use the following option:
 
-```
-strict_load_g: false
+```toml
+[path]
+strict_load_g = false
 ```
 
 > [!NOTE]
@@ -406,14 +397,16 @@ strict_load_g: false
 
 If you have a `.state` file that you want to load, comment out the `pretrain_network_*` option and use `resume_state` instead:
 
-```
-resume_state: '/path/to/pretrain.state'
+```toml
+[path]
+resume_state = "C:\\path\\to\\pretrain.state"
 ```
 
 If you wish to save the `experiments/` folder to another location, you can specify it using `experiments_root`:
 
-```
-experiments_root: "/path/to/folder/"
+```toml
+[path]
+experiments_root = "C:\\path\\to\\folder\\"
 ``` 
 
 ---
@@ -422,14 +415,14 @@ experiments_root: "/path/to/folder/"
 These options describe which network architecture should be used. For a list of supported architectures, see the neosr [`readme.md`](readme.md).
 Unless the template files has some network parameter explicitly commented, all network parameters are set to defaults based on their research papers. This means that you don't need to manually type any parameters, just use their names. For example:
 
+```toml
+[network_g]
+type = rgt
+[network_d]
+type = unet
 ```
-network_g:
-    type: atd_light
 
-network_d:
-    type: patchgan
-```
-The above option will train the ATD-light generator with the PatchGAN discriminator.
+The above option will train the RGT generator with the U-Net discriminator.
 
 > [!IMPORTANT]
 > Some networks have a parameter to specify the upscaling factor. These should be set to the same value as your `scale` option.
