@@ -273,6 +273,7 @@ with_idt = false
 [network_g]
 type = "realplksr"
 #type = "realplksr_s"
+dysample = false
 dim = 64
 n_blocks = 28
 kernel_size = 17
@@ -355,6 +356,23 @@ rgb_mean = [ 0.4488, 0.4371, 0.4040 ] # only applied if norm = true
 > [!NOTE]
 > By default, SPAN is not fully compatible with original implementation. To make it compatible, use option `norm: true`.
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
+
+---
+### `span`
+
+```toml
+[network_g]
+type = "spanplus"
+#type = "spanplus_sts"
+#type = "spanplus_s"
+#type = "spanplus_st"
+num_in_ch = 3
+num_out_ch = 3
+blocks = [4]
+feature_channels = 48
+drop_rate = 0.0
+upsampler = "dys"  # "lp", "ps", "conv"- only 1x
+```
 
 ---
 ### `srformer_light`, `srformer_medium`
