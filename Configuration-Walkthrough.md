@@ -52,8 +52,8 @@ python -m torch.distributed.launch --nproc_per_node=2 --master_port=4321 train.p
 
 The `name` option sets the folder name where your training files will be stored. It's a convention to use a prefix based on the scale factor of the model you're training:
 
-```
-name: 4x_mymodel
+```toml
+name = "4x_mymodel"
 ```
 
 ---
@@ -61,8 +61,8 @@ name: 4x_mymodel
 
 The `model_type` option specifies which model should be used. If you are training with a `paired` or `single` dataset, you should set it to `default`:
 
-```
-model_type: default
+```toml
+model_type = "image" # "otf"
 ```
 
 If you want to use on-the-fly degradations, set it to `otf` instead.
@@ -72,8 +72,8 @@ If you want to use on-the-fly degradations, set it to `otf` instead.
 
 The `scale` option sets the scale ratio of your generator. It can be 1x, 2x or 4x:
 
-```
-scale: 4
+```toml
+scale = 4
 ```
 
 ---
@@ -82,8 +82,8 @@ scale: 4
 The `num_gpu` sets the number of GPUs. You don't have to specify this option, unless you're doing distributed training.
 Default is 'auto', which gets the number of gpus using [`torch.cuda.device_count`](https://pytorch.org/docs/stable/generated/torch.cuda.device_count.html).
 
-```
-num_gpu: auto
+```toml
+num_gpu = auto
 ```
 
 ---
@@ -94,12 +94,12 @@ The `use_amp` option enables [Automatic Mixed Precision](https://pytorch.org/blo
 > [!IMPORTANT]
 > Beware AMP can cause loss of precision and **may cause instabilities**. Not all functions are yet implemented in `bfloat16`, so if you find an error while using it, please update to Pytorch Nightly and report on [issues](https://github.com/muslll/neosr/issues).
 
-```
-# Turing or above
-use_amp: true
+```toml
+# Turing or newer
+use_amp = true
 
-# Ampere or above
-bfloat16: true
+# Ampere or newer
+bfloat16 = true
 ```
 
 ---
@@ -107,8 +107,8 @@ bfloat16: true
 
 This option specifies to use [TF32](https://blogs.nvidia.com/blog/tensorfloat-32-precision-format/) or double bfloat16 (determined by your hardware and the heuristics of [`set_float32_matmul_precision`](https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html)) in all float32 precision operations. In practice, it increases performance without affecting final results in most cases. 
 
-```
-fast_matmul: true
+```toml
+fast_matmul = true
 ```
 
 ---
@@ -116,8 +116,8 @@ fast_matmul: true
 
 The `compile` option is experimental. This option enables pytorch's new [`torch.compile()`](https://pytorch.org/get-started/pytorch-2.0/#pytorch-2x-faster-more-pythonic-and-as-dynamic-as-ever), which can speed up training.
 
-```
-compile: true
+```toml
+compile = true
 ```
 
 > [!NOTE]
@@ -132,8 +132,8 @@ The `manual_seed` option enables [deterministic](https://pytorch.org/docs/stable
 > If you are not making experiments and just want to train a real-world model, leave this option commented, otherwise training performance will decrease significantly.
 
 
-```
-manual_seed: 1024
+```toml
+manual_seed = 1024
 ```
 **Note**: Using high seeds is recommended because of `torch.Generator`.
 
@@ -142,9 +142,8 @@ manual_seed: 1024
 
 This section describes the options within:
 
-```
-datasets:
-    train:
+```toml
+[datasets.train]
 ```
 
 ---
@@ -152,11 +151,11 @@ datasets:
 
 The `type` option specifies the type of dataset loader.
 Possible options are `paired`, `single` and `otf`. The `single` type should only be used for inference, not training. The `paired` option is the default one and will only work if you have LQ images set in `dataroot_lq`. The `otf` type is meant to be used together with `model: otf`.
-```
-datasets:
-    train:
-        type: paired # For paired datasets
-        #type: otf # For on-the-fly degradations
+
+```toml
+[datasets.train]
+type = "paired" # For paired datasets
+#type = "otf" # For on-the-fly degradations
 ```
 
 ---
@@ -165,14 +164,17 @@ datasets:
 The `dataroot_gt` and `dataroot_lq` options are the folder paths to your dataset. This can be either normal images or an LMDB database.
 The "gt" (ground-truth) are the ideal images, the ones you want your model to transform your images to. The "lq" (low quality) images are the degraded ones.
 For a folder with images, just include the path:
+
+```toml
+dataroot_gt = "C:\My_Images_Folder\gt\"
+dataroot_lq = "C:\My_Images_Folder\lq\"
 ```
-dataroot_gt: 'C:\My_Images_Folder\gt\'
-dataroot_lq: 'C:\My_Images_Folder\lq\'
-```
+
 If you're using LMDB, both paths should end with the `.lmdb` suffix:
-```
-dataroot_gt: '/home/user/dataset_gt.lmdb'
-dataroot_lq: '/home/user/dataset_lq.lmdb'
+
+```toml
+dataroot_gt = "/home/user/dataset_gt.lmdb"
+dataroot_lq = "/home/user/dataset_lq.lmdb"
 ```
 
 ---
@@ -180,37 +182,32 @@ dataroot_lq: '/home/user/dataset_lq.lmdb'
 
 The `meta_info` (*optional*) option is a text file describing the image file names. This is *optional*, but recommended to avoid unexpected training aborts due to dataset errors such as file name mismatches.
 
-To generate the meta_info, you can use the script [generate_meta_info.py](https://github.com/muslll/neosr/tree/master/dataset/util).
-
 > [!NOTE]
 > If you use `create_lmdb.py` to convert all your images into an LMDB database, the `meta_info` option is not necessary, as the script will automatically generate and link it.
 
-```
-meta_info: 'C:\meta_info.txt'
+```toml
+meta_info = "C:\meta_info.txt"
 ```
 
 ---
 #### `io_backend`
 
-The `io_backend` type option has two possible variables: `disk` or `lmdb`. If you're using a folder with images, config should be:
+The `io_backend` type option has two possible variables: `disk` or `lmdb`. The option "disk" is the default, even if not present in the configuration file. If you're using a folder with images, config should be:
+
+```toml
+[datasets.train.io_backend]
+type = "disk"
 ```
-datasets:
-    train:
-        io_backend:
-            type: disk
-```
+
 Or if you're using LMDB:
+
 ```
-datasets:
-    train:
-        io_backend:
-            type: lmdb
+[datasets.train.io_backend]
+type = "lmdb"
 ```
-> [!WARNING]
-> The package `lmdb` must be installed. Currently, the PyPi package only works with python <3.11. If you wish to use `lmdb`, downgrade the python version to 3.11 and install it using `pip`.
 
 ---
-#### `gt_size`
+#### `patch_size`
 
 The `gt_size` is one of the most important options you have to change. It sets the size that each image will be cropped before being sent to the network. A random area of each image is cropped at every new epoch.
 
