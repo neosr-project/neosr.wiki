@@ -328,7 +328,7 @@ num_grow_ch = 32
 ### `safmn`, `safmn_l`
 
 ```toml
-network_g:
+[network_g]
 type = "safmn"
 #type = "safmn_l"
 bcie = false
