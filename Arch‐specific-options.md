@@ -62,6 +62,11 @@ use_sn = true
 > The discriminator `patchgan` uses learning rate of `1e-4` and GAN weight of `0.1`. Different settings may result in incorrect convergence or NaN.
 
 ---
+## Generators
+
+Bellow are supported generators and their parameters.
+
+---
 ### `atd`, `atd_light`
 
 ```toml
