@@ -2,12 +2,12 @@ In this document each configuration option for `neosr` will be explained. [Templ
 
 ## Initial Notes
 
-- Make sure to use slashes in the path that match your system. For Windows, double-backslashes should be used (`\\`). For Unix-like systems (OSX and Linux), you should use normal slashes (`/`). For example:
+- Make sure to use single-quotes (`'`) instead of double-quotes (`"`) in the paths if you are on Windows (not applied to unix-like systems). This applies for `dataroot_*` and other options that expects system paths, but *not* other options. For example:
 
 ```toml
 [datasets.train]
-dataroot_gt = "C:\\My_Images_Folder\\gt\\"
-dataroot_lq = "C:\\My_Images_Folder\\lq\\"
+dataroot_gt = 'C:\My_Images_Folder\gt\'
+dataroot_lq = 'C:\My_Images_Folder\lq\'
 ```
 
 - Avoid special characters in both your paths and on filenames. Although parsing UTF-8 isn't a problem in most cases, it can still potentially cause problems. If you must use special characters and you're having issues, initialize python in utf-8 mode: 
@@ -177,8 +177,8 @@ For a folder with images, just include the path:
 
 ```toml
 [datasets.train]
-dataroot_gt = "C:\\My_Images_Folder\\gt\\"
-dataroot_lq = "C:\\My_Images_Folder\\lq\\"
+dataroot_gt = 'C:\My_Images_Folder\gt\'
+dataroot_lq = 'C:\My_Images_Folder\lq\'
 ```
 
 If you're using LMDB, both paths should end with the `.lmdb` suffix:
@@ -199,7 +199,7 @@ The `meta_info` (*optional*) option is a text file describing the image file nam
 
 ```toml
 [datasets.train]
-meta_info = "C:\\meta_info.txt"
+meta_info = 'C:\meta_info.txt'
 ```
 
 ---
@@ -343,7 +343,7 @@ For example:
 [datasets.val]
 name = "any_name"
 type = "single"
-dataroot_lq = "C:\\folder\\path\\"
+dataroot_lq = 'C:\folder\path\'
 [val]
 val_freq = 1000
 ```
@@ -380,9 +380,9 @@ The `path` options describe the path for pretrained models or resume state.
 ```toml
 [path]
 # Generator Pretrain
-pretrain_network_g = "C:\\path\\to\\pretrain.pth"
+pretrain_network_g = 'C:\path\to\pretrain.pth'
 # Discriminator Pretrain
-pretrain_network_d = "C:\\path\\to\\pretrain.pth"
+pretrain_network_d = 'C:\path\to\pretrain.pth'
 ```
 
 If you want to use a pretrain that has a different upscale ratio and/or you want to load a pretrain that was trained on a slight different version of the arch, you can use the following option:
@@ -399,14 +399,14 @@ If you have a `.state` file that you want to load, comment out the `pretrain_net
 
 ```toml
 [path]
-resume_state = "C:\\path\\to\\pretrain.state"
+resume_state = 'C:\path\to\pretrain.state'
 ```
 
 If you wish to save the `experiments/` folder to another location, you can specify it using `experiments_root`:
 
 ```toml
 [path]
-experiments_root = "C:\\path\\to\\folder\\"
+experiments_root = 'C:\path\to\folder\'
 ``` 
 
 If you wish to print the network structure on the logger, for debugging purposes, use `print_network`:
