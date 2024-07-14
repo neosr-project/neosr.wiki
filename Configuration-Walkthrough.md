@@ -2,11 +2,11 @@ In this document each configuration option for `neosr` will be explained. [Templ
 
 ## Initial Notes
 
-- Make sure to use single-quotes (`'`) instead of double-quotes (`"`) in the paths if you are on Windows (not applied to unix-like systems). This applies for `dataroot_*` and other options that expects system paths, but *not* other options. For example:
+- Make sure to use single-quotes (`'`) instead of double-quotes (`"`) in the paths if you are on Windows (not applied to unix-like systems). This applies for `dataroot_*` and other options that expects system paths, but **not** other options. For example:
 
 ```toml
 [datasets.train]
-dataroot_gt = 'C:\My_Images_Folder\gt\'
+dataroot_gt = 'C:\My_Images_Folder\gt\' # notice the single-quote '
 dataroot_lq = 'C:\My_Images_Folder\lq\'
 ```
 
