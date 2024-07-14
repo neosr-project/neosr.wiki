@@ -9,6 +9,59 @@ Bellow are all arch-specific options. The values listed here are the defaults. *
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
+## Discriminators
+
+Bellow are supported discriminators and their parameters.
+
+---
+### `ea2fpn`
+
+```toml
+[network_d]
+type = "ea2fpn"
+class_num = 6
+encoder_channels = [512, 256, 128, 64]
+pyramid_channels = 64
+segmentation_channels = 64
+dropout = 0.2
+```
+
+> [!NOTE]
+> The discriminator `ea2fpn` uses learning rate of `8e-4` and GAN weight of `0.3`. Different settings may result in incorrect convergence.
+
+---
+### `unet`
+
+```toml
+[network_d]
+type = "unet"
+num_in_ch = 3
+num_feat = 64
+skip_connection = true
+```
+
+> [!NOTE]
+> The discriminator `unet` uses learning rate of `1e-4` and GAN weight of `0.1`. Different settings may result in incorrect convergence or NaN.
+
+---
+### `patchgan`
+
+```toml
+[network_d]
+type = "patchgan"
+num_in_ch = 3
+num_feat = 64
+num_layers = 3
+max_nf_mult = 8
+use_sigmoid = false
+use_sn = true
+#norm_type = # None
+```
+
+> [!NOTE]
+> The discriminator `patchgan` uses learning rate of `1e-4` and GAN weight of `0.1`. Different settings may result in incorrect convergence or NaN.
+
+---
 ### `atd`, `atd_light`
 
 ```toml
@@ -266,6 +319,9 @@ sparse_dilations = [ 1, 2, 3, 4 ]
 with_idt = false
 ```
 
+> [!NOTE]
+> The generator `plksr` uses learning rate of `5e-4` or lower. Different settings may result in incorrect convergence or NaN.
+
 ---
 ### `realplksr`, `realplksr_s`
 
@@ -282,6 +338,9 @@ use_ea = true
 norm_groups = 4
 dropout = 0.0
 ```
+
+> [!NOTE]
+> The generator `realplksr` uses learning rate of `5e-4` or lower. Different settings may result in incorrect convergence or NaN.
 
 ---
 ### `rgt`, `rgt_s`
