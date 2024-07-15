@@ -668,3 +668,6 @@ Or through pytorch:
 ```bash
 python -m torch.distributed.launch --nproc_per_node=8 --master_port=29500 train.py -opt config.toml --launcher pytorch
 ```
+
+> [!NOTE]
+> The env var CUDA_VISIBLE_DEVICES might be needed to make sure all devices are visible. You can either set it using `~/.profile` or by passing it directly on the command line before python: `CUDA_VISIBLE_DEVICES=0,1,2,3,4 python ...`
