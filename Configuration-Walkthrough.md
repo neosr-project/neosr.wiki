@@ -52,7 +52,7 @@ The `--launcher` argument specifies the job launcher. This is only useful if you
 Possible options are `none`, `pytorch` and `slurm`. See the [distributed training](#distributed-training) section for more information.
 
 ```bash
-python -m torch.distributed.launch --nproc_per_node=2 --master_port=4321 train.py -opt config.toml --launcher pytorch
+python -m torch.distributed.launch --nproc_per_node=8 --master_port=29500 train.py -opt config.toml --launcher pytorch
 ```
 
 ## Header Options
@@ -662,5 +662,5 @@ pytorch train.py --launcher slurm -opt options.yml
 Or through pytorch:
 
 ```bash
-python -m torch.distributed.launch --nproc_per_node=2 --master_port=4321 train.py -opt config.toml --launcher pytorch
+python -m torch.distributed.launch --nproc_per_node=8 --master_port=29500 train.py -opt config.toml --launcher pytorch
 ```
