@@ -142,7 +142,7 @@ resi_connection = "1conv"
 type = "cugan"
 in_channels = 3
 out_channels = 3
-pro_mode = true
+pro = true
 ```
 
 ---
