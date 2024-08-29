@@ -33,7 +33,7 @@ Possible values for `type` are: `L1Loss`, `MSELoss` (also known as L2), [`HuberL
 ---
 ### `mssim_opt`, `mssim_loss`
 
-The `mssim_opt` option defines the Multi-scale [SSIM](https://en.wikipedia.org/wiki/Structural_similarity_index_measure) loss. The implementation on neosr has been adapted from ["A better pytorch-based implementation for the mean structural similarity. Differentiable simpler SSIM and MS-SSIM."](https://github.com/lartpang/mssim.pytorch), and modified to support [CosineSimilarity](https://en.wikipedia.org/wiki/Cosine_similarity) and clipping, which allows better color consistency and less noise.
+The `mssim_opt` option defines the Multi-scale [SSIM](https://en.wikipedia.org/wiki/Structural_similarity_index_measure) loss. The implementation on neosr has been adapted from ["A better pytorch-based implementation for the mean structural similarity. Differentiable simpler SSIM and MS-SSIM."](https://github.com/lartpang/mssim.pytorch).
 The options bellow are the defaults when calling `mssim` function by itself:
 
 ```toml
@@ -43,16 +43,10 @@ loss_weight = 1.0
 window_size = 11
 sigma = 1.5
 in_channels = 3
-cosim = true
-clip = false
-cosim_lambda = 2
 K1 = 0.01
 K2 = 0.03
 L = 1
 ```
-
-> [!IMPORTANT]
-> `mssim` loss should be avoided if training from scratch. It is recommended to start models using `L1Loss` or `chc` first, and then switch to `mssim` after a couple of iters (~10k) to avoid instability.
 
 ---
 ### `perceptual_opt`, `vgg_perceptual_loss`
@@ -163,7 +157,7 @@ Possible values for `criterion` are: `l1`, `l2`, `huber`, and `chc`.
 ---
 ### `match_lq_colors`
 
-This option specifies to match color and luma from your LQ images, instead of the GT images. Can increase stability if your dataset has too much variations in color/luma.
+This option specifies to match color and luma from your LQ images, instead of the GT images. Can increase stability if your dataset has too much variations in color/luma. Only applicable if `consistency_loss` is enabled.
 
 ```
 [train]
@@ -171,29 +165,17 @@ match_lq_colors = true
 ```
 
 ---
-### `color_opt`, `color_loss`
+### `consistency_opt`, `consistency_loss`
 
-This option sets the color loss. In this loss, images are transformed to YCbCr, and only CbCr channels (colors) are stacked in a tensor to calculate the distance between GT and LQ.
-
-```toml
-[train.color_opt]
-type = "color_loss"
-loss_weight = 1.0
-criterion = "huber"
-```
-
-Possible values for `criterion` are: `l1`, `l2`, `huber`, and `chc_loss`.
-
----
-### `luma_opt`, `luma_loss`
-
-This option sets the luma loss. Allows for matching the brightness of your generated images to GT or LQ (see `match_lq` option). In this loss, images have the gamma linearized, transformed from sRGB to Y from CIE XYZ (luma only), and then transformed to Y to L* (from CIE L*a*b*).
+This option sets the color and luma consistency loss. It allows for matching the brightness and colors of your generated images to GT or LQ (see `match_lq` option). The loss uses [Oklab](https://bottosson.github.io/posts/oklab/) and [CIE L*](https://en.wikipedia.org/wiki/CIELAB_color_space) color space transforms, as well as [Cosine Similarity](https://en.wikipedia.org/wiki/Cosine_similarity).
 
 ```toml
-[train.luma_opt]
-type = "luma_loss"
+[train.consistency_opt]
+type = "consistency_loss"
 loss_weight = 1.0
-criterion = "huber"
+criterion = "chc" # "l1"
+blur = true
+cosim = true
+saturation = 1.0
+brightness = 1.0
 ```
-
-Possible values for `criterion` are: `l1`, `l2` and `huber`.
