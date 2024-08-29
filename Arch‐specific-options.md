@@ -243,17 +243,6 @@ gc = 32
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
-### `efen`
-
-```toml
-[network_g]
-type = "efen"
-channels = 48
-num_DFEB = 8
-```
-
-
----
 ### `hat_s`, `hat_m`, `hat_l`
 
 ```toml
@@ -286,6 +275,109 @@ resi_connection = "1conv"
 ```
 > [!NOTE]
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
+
+---
+### `hit_srf`, `hit_srf_medium`, `hit_srf_large`
+
+```toml
+[network_g]
+type = "hit_srf"
+#type = "hit_srf_medium"
+#type = "hit_srf_large"
+img_size = 64
+patch_size = 1
+in_chans = 3
+embed_dim = 60
+depths = [6, 6, 6, 6]
+num_heads = [6, 6, 6, 6]
+base_win_size = [8, 8]
+mlp_ratio = 2.0
+drop_rate = 0.0
+value_drop_rate = 0.0
+drop_path_rate = 0.0
+norm_layer = nn.LayerNorm
+ape = false
+patch_norm = true
+use_checkpoint = false
+img_range = 1.0
+upsampler="pixelshuffledirect"
+resi_connection = "1conv"
+hier_win_ratios = [0.5, 1, 2, 4, 6, 8]
+```
+> [!NOTE]
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
+
+---
+### `hma`, `hma_medium`, `hma_large`
+
+```toml
+type = "hma"
+#type = "hma_medium"
+#type = "hma_large"
+img_size = 64
+patch_size = 1
+in_chans = 3
+embed_dim = 60
+depths = [6, 6, 6, 6]
+num_heads = [6, 6, 6, 6]
+window_size = 8
+interval_size = 4
+mlp_ratio = 2.0
+qkv_bias = true
+#qk_scale= # None
+drop_rate = 0.0
+attn_drop_rate = 0.0
+drop_path_rate = 0.1
+norm_layer = nn.LayerNorm
+ape = false
+patch_norm = true
+img_range = 1.0
+upsampler = "pixelshuffle"
+resi_connection = "1conv
+```
+> [!NOTE]
+> `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
+
+---
+### `man`, `man_tiny`, `man_light`
+
+```toml
+type = "man"
+#type = "man_tiny"
+#type = "man_light"
+n_resblocks = 36
+n_resgroups = 1
+n_colors = 3
+n_feats = 180
+res_scale = 1.0
+```
+
+---
+### `mosr`, `mosr_t`
+
+```toml
+type = "mosr"
+#type = "mosr_t"
+in_ch = 3
+out_ch = 3
+n_block = 24
+dim = 64
+upsampler = "ps" # "gps" "dys"
+drop_path = 0.0
+kernel_size = 7
+expansion_ratio = 1.5
+conv_ratio = 1.0
+```
+
+---
+### `msdan`
+
+```toml
+[network_g]
+type = "msdan"
+channels = 48
+num_DFEB = 8
+```
 
 ---
 ### `omnisr`
@@ -390,7 +482,7 @@ num_grow_ch = 32
 ```
 
 ---
-### `safmn`, `safmn_l`
+### `safmn`, `safmn_l`, `light_safmnpp`
 
 ```toml
 [network_g]
@@ -422,7 +514,7 @@ rgb_mean = [ 0.4488, 0.4371, 0.4040 ] # only applied if norm = true
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
-### `span`
+### `spanplus`
 
 ```toml
 [network_g]
