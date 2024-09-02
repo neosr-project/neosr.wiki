@@ -29,7 +29,7 @@ This section describes the relevant launch options.
 ---
 #### `-opt`
 
-The `-opt` argument specifies the configuration file. It must be in YAML format.
+The `-opt` argument specifies the configuration file. It must be in TOML format.
 
 ```bash
 python train.py -opt config.toml
