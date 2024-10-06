@@ -44,6 +44,20 @@ skip_connection = true
 > The discriminator `unet` uses learning rate of `1e-4` and GAN weight of `0.1`. Different settings may result in incorrect convergence or NaN.
 
 ---
+### `dunet`
+
+```toml
+[network_d]
+type = "dunet"
+in_ch = 3
+dim = 64
+```
+
+> [!NOTE]
+> The discriminator `dunet` uses learning rate of `1e-4` and GAN weight of `0.1`. Different settings may result in incorrect convergence or NaN.
+
+
+---
 ### `patchgan`
 
 ```toml
