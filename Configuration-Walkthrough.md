@@ -359,6 +359,7 @@ Alternatively, you can use a paired validation set (both GT and LQ) and calculat
 [datasets.val]
 name = "any_name"
 type = "paired"
+save_img = false
 dataroot_gt = "/folder/path/gt/"
 dataroot_lq = "/folder/path/lq/"
 [val]
@@ -373,7 +374,7 @@ type = "calculate_dists"
 better = "lower"
 ```
 
-The option `tile` sets the number of tiles each image will be cut to during validation. This might prevent out of memory errors.
+The option `tile` sets the number of tiles each image will be cut to during validation. This might prevent out of memory errors. The option `save_img` defaults to True, but when set to False, validation will run and metrics will be shown in the log, however the images won't be saved.
 Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, and/or with `tensorboard` or `wandb` (see Logger options below), as well as printed on the terminal.
 
 ---
