@@ -49,6 +49,17 @@ L = 1
 ```
 
 ---
+### `ncc_opt`, `ncc_loss`
+
+This option sets the NCC loss. It uses Normalized [Cross-Correlation](https://en.wikipedia.org/wiki/Cross-correlation).
+
+```toml
+[train.ncc_opt]
+type = "ncc_loss"
+loss_weight = 1.0
+```
+
+---
 ### `perceptual_opt`, `vgg_perceptual_loss`
 
 This option sets the perceptual loss. It uses the VGG19 network to extract features from images.
