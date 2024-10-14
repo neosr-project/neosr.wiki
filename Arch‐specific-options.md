@@ -481,6 +481,25 @@ c_ratio = 0.5
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
+### `eimn`, `eimn_a`, `eimn_l`
+
+```toml
+[network_g]
+type = "eimn"
+#type = "eimn_a"
+#type = "eimn_l"
+embed_dims = 64
+scale = upscale
+depths = 1
+mlp_ratios = 2.66
+drop_rate = 0.0
+drop_path_rate = 0.0
+num_stages = 16
+freeze_param = false
+norm = "nn.BatchNorm2d"
+```
+
+---
 ### `esrgan`
 
 ```toml
