@@ -494,6 +494,32 @@ num_grow_ch = 32
 ```
 
 ---
+### `grformer`, `grformer_medium`, `grformer_large`
+
+```toml
+[network_g]
+type = "grformer"
+#type = "grformer_medium"
+#type = "grformer_large"
+img_size = 64
+in_chans = 3
+window_size = [8, 32]
+embed_dim = 60
+depths = [ 6, 6, 6, 6 ]
+num_heads = [ 3, 3, 3, 3 ]
+mlp_ratio = 2.0
+qkv_bias = true
+#qk_scale = # None
+drop_rate = 0.0
+attn_drop_rate = 0.0
+drop_path_rate = 0.1
+norm_layer = "nn.LayerNorm"
+ape = false
+patch_norm = true
+img_range = 1.0
+```
+
+---
 ### `safmn`, `safmn_l`, `light_safmnpp`
 
 ```toml
