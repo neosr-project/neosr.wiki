@@ -7,9 +7,17 @@ No. Currently only NVIDIA gpus are supported. There's two reasons for it:
 - ROCm support is very limited at the moment, only Linux works somewhat and on few gpus.
 - I don't have one of the supported gpus to test if neosr is running correctly.
 
+> I'm getting memory issues on windows!
+
+If you are on Windows, increase your page file size: View advanced system settings > Advanced > Performance Settings > Advanced > Change > Uncheck "Automatically manage paging file size for all users". Then set "Custom Size" and choose a high number (>10gb).
+
+> I'm getting NaN during training!
+
+This could be due to multiple reasons. In general, use the default configuration templates and it should work. If it is not, try changing the discriminator and learning rates. A 'safe' setting is to use [`unet`](https://github.com/muslll/neosr/wiki/Arch%E2%80%90specific-options#unet) with learning rate of `1e-4`. If that doesn't work, try disabling AMP. If you're really stuck, please report it on our [discord](https://discord.gg/NN2HGtJ3d6).
+
 # Known Issues
 
-- Learning rate changes after starting training are not working as it should. While using Adan optimizer, some schedulers such as `MultiStepLR` don't work as expected. For now, `ConsideAnnealing` use is recommended for Adan.
+- Learning rate changes after starting training are not working as it should. Use Schedule-Free to avoid changing learning rates, or `ConsideAnnealing` instead of step scheduler.
 
 # Roadmap
 
