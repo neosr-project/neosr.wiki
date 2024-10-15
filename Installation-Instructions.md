@@ -22,7 +22,7 @@ Install Python and Git. `neosr` supports Python 3.12, other versions are not rec
 
 #### Windows
 
-Use `winget`:
+Use `winget` through PowerShell:
 ```powershell
 winget install Python.Python.3.12 Git.Git
 ```
