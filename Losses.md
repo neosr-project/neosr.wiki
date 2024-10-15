@@ -68,7 +68,7 @@ This option sets the perceptual loss. It uses the VGG19 network to extract featu
 [train.perceptual_opt]
 type = "vgg_perceptual_loss"
 loss_weight = 1.0
-criterion = "huber"
+criterion = "pdl" # "chc"
 patchloss = true
 ipk = true
 patch_weight = 1.0
@@ -83,7 +83,8 @@ conv4_4 = 1.0
 conv5_4 = 1.0
 ```
 
-Possible values for `criterion` are: `l1`, `l2` and `huber`.
+Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `pdl`.
+The `pdl` criterion implements ["Projected Distribution Loss"](https://arxiv.org/abs/2012.09289).
 
 
 The options `patchloss`, `ipk` and `perceptual_patch_weight` specifies to use [Patch Loss](https://github.com/Suanmd/Patch-Loss-for-Super-Resolution). By default, those options are disabled. The option `patchloss` enables Feature Patch Kernel, as described in the [paper](https://www.sciencedirect.com/science/article/pii/S0031320323002108). The option `ipk` enables Image Patch Kernel.
@@ -164,6 +165,19 @@ corner = true
 ```
 
 Possible values for `criterion` are: `l1`, `l2`, `huber`, and `chc`.
+
+---
+### `kl_opt`, `kl_loss`
+
+This option specifies to use the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback-Leibler_divergence) loss.
+
+```toml
+[train.kl_opt]
+type = "kl_loss"
+loss_weight = 1.0
+```
+> [!NOTE]
+> KL-loss should only be enabled if using a pretrained model. Enabling it from scratch may cause incorrect results or NaN.
 
 ---
 ### `match_lq_colors`
