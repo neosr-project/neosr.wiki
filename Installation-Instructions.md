@@ -1,44 +1,84 @@
-Install the latest proprietary NVIDIA drivers.
+## NVIDIA Drivers
 
-Windows: download from [official nvidia website](https://www.nvidia.com/en-us/drivers/).
+Install the latest proprietary NVIDIA drivers. The minimum supported CUDA version on neosr will always be the same as [Pytorch's latest release](https://pytorch.org/get-started/locally/).
 
-Linux-based systems: it is recommended that you install the proprietary drivers by adding the official repository. `cudatoolkit` is recommended as well.
+#### Windows
 
+Download and install from [official nvidia website](https://www.nvidia.com/en-us/drivers/).
 
-Install Python 3.12 and Git:
+#### Linux-based systems
 
-Windows: use `winget`:
-```
+It is recommended that you install the proprietary drivers by adding the official repository to your package manager. Follow the instructions on [NVIDIA website](https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/#choose-an-installation-method).
+The package `cuda-toolkit` is recommended as well. The `open-dkms` versions of the drivers have not been tested, but they should work as well. If you have issues with open-dkms, use the older dkms instead. Verify the CUDA version by using `nvidia-smi` on command line.
+
+> [!NOTE]
+> Proprietary drivers are required, since we need CUDA.
+
+---
+
+## Python and Git
+
+Install Python and Git. `neosr` supports Python 3.12, other versions are not recommended or supported.
+
+#### Windows
+
+Use `winget`:
+```powershell
 winget install Python.Python.3.12 Git.Git
 ```
 
-Install Poetry:
+#### Linux-based systems
 
+Use your package manager. After installing, make sure your default `python` PATH leads to version 3.12. You can ensure that by using `update-alternatives`:
+
+```bash
+update-alternatives --install /usr/bin/python python /usr/bin/python3.12 1
+update-alternatives --config python
 ```
+
+---
+
+## Poetry:
+
+Install [Poetry](https://python-poetry.org/docs/#installation). This step is OS-independent:
+
+```bash
 pip install pipx
 pipx install poetry
 pipx ensurepath
 ```
 
-Clone the repository and enter the dir:
+Verify the installation by checking poetry version:
+```bash
+poetry --version
 ```
+
+---
+
+## Clone and Install `neosr`
+
+Clone the repository and enter the dir:
+
+```bash
 git clone https://github.com/muslll/neosr
 cd neosr
 ```
 
 Install `neosr` through poetry:
 
-```
+```bash
 poetry install --sync
 ```
-Poetry will install all dependencies based on the pyproject and poetry.lock, making the env not only isolated but also reproducible.
 
+Poetry will install all dependencies based on the pyproject and poetry.lock, making the env not only isolated but also reproducible.
 
 ---
 
 ## Updating `neosr`
 
-```
+Use git and poetry to update `neosr`:
+
+```bash
 git pull
 git fetch
 poetry install --sync
