@@ -72,6 +72,9 @@ poetry install --sync
 
 Poetry will install all dependencies based on the pyproject and poetry.lock, making the env not only isolated but also reproducible.
 
+> [!NOTE]
+> You should use `poetry shell` on the neosr directory to enter the env before training.
+
 ---
 
 ## Updating `neosr`
