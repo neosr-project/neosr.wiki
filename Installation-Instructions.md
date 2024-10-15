@@ -1,6 +1,7 @@
 Install the latest proprietary NVIDIA drivers.
 
 Windows: download from [official nvidia website](https://www.nvidia.com/en-us/drivers/).
+
 Linux-based systems: it is recommended that you install the proprietary drivers by adding the official repository. `cudatoolkit` is recommended as well.
 
 
@@ -28,6 +29,17 @@ cd neosr
 Install `neosr` through poetry:
 
 ```
-poetry install
+poetry install --sync
 ```
 Poetry will install all dependencies based on the pyproject and poetry.lock, making the env not only isolated but also reproducible.
+
+
+---
+
+## Updating `neosr`
+
+```
+git pull
+git fetch
+poetry install --sync
+```
