@@ -1,9 +1,9 @@
 # Welcome to the `neosr` wiki!
 
 Articles:
-- [Installation Instructions](https://github.com/muslll/neosr/wiki/Installation-Instructions)
+- [Installation Instructions](https://github.com/muslll/neosr/wiki/Installation-Instructions) - Recommended setup on different systems
 
-- [Configuration Walkthrough](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough) - main article on how to use `neosr`
+- [Configuration Walkthrough](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough) - Main article on how to use `neosr`
 
 - [Arch-specific options](https://github.com/muslll/neosr/wiki/Arch%E2%80%90specific-options) - All possible network parameters under `network_g`
 
