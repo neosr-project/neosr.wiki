@@ -1,6 +1,7 @@
 # Welcome to the `neosr` wiki!
 
 Articles:
+- [Installation Instructions](https://github.com/muslll/neosr/wiki/Installation-Instructions)
 
 - [Configuration Walkthrough](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough) - main article on how to use `neosr`
 
