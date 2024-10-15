@@ -86,3 +86,16 @@ git pull
 git fetch
 poetry install --sync
 ```
+
+---
+
+## Uninstalling
+
+If you only use poetry for neosr, you can delete all envs at once and deleting caches:
+
+```bash
+poetry env remove --all
+poetry cache clear . --all
+```
+
+You can then delete the neosr directory and it will be fully uninstalled.
