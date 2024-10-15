@@ -148,8 +148,8 @@ log_matrix = false
 batch_matrix = false
 ```
 
-> [!CAUTION]
-> Focal Frequency loss can cause instabilities, in particular at the beginning of training without a pretrained. It is recommended you only enable it at higher iters, with lower learning rates.
+> [!NOTE]
+> Focal Frequency loss can cause instabilities if enabled without using a pretrained model.
 
 ---
 ### `gw_opt`, `gw_loss`
