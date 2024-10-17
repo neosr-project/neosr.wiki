@@ -9,7 +9,7 @@ No. Currently only NVIDIA gpus are supported. There's two reasons for it:
 
 > I'm getting memory issues on windows!
 
-If you are on Windows, increase your page file size: View advanced system settings > Advanced > Performance Settings > Advanced > Change > Uncheck "Automatically manage paging file size for all users". Then set "Custom Size" and choose a high number (>10gb).
+If you are on Windows, increase your page file size: View advanced system settings > Advanced > Performance Settings > Advanced > Change > Uncheck "Automatically manage paging file size for all users". Then set "Custom Size" and choose a high number (>10gb). If you still get issues, try setting [`num_worker_per_gpu`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#num_worker_per_gpu) manually.
 
 > I'm getting NaN during training!
 
