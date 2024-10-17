@@ -27,7 +27,7 @@ dropout = 0.2
 ```
 
 > [!NOTE]
-> The discriminator `ea2fpn` uses learning rate between `5e-4` and `8e-4`, with GAN weight of `0.3`. Different settings may result in incorrect convergence.
+> The discriminator `ea2fpn` uses learning rate of `2e-4` with GAN weight of `0.1`. Different settings may result in incorrect convergence or NaN.
 
 ---
 ### `unet`
