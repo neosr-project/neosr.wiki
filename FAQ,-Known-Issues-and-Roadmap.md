@@ -9,11 +9,11 @@ No. Currently only NVIDIA gpus are supported. There's two reasons for it:
 
 > I'm getting memory issues on windows!
 
-If you are on Windows, increase your page file size: View advanced system settings > Advanced > Performance Settings > Advanced > Change > Uncheck "Automatically manage paging file size for all users". Then set "Custom Size" and choose a high number (>10gb). If you still get issues, try setting [`num_worker_per_gpu`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#num_worker_per_gpu) manually.
+If you are on Windows, increase your page file size: View advanced system settings > Advanced > Performance Settings > Advanced > Change > Uncheck "Automatically manage paging file size for all users". Then set "Custom Size" and choose a high number (>10gb). If you still get issues, try setting [`num_worker_per_gpu`](https://github.com/neosr-project/neosr/wiki/Configuration-Walkthrough#num_worker_per_gpu) manually.
 
 > I'm getting NaN during training!
 
-This could be due to multiple reasons. In general, use the default configuration templates and it should work. If it is not, try changing the discriminator and learning rates. A 'safe' setting is to use [`unet`](https://github.com/muslll/neosr/wiki/Arch%E2%80%90specific-options#unet) with learning rate of `1e-4`. If that doesn't work, try disabling AMP. If you're really stuck, please report it on our [discord](https://discord.gg/NN2HGtJ3d6).
+This could be due to multiple reasons. In general, use the default configuration templates and it should work. If it is not, try changing the discriminator and learning rates. A 'safe' setting is to use [`unet`](https://github.com/neosr-project/neosr/wiki/Arch%E2%80%90specific-options#unet) with learning rate of `1e-4`. If that doesn't work, try disabling AMP. If you're really stuck, please report it on our [discord](https://discord.gg/NN2HGtJ3d6).
 
 # Known Issues
 
