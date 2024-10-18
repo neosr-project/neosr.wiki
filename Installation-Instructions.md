@@ -60,7 +60,7 @@ poetry --version
 Clone the repository and enter the dir:
 
 ```bash
-git clone https://github.com/muslll/neosr
+git clone https://github.com/neosr-project/neosr
 cd neosr
 ```
 
