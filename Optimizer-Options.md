@@ -90,7 +90,7 @@ schedule_free = true
 ```
 
 > [!NOTE]
-> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended. Enabling `ema` is recommended. If you wish to use warmup, do so through the option `warmup_steps` (iters) instead of [`warmup_iter`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#warmup_iter), since the later is implemented outside the optimizer.
+> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended. Enabling `ema` is recommended. If you wish to use warmup, do so through the option `warmup_steps` (iters) instead of [`warmup_iter`](https://github.com/neosr-project/neosr/wiki/Configuration-Walkthrough#warmup_iter), since the later is implemented outside the optimizer.
 
 ---
 ### `Adan_SF`, `adan_sf`
@@ -110,7 +110,7 @@ schedule_free = true
 ```
 
 > [!NOTE]
-> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended. Enabling `ema` is recommended. If you wish to use warmup, do so through the option `warmup_steps` (iters) instead of [`warmup_iter`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#warmup_iter), since the later is implemented outside the optimizer.
+> The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended. Enabling `ema` is recommended. If you wish to use warmup, do so through the option `warmup_steps` (iters) instead of [`warmup_iter`](https://github.com/neosr-project/neosr/wiki/Configuration-Walkthrough#warmup_iter), since the later is implemented outside the optimizer.
 
 ---
 # Sharpness-Aware Minimization
