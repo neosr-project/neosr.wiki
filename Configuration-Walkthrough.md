@@ -1,4 +1,4 @@
-In this document each configuration option for `neosr` will be explained. [Templates](https://github.com/muslll/neosr/tree/master/options) can be used for convenience.
+In this document each configuration option for `neosr` will be explained. [Templates](https://github.com/neosr-project/neosr/tree/master/options) can be used for convenience.
 
 ## Initial Notes
 
@@ -106,7 +106,7 @@ num_gpu = "auto"
 The `use_amp` option enables [Automatic Mixed Precision](https://pytorch.org/blog/accelerating-training-on-nvidia-gpus-with-pytorch-automatic-mixed-precision/) to speed up training. If you are using a GPU with tensor cores (Nvidia Turing or higher), using AMP is recommended. The `bfloat16` option sets the dtype to [BFloat16](https://en.wikipedia.org/wiki/Bfloat16_floating-point_format) instead of the default float16. Using this is recommended if your GPU has support (Nvidia Ampere or higher).
 
 > [!IMPORTANT]
-> Beware AMP can cause loss of precision and **may cause instabilities**. Not all functions are yet implemented in `bfloat16`, so if you find an error while using it, please update to Pytorch Nightly and report on [issues](https://github.com/muslll/neosr/issues).
+> Beware AMP can cause loss of precision and **may cause instabilities**. Not all functions are yet implemented in `bfloat16`, so if you find an error while using it, please update to Pytorch Nightly and report on [issues](https://github.com/neosr-project/neosr/issues).
 
 ```toml
 # Turing or newer
@@ -276,7 +276,7 @@ accumulate = 1
 #### `color = "y"`
 
 The `color` option specifies to convert all dataset images to grayscale. This is only useful if you're training a monochrome model, and should not be on your configuration file at all unless you want your model to generate monochrome images.
-Note: you need to change the [network options](https://github.com/muslll/neosr/wiki/Arch%E2%80%90specific-options) to match the number of channels of your dataset. If you use `color: y`, the number of input and output channels of your network should be set to `1`.
+Note: you need to change the [network options](https://github.com/neosr-project/neosr/wiki/Arch%E2%80%90specific-options) to match the number of channels of your dataset. If you use `color: y`, the number of input and output channels of your network should be set to `1`.
 
 ```toml
 [datasets.train]
@@ -438,7 +438,7 @@ The above option will train the RGT generator with the U-Net discriminator.
 
 > [!IMPORTANT]
 > Some networks have a parameter to specify the upscaling factor. These should be set to the same value as your `scale` option.
-The name of this parameter varies for each arch (`upsampling`, `upscale`, etc), see [arch-specific options](https://github.com/muslll/neosr/wiki/Arch%E2%80%90specific-options). By default, it's will always be set to `4`, so if you're training a 2x model make sure this parameter is the same.
+The name of this parameter varies for each arch (`upsampling`, `upscale`, etc), see [arch-specific options](https://github.com/neosr-project/neosr/wiki/Arch%E2%80%90specific-options). By default, it's will always be set to `4`, so if you're training a 2x model make sure this parameter is the same.
 
 ---
 ## Train
@@ -448,7 +448,7 @@ These options describe the main training options, such as optimizers and losses.
 ---
 ### `eco`, `eco_iters`, `eco_init`
 
-These options specify to enable [ECO](https://github.com/2minkyulee/ECO) (Empirical Centroid-oriented Optimization). This is a strategy to make optimization smoother, by blending LQ/GT with the model's output and gradually decrease such blend. The option `eco` is a *bool* flag that enables or disables it (default: false). `eco_iters` specifies the amount of iters ECO will reach its effect (default: 80000). `eco_init` specifies when ECO should start to take effect (default: 15000). `eco_init` only takes effect if [`pretrain_network_g`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#path) is *None*.
+These options specify to enable [ECO](https://github.com/2minkyulee/ECO) (Empirical Centroid-oriented Optimization). This is a strategy to make optimization smoother, by blending LQ/GT with the model's output and gradually decrease such blend. The option `eco` is a *bool* flag that enables or disables it (default: false). `eco_iters` specifies the amount of iters ECO will reach its effect (default: 80000). `eco_init` specifies when ECO should start to take effect (default: 15000). `eco_init` only takes effect if [`pretrain_network_g`](https://github.com/neosr-project/neosr/wiki/Configuration-Walkthrough#path) is *None*.
 
 ```toml
 [train]
@@ -518,7 +518,7 @@ Gradient Clipping provides more stable training and allows for training with hig
 ---
 ### `optim_g` and `optim_d`
 
-The `optim_` options set the optimizers for the `g`enerator and `d`iscriminator, and their options. For the supported optimizers, see the [`wiki`](https://github.com/muslll/neosr/wiki/Optimizer-Options). For their respective options, see [pytorch documentation](https://pytorch.org/docs/stable/optim.html) and [pytorch-optimizer](https://github.com/kozistr/pytorch_optimizer).
+The `optim_` options set the optimizers for the `g`enerator and `d`iscriminator, and their options. For the supported optimizers, see the [`wiki`](https://github.com/neosr-project/neosr/wiki/Optimizer-Options). For their respective options, see [pytorch documentation](https://pytorch.org/docs/stable/optim.html) and [pytorch-optimizer](https://github.com/kozistr/pytorch_optimizer).
 
 ```toml
 [train.optim_g]
@@ -569,7 +569,7 @@ The setting above will set CosineAnnealing scheduler, reducing learning rate to 
 ---
 ### Losses
 
-For options on all losses, please [read the dedicated wiki page](https://github.com/muslll/neosr/wiki/Losses).
+For options on all losses, please [read the dedicated wiki page](https://github.com/neosr-project/neosr/wiki/Losses).
 
 ---
 ## Logger
