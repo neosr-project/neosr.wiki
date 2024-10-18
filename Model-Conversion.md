@@ -1,9 +1,9 @@
 ## Introduction
 
-In this tutorial we will learn how to convert models using the neosr [`convert.py`](https://github.com/muslll/neosr/blob/master/convert.py) script.
+In this tutorial we will learn how to convert models using the neosr [`convert.py`](https://github.com/neosr-project/neosr/blob/master/convert.py) script.
 
 > [!IMPORTANT]
-> Before starting, make sure you have the [dependencies installed](https://github.com/muslll/neosr?tab=readme-ov-file#installation):
+> Before starting, make sure you have the [dependencies installed](https://github.com/neosr-project/neosr?tab=readme-ov-file#installation):
 >
 > ```
 > pip install onnx onnxruntime-gpu onnxconverter-common onnxsim
@@ -55,13 +55,13 @@ The `--input` argument specifies the output path for the ONNX model. This option
 ---
 #### `-net`, `--network`
 
-The `-net` argument specifies the network which the input model was trained. The network must be [supported by neosr](https://github.com/muslll/neosr?tab=readme-ov-file#supported-archs) (same as [`type`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#network_g-and-network_d)) and have the same hyper-parameters set by default in neosr.
+The `-net` argument specifies the network which the input model was trained. The network must be [supported by neosr](https://github.com/neosr-project/neosr?tab=readme-ov-file#supported-archs) (same as [`type`](https://github.com/neosr-project/neosr/wiki/Configuration-Walkthrough#network_g-and-network_d)) and have the same hyper-parameters set by default in neosr.
 This option is required for conversion.
 
 ---
 #### `-s`, `--scale`
 
-The `-s` argument specifies the upscaling ratio the input model was trained on. This value should be the same as [`scale`](https://github.com/muslll/neosr/wiki/Configuration-Walkthrough#scale). *Default: 4.*
+The `-s` argument specifies the upscaling ratio the input model was trained on. This value should be the same as [`scale`](https://github.com/neosr-project/neosr/wiki/Configuration-Walkthrough#scale). *Default: 4.*
 
 ---
 #### `-static`, `--static`
