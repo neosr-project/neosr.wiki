@@ -66,12 +66,12 @@ This option sets the [Frequency Distribution Loss](https://arxiv.org/abs/2402.18
 ```toml
 [train.fdl_opt]
 type = "fdl_loss"
-model="vgg" # "resnet", "effnet", "inception"
-num_proj=24
+model = "vgg" # "resnet", "effnet", "inception"
+num_proj = 24
 phase_weight = 1.0
 loss_weight = 1.0
-patch_size=5
-stride=1
+patch_size = 5
+stride = 1
 ```
 This loss uses pretrained network features. Possible networks are `"vgg"` (19), `"resnet"` (101), `"effnet"` (efficientnet v1) and `"inception"` (v3). The default value for `num_proj` is set to 24, due to heavy hit on training performance. In the official implementation however, the value 256 is used. You may increase it at the end of a finetuning process to achieve better perceptual quality.
 
