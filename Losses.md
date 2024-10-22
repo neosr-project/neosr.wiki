@@ -58,6 +58,22 @@ This option sets the NCC loss. It uses Normalized [Cross-Correlation](https://en
 type = "ncc_loss"
 loss_weight = 1.0
 ```
+---
+### `fdl_opt`, `fdl_loss`
+
+This option sets the [Frequency Distribution Loss](https://arxiv.org/abs/2402.18192), which is a perceptual loss.
+
+```toml
+[train.fdl_opt]
+type = "fdl_loss"
+model="vgg" # "resnet", "effnet", "inception"
+num_proj=24
+phase_weight = 1.0
+loss_weight = 1.0
+patch_size=5
+stride=1
+```
+This loss uses pretrained network features. Possible networks are `"vgg"` (19), `"resnet"` (101), `"effnet"` (efficientnet v1) and `"inception"` (v3). The default value for `num_proj` is set to 24, due to heavy hit on training performance. In the official implementation however, the value 256 is used. You may increase it at the end of a finetuning process to achieve better perceptual quality.
 
 ---
 ### `perceptual_opt`, `vgg_perceptual_loss`
@@ -204,3 +220,20 @@ cosim = true
 saturation = 1.0
 brightness = 1.0
 ```
+
+---
+### `msswd_opt`, `msswd_loss`
+
+This option sets [Multiscale Sliced Wasserstein Distance](https://arxiv.org/abs/2407.10181) loss. It is a color consistency loss.
+
+```toml
+[train.msswd_opt]
+type = "msswd_loss"
+num_scale = 3
+num_proj = 24
+loss_weight = 1.0
+patch_size = 11
+stride = 1
+c = 3
+```
+The parameters `num_proj` and `num_scale` defaults to 24 and 3, respectively, due to heavy hit on training performance. In the official implementation however, the values 128 and 5 are used. You may increase it at the end of a finetuning process to achieve better perceptual quality.
