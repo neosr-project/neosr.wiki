@@ -84,7 +84,7 @@ This option sets the perceptual loss. It uses the VGG19 network to extract featu
 [train.perceptual_opt]
 type = "vgg_perceptual_loss"
 loss_weight = 1.0
-criterion = "pdl" # "chc"
+criterion = "huber"
 patchloss = true
 ipk = true
 patch_weight = 1.0
@@ -99,8 +99,7 @@ conv4_4 = 1.0
 conv5_4 = 1.0
 ```
 
-Possible values for `criterion` are: `l1`, `l2`, `huber`, `chc` and `pdl`.
-The `pdl` criterion implements ["Projected Distribution Loss"](https://arxiv.org/abs/2012.09289).
+Possible values for `criterion` are: `l1`, `l2`, `huber` and `chc`.
 
 
 The options `patchloss`, `ipk` and `perceptual_patch_weight` specifies to use [Patch Loss](https://github.com/Suanmd/Patch-Loss-for-Super-Resolution). By default, those options are disabled. The option `patchloss` enables Feature Patch Kernel, as described in the [paper](https://www.sciencedirect.com/science/article/pii/S0031320323002108). The option `ipk` enables Image Patch Kernel.
