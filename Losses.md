@@ -72,8 +72,14 @@ phase_weight = 1.0
 loss_weight = 1.0
 patch_size = 5
 stride = 1
+s1_w = 1.0
+s2_w = 1.0
+s3_w = 1.0
+s4_w = 1.0
+s5_w = 1.0
 ```
 This loss uses pretrained network features. Possible networks are `"vgg"` (19), `"resnet"` (101), `"effnet"` (efficientnet v1) and `"inception"` (v3). The default value for `num_proj` is set to 24, due to heavy hit on training performance. In the official implementation however, the value 256 is used. You may increase it at the end of a finetuning process to achieve better perceptual quality.
+The `sx_w` parameters are the weight for each stage (layer) when using VGG.
 
 ---
 ### `perceptual_opt`, `vgg_perceptual_loss`
