@@ -14,6 +14,26 @@ Bellow are all arch-specific options. The values listed here are the defaults. *
 Bellow are supported discriminators and their parameters.
 
 ---
+### `metagan`
+
+```toml
+type = "metagan"
+in_ch = 3,
+n_class = 1
+dims = (48, 96, 192, 288)
+blocks = (3, 3, 9, 3)
+downs = (4, 4, 2, 2)
+se_mode = "SSE"
+mlp_ratio = 2.0
+attention = true
+attn_drop = 0
+proj_drop = 0
+head_dim = 32
+drop = 0.2
+sigmoid = false
+```
+
+---
 ### `ea2fpn`
 
 ```toml
@@ -27,7 +47,7 @@ dropout = 0.2
 ```
 
 > [!NOTE]
-> The discriminator `ea2fpn` uses learning rate of `2e-4` with GAN weight of `0.1`. Different settings may result in incorrect convergence or NaN.
+> The discriminator `ea2fpn` uses learning rate of `1e-4` with GAN weight of `0.1`. Different settings may result in incorrect convergence or NaN.
 
 ---
 ### `unet`
@@ -110,6 +130,22 @@ resi_connection = "1conv"
 
 > [!NOTE]
 > By default, ATD is not fully compatible with original implementation. To make it compatible, use option `norm: true`.
+
+---
+### `cfsr`
+
+```toml
+type = "cfsr"
+in_chans = 3
+embed_dim = 48
+depths = (6, 6)
+dw_size = 9
+mlp_ratio = 2.0
+img_range = 1.0
+upsampler = "pixelshuffledirect"
+mean_norm = false
+```
+
 ---
 ### `compact`
 
