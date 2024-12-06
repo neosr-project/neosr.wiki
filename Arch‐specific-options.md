@@ -617,7 +617,6 @@ type = "eimn"
 #type = "eimn_a"
 #type = "eimn_l"
 embed_dims = 64
-scale = upscale
 depths = 1
 mlp_ratios = 2.66
 drop_rate = 0.0
