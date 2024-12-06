@@ -278,6 +278,36 @@ gc = 32
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
+### `flexnet`, `metaflexnet`
+
+```toml
+type = "flexnet"
+type = "metaflexnet"
+inp_channels = 3
+out_channels = 3
+dim = 64
+num_blocks = (6,6,6,6,6,6)
+window_size = 8
+hidden_rate = 4
+channel_norm = false
+attn_drop = 0
+proj_drop = 0
+pipeline_type = "linear",
+upsampler = "ps"
+flash_attn = true
+```
+
+---
+### `hasn`
+
+```toml
+type = "hasn"
+in_channels = 3
+out_channels = 3
+feature_channels = 52
+```
+
+---
 ### `hat_s`, `hat_m`, `hat_l`
 
 ```toml
@@ -372,6 +402,19 @@ resi_connection = "1conv
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
+### `krgn`
+
+```toml
+type = "krgn"
+n_colors = 3
+n_feats = 64
+n_resgroups = 9
+act = "lrelu"
+rgb_range = 1.0
+dilation = 3
+```
+
+---
 ### `lmlt`, `lmlt_tiny`, `lmlt_large`
 
 ```toml
@@ -444,6 +487,18 @@ block_num = 1
 bias = true
 pe = true
 ffn_bias = true
+```
+
+---
+### `plainusr`, `plainusr_ultra`, `plainusr_large`
+
+```toml
+type = "plainusr"
+type = "plainusr_ultra"
+type = "plainusr_large"
+n_feat = 64
+im_feat = (64, 48, 32)
+attn_feat = 16
 ```
 
 ---
