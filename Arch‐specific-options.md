@@ -187,6 +187,27 @@ upsampler = "pixelshuffle"
 > [!NOTE]
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
+---
+### `dct`
+
+```toml
+type = "dct"
+img_size = 64
+in_chans = 3
+embed_dim = 80
+depth = [20]
+num_heads = [8]
+expansion_factor = 4.0
+qkv_bias = true
+drop_rate = 0
+attn_drop_rate = 0
+drop_path_rate = 0.1
+act_layer = "nn.GELU"
+norm_layer = "nn.LayerNorm"
+img_range = 1.0
+resi_connection = "3conv"
+upsampler = "pixelshuffledirect"
+```
 
 ---
 ### `dctlsa`
@@ -349,6 +370,22 @@ resi_connection = "1conv
 ```
 > [!NOTE]
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
+
+---
+### `lmlt`, `lmlt_tiny`, `lmlt_large`
+
+```toml
+type = "lmlt"
+#type = "lmlt_tiny"
+#type = "lmlt_large"
+dim = 60
+n_blocks = 8
+ffn_scale = 2.0
+window_size = 8
+drop_rate = 0
+attn_drop_rate = 0
+drop_path_rate = 0
+```
 
 ---
 ### `man`, `man_tiny`, `man_light`
