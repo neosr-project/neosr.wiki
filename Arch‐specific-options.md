@@ -18,11 +18,11 @@ Bellow are supported discriminators and their parameters.
 
 ```toml
 type = "metagan"
-in_ch = 3,
+in_ch = 3
 n_class = 1
-dims = (48, 96, 192, 288)
-blocks = (3, 3, 9, 3)
-downs = (4, 4, 2, 2)
+dims = [48, 96, 192, 288]
+blocks = [3, 3, 9, 3]
+downs = [4, 4, 2, 2]
 se_mode = "SSE"
 mlp_ratio = 2.0
 attention = true
