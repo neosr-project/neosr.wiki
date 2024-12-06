@@ -138,7 +138,7 @@ resi_connection = "1conv"
 type = "cfsr"
 in_chans = 3
 embed_dim = 48
-depths = (6, 6)
+depths = [6, 6]
 dw_size = 9
 mlp_ratio = 2.0
 img_range = 1.0
@@ -322,13 +322,13 @@ type = "metaflexnet"
 inp_channels = 3
 out_channels = 3
 dim = 64
-num_blocks = (6,6,6,6,6,6)
+num_blocks = [6,6,6,6,6,6]
 window_size = 8
 hidden_rate = 4
 channel_norm = false
 attn_drop = 0
 proj_drop = 0
-pipeline_type = "linear",
+pipeline_type = "linear"
 upsampler = "ps"
 flash_attn = true
 ```
@@ -533,7 +533,7 @@ type = "plainusr"
 type = "plainusr_ultra"
 type = "plainusr_large"
 n_feat = 64
-im_feat = (64, 48, 32)
+im_feat = [64, 48, 32]
 attn_feat = 16
 ```
 
