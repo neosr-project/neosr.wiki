@@ -207,23 +207,6 @@ meta_info = 'C:\meta_info.txt'
 ```
 
 ---
-#### `io_backend`
-
-The `io_backend` type option has two possible variables: `disk` or `lmdb`. The option "disk" is the default, even if not present in the configuration file. If you're using a folder with images, config should be:
-
-```toml
-[datasets.train.io_backend]
-type = "disk"
-```
-
-Or if you're using LMDB:
-
-```toml
-[datasets.train.io_backend]
-type = "lmdb"
-```
-
----
 #### `patch_size`
 
 The `patch_size` is one of the most important options you have to change. It sets the size that each image will be cropped before being sent to the network. A random area of each image is cropped at every new batch.
@@ -315,11 +298,11 @@ The configuration above will run all 4 augmentations, giving probability 0 to no
 ---
 ### `num_worker_per_gpu`
 
-The `num_worker_per_gpu` option is the number of threads used by the [Pytorch Dataloader](https://pytorch.org/docs/stable/data.html#torch.utils.data.DataLoader). By default, it automatically fetches the maximum amount of workers supported by the system, using python's [`os.sched_setaffinity`](https://docs.python.org/3/library/os.html#os.sched_setaffinity):
+The `num_worker_per_gpu` option is the number of threads used by the [Pytorch Dataloader](https://pytorch.org/docs/stable/data.html#torch.utils.data.DataLoader). By default, it is set to 4. To automatically fetch the maximum amount of workers supported by the system, use the option `"auto"`:
 
 ```toml
 [datasets.train]
-num_worker_per_gpu = 6
+num_worker_per_gpu = "auto"
 ```
 
 ---
