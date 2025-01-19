@@ -498,6 +498,22 @@ conv_ratio = 1.0
 ```
 
 ---
+### `moesr`
+
+```toml
+type = "moesr"
+in_ch = 3
+out_ch = 3
+dim = 64
+n_blocks: int = 9
+n_block: int = 4
+expansion_factor = 2.6
+expansion_msg = 1.5
+upsampler = "pixelshuffledirect"
+upsample_dim = 64
+```
+
+---
 ### `msdan`
 
 ```toml
@@ -578,6 +594,22 @@ dropout = 0.0
 
 > [!NOTE]
 > The generator `realplksr` uses learning rate of `5e-4` or lower. Different settings may result in incorrect convergence or NaN.
+
+---
+### `rcan`
+
+```toml
+[network_g]
+type = "rcan"
+n_resgroups = 10
+n_resblocks = 20
+n_feats = 64
+kernel_size = 3
+reduction = 16
+n_colors = 3
+scale = upscale
+norm = false
+```
 
 ---
 ### `rgt`, `rgt_s`
