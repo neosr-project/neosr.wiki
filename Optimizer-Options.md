@@ -133,7 +133,6 @@ warmup_steps = 1600
 r = 0.0
 weight_lr_power = 2.0
 gradient_clip_val = 0.1
-betas = None
 split = false
 foreach = true
 mars = false
