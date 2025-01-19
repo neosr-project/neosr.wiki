@@ -1,6 +1,6 @@
 ## NVIDIA Drivers
 
-Install the latest proprietary NVIDIA drivers. The minimum supported CUDA version on neosr will always be the same as [Pytorch's latest release](https://pytorch.org/get-started/locally/).
+Install the latest proprietary NVIDIA drivers. The minimum supported CUDA version on neosr will always be the same as [Pytorch's latest stable release](https://pytorch.org/get-started/locally/).
 
 #### Windows
 
@@ -16,86 +16,53 @@ The package `cuda-toolkit` is recommended as well. The `open-dkms` versions of t
 
 ---
 
-## Python and Git
+## Install scripts
 
-Install Python and Git. `neosr` supports Python 3.12, other versions are not recommended or supported.
+To make installation easier, neosr has installation scripts that setup everything you need in a single command.
 
-#### Windows
-
-Use `winget` through PowerShell:
-```powershell
-winget install Python.Python.3.12 Git.Git
+#### Windows:
+Open a powershell terminal and paste:
+```ps1
+powershell -ExecutionPolicy ByPass -c "irm https://raw.githubusercontent.com/neosr-project/neosr/refs/heads/master/install_windows.ps1 | iex"
+```
+#### Linux:
+Open a terminal and paste:
+```bash
+curl -LsSf https://raw.githubusercontent.com/neosr-project/neosr/refs/heads/master/install_linux.sh | sh
 ```
 
-#### Linux-based systems
+## Manual Installation
 
-Use your package manager. After installing, make sure your default `python` PATH leads to version 3.12. You can ensure that by using `update-alternatives`:
-
-```bash
-update-alternatives --install /usr/bin/python python /usr/bin/python3.12 1
-update-alternatives --config python
+If you prefer not to use the installation scripts, manually installing is easy.
+- Use `git` to clone the neosr repository:
 ```
-
----
-
-## Poetry:
-
-Install [Poetry](https://python-poetry.org/docs/#installation). This step is OS-independent:
-
-```bash
-pip install pipx
-pipx install poetry
-pipx ensurepath
-```
-
-Verify the installation by checking poetry version:
-```bash
-poetry --version
-```
-
----
-
-## Clone and Install `neosr`
-
-Clone the repository and enter the dir:
-
-```bash
 git clone https://github.com/neosr-project/neosr
+```
+- [Install `uv`](https://docs.astral.sh/uv/getting-started/installation/) by using the recommended command in their website.
+
+- Go to the neosr folder and run:
+```
 cd neosr
+uv cache clean
+uv sync
 ```
 
-Install `neosr` through poetry:
+- Make aliases for each neosr command (optional). Example (linux):
 
-```bash
-poetry install --sync
 ```
-
-Poetry will install all dependencies based on the pyproject and poetry.lock, making the env not only isolated but also reproducible.
-
-> [!NOTE]
-> You should use `poetry shell` on the neosr directory to enter the env before training.
-
----
-
-## Updating `neosr`
-
-Use git and poetry to update `neosr`:
-
-```bash
-git pull
-git fetch
-poetry install --sync
+alias neosr-train='uv run --isolated train.py -opt'
+alias neosr-test='uv run --isolated test.py -opt'
+alias neosr-convert='uv run --isolated convert.py'
+alias neosr-update='git pull --autostash && uv sync'
 ```
-
----
 
 ## Uninstalling
 
-If you only use poetry for neosr, you can delete all envs at once and deleting caches:
+If you only use `uv` for neosr, you can run the following commands to uninstall neosr completely:
 
 ```bash
-poetry env remove --all
-poetry cache clear . --all
+uv cache clean
+rm -r "$(uv python dir)"
+rm -r "$(uv tool dir)"
+rm -rf neosr/
 ```
-
-You can then delete the neosr directory and it will be fully uninstalled.
