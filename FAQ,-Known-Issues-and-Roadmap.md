@@ -7,6 +7,11 @@ No. Currently only NVIDIA gpus are supported. There's two reasons for it:
 - ROCm support is very limited at the moment, only Linux works somewhat and on few gpus.
 - I don't have one of the supported gpus to test if neosr is running correctly.
 
+> Does neosr support DDP (distributed training)?
+
+Maybe. I currently don't have multiple GPUs for testing the DDP code, so it may or may not work.
+If you'd like to help testing, please send error traces in issues or on discord, it will be very helpful.
+
 > I'm getting memory issues on windows!
 
 If you are on Windows, increase your page file size: View advanced system settings > Advanced > Performance Settings > Advanced > Change > Uncheck "Automatically manage paging file size for all users". Then set "Custom Size" and choose a high number (>10gb). If you still get issues, try setting [`num_worker_per_gpu`](https://github.com/neosr-project/neosr/wiki/Configuration-Walkthrough#num_worker_per_gpu) manually.
