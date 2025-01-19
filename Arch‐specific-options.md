@@ -505,8 +505,8 @@ type = "moesr"
 in_ch = 3
 out_ch = 3
 dim = 64
-n_blocks: int = 9
-n_block: int = 4
+n_blocks = 9
+n_block = 4
 expansion_factor = 2.6
 expansion_msg = 1.5
 upsampler = "pixelshuffledirect"
@@ -607,7 +607,6 @@ n_feats = 64
 kernel_size = 3
 reduction = 16
 n_colors = 3
-scale = upscale
 norm = false
 ```
 
