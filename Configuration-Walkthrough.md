@@ -10,11 +10,7 @@ dataroot_gt = 'C:\My_Images_Folder\gt\' # notice the single-quote '
 dataroot_lq = 'C:\My_Images_Folder\lq\'
 ```
 
-- Avoid special characters in both your paths and on filenames. Although parsing UTF-8 isn't a problem in most cases, it can still potentially cause problems. If you must use special characters and you're having issues, initialize python in utf-8 mode: 
-
-```bash
-python -X utf8 train.py -opt config.toml
-```
+- Avoid special characters in both your paths and on filenames. Although parsing UTF-8 isn't a problem in most cases, it can still potentially cause problems.
 
 - Prefer full paths over of relative paths. Both can be used, but full paths avoids user confusion.
 
