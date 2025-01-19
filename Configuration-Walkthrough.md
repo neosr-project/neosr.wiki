@@ -631,13 +631,13 @@ The above option will set up distributed training using the nvidia [`nccl`](http
 You can also launch training with [`slurm`](https://slurm.schedmd.com/overview.html) by passing a command line argument:
 
 ```bash
-pytorch train.py --launcher slurm -opt options.yml
+neosr-train options.yml --launcher slurm
 ```
 
 Or through pytorch:
 
 ```bash
-python -m torch.distributed.launch --nproc_per_node=8 --master_port=29500 train.py -opt config.toml --launcher pytorch
+uv run python -m torch.distributed.launch --nproc_per_node=8 --master_port=29500 train.py -opt config.toml --launcher pytorch
 ```
 
 > [!NOTE]
