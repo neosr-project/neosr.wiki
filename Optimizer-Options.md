@@ -113,6 +113,39 @@ schedule_free = true
 > The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended. Enabling `ema` is recommended. If you wish to use warmup, do so through the option `warmup_steps` (iters) instead of [`warmup_iter`](https://github.com/neosr-project/neosr/wiki/Configuration-Walkthrough#warmup_iter), since the later is implemented outside the optimizer.
 
 ---
+### `SOAP_SF`, `soap_sf`
+
+```toml
+[train.optim_g]
+type = "soap_sf"
+lr = 1e-3
+beta = 0.9
+beta2_scale = 0.8
+eps = 1e-8
+weight_decay = 0.01
+precondition_frequency = 10
+max_precond_dim = 2048
+merge_dims = true
+precondition_1d = false
+normalize_grads = false
+correct_bias = true
+warmup_steps = 1600
+r = 0.0
+weight_lr_power = 2.0
+gradient_clip_val = 0.1
+betas = [None, None]
+split = false
+foreach = true
+mars = false
+caution = false
+mars_gamma = 0.0025
+schedule_free = true
+```
+
+> [!NOTE]
+> Recommended learning rate of `1e-3` for generator and `1e-4` for discriminator. The parameter `schedule_free` MUST be in the configuration file for this optimizer to work as intended. Enabling `ema` is recommended. If you wish to use warmup, do so through the option `warmup_steps` (iters) instead of [`warmup_iter`](https://github.com/neosr-project/neosr/wiki/Configuration-Walkthrough#warmup_iter), since the later is implemented outside the optimizer.
+
+---
 # Sharpness-Aware Minimization
 
 ### `fsam`
