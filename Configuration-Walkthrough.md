@@ -23,22 +23,12 @@ dataroot_lq = 'C:\My_Images_Folder\lq\'
 This section describes the relevant launch options.
 
 ---
-#### `-opt`
-
-The `-opt` argument specifies the configuration file. It must be in TOML format.
-
-```bash
-python train.py -opt config.toml
-```
-This option is required.
-
----
 #### `--auto_resume`
 
 The `--auto_resume` argument will resume training if the `name` option in your config file corresponds to an existing folder in `/experiments` and if a model is found under the `/experiments/model_name/models/` folder.
 
 ```bash
-python train.py --auto_resume -opt config.toml
+neosr-train config.toml --auto_resume
 ```
 
 ---
@@ -48,7 +38,7 @@ The `--launcher` argument specifies the job launcher. This is only useful if you
 Possible options are `none`, `pytorch` and `slurm`. See the [distributed training](#distributed-training) section for more information.
 
 ```bash
-python -m torch.distributed.launch --nproc_per_node=8 --master_port=29500 train.py -opt config.toml --launcher pytorch
+uv run python -m torch.distributed.launch --nproc_per_node=8 --master_port=29500 train.py -opt config.toml --launcher pytorch
 ```
 
 > [!NOTE]
