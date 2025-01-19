@@ -119,6 +119,8 @@ schedule_free = true
 [train.optim_g]
 type = "soap_sf"
 lr = 1e-3
+schedule_free = true
+warmup_steps = 1600
 beta = 0.9
 beta2_scale = 0.8
 eps = 1e-8
@@ -129,7 +131,6 @@ merge_dims = true
 precondition_1d = false
 normalize_grads = false
 correct_bias = true
-warmup_steps = 1600
 r = 0.0
 weight_lr_power = 2.0
 gradient_clip_val = 0.1
