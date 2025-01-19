@@ -321,7 +321,7 @@ dataset_enlarge_ratio = 10
 This section describes the options within `[datasets.val]` and `[val]`.
 
 > [!IMPORTANT]
-> By default. validation doesn't tile the inputs. This means if your val images have large resolution, you might run out of VRAM while validation is running. For this reason, it is recommended that you tile all your validation images to smaller resolutions (such as 256x256 or 512x512) before starting training. Alternatively, use the `tile` option as mentioned bellow.
+> By default, validation doesn't tile the inputs. This means if your val images have large resolution, you might run out of VRAM while validation is running. For this reason, it is recommended that you tile all your validation images to smaller resolutions (such as 256x256 or 512x512) before starting training. Alternatively, use the `tile` option as mentioned bellow.
 
 The validation options, when enabled, will automatically run your model in a folder of images every time the `val_freq` iter is reached.
 For example:
@@ -336,7 +336,7 @@ val_freq = 1000
 ```
 
 The configuration above will perform inference on the `dataroot_lq` folder whenever it reaches 1000 iterations (`val_freq: 1000`) and save the images at the `visualization/` folder of your model.
-Alternatively, you can use a paired validation set (both GT and LQ) and calculate metrics such as PSNR and SSIM:
+Alternatively, you can use a paired validation set (both GT and LQ) and calculate metrics such as PSNR, SSIM and DISTS:
 
 ```toml
 [datasets.val]
@@ -348,16 +348,17 @@ dataroot_lq = "/folder/path/lq/"
 [val]
 val_freq = 1000
 tile = 200
+save_lq = false
 [val.metrics.psnr]
 type = "calculate_psnr"
-[val.metrics.psnr]
+[val.metrics.ssim]
 type = "calculate_ssim"
-[val.metrics.psnr]
+[val.metrics.dists]
 type = "calculate_dists"
 better = "lower"
 ```
 
-The option `tile` sets the number of tiles each image will be cut to during validation. This might prevent out of memory errors. The option `save_img` defaults to True, but when set to False, validation will run and metrics will be shown in the log, however the images won't be saved.
+The option `tile` sets the number of tiles each image will be cut to during validation. This prevents out of memory errors, at the expense of slower validation inference. The option `save_img` defaults to True, but when set to False, validation will run and metrics will be shown in the log, however the images won't be saved. The option `save_lq` defaults to True, and will copy the original LQ validation images into the val folder, for easier comparisons.
 Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, and/or with `tensorboard` or `wandb` (see Logger options below), as well as printed on the terminal.
 
 ---
