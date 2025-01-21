@@ -139,7 +139,6 @@ foreach = true
 mars = false
 caution = false
 mars_gamma = 0.0025
-schedule_free = true
 ```
 
 > [!NOTE]
