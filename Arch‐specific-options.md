@@ -576,12 +576,13 @@ with_idt = false
 > The generator `plksr` uses learning rate of `5e-4` or lower. Different settings may result in incorrect convergence or NaN.
 
 ---
-### `realplksr`, `realplksr_s`
+### `realplksr`, `realplksr_s`, `realplksr_l`
 
 ```toml
 [network_g]
 type = "realplksr"
 #type = "realplksr_s"
+#type = "realplksr_l"
 dysample = false
 dim = 64
 n_blocks = 28
