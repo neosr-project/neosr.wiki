@@ -586,7 +586,7 @@ The above option will save models and state at every 1k iter count.
 ---
 ### `use_tb_logger`, `save_tb_img` and `wandb`
 
-This option enables to use [`tensorboard`](https://www.tensorflow.org/tensorboard/). A folder will be created inside `experiments/` containing files needed to initialize tensorboard.
+This option enables to use [`tensorboard`](https://www.tensorflow.org/tensorboard/). A folder will be created inside `experiments/tb_logger/` containing files needed to initialize tensorboard.
 
 ```toml
 [logger]
@@ -596,8 +596,11 @@ save_tb_img = true
 
 The option `save_tb_img` saves the validation images to tensorboard. Note: tensorboard initialization can be slow and log could get big when `save_tb_img` is enabled.
 
-
-For details on using tensorboard, see the [documentation](https://www.tensorflow.org/tensorboard/).
+For starting tensorboard, use the following command:
+```bash
+uv run tensorboard --logdir tb_logger/
+```
+It will open a localhost server (usually on port 6006), which you can then open on any browser. For more details on using tensorboard, see the [documentation](https://www.tensorflow.org/tensorboard/).
 
 Alternatively, you can use [`wandb`](https://wandb.ai/) by using the following option:
 
