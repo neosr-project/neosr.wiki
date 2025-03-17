@@ -486,6 +486,16 @@ grad_clip = false
 Gradient Clipping provides more stable training and allows for training with higher learning rates.
 
 ---
+### `clamp`
+
+This option disables image input clamping to 0-1 range. By default, `clamp` is enabled.
+
+```toml
+[train]
+clamp = false
+```
+
+---
 ### `optim_g` and `optim_d`
 
 The `optim_` options set the optimizers for the `g`enerator and `d`iscriminator, and their options. For the supported optimizers, see the [`wiki`](https://github.com/neosr-project/neosr/wiki/Optimizer-Options). For their respective options, see [pytorch documentation](https://pytorch.org/docs/stable/optim.html) and [pytorch-optimizer](https://github.com/kozistr/pytorch_optimizer).
