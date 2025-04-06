@@ -504,20 +504,18 @@ res_scale = 1.0
 ```
 
 ---
-### `mosr`, `mosr_t`
+### `mosrv2`
 
 ```toml
-type = "mosr"
-#type = "mosr_t"
+type = "mosrv2"
 in_ch = 3
-out_ch = 3
+scale = 4
 n_block = 24
 dim = 64
-upsampler = "ps" # "gps" "dys"
-drop_path = 0.0
-kernel_size = 7
+upsampler = "pixelshuffledirect", # "conv", "pixelshuffle", "nearest+conv", "dysample
 expansion_ratio = 1.5
-conv_ratio = 1.0
+mid_dim = 32
+unshuffle_mod = true
 ```
 
 ---
