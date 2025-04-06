@@ -91,7 +91,6 @@ The `-fp16` argument specifies to convert the full-precision model to half-preci
 The `-optimize` argument specifies to optimize the fp32 model (and fp16, if set) using [ONNX Optimizer](https://github.com/onnx/optimizer) in [`EXTENDED`](https://onnxruntime.ai/docs/performance/model-optimizations/graph-optimizations.html#levels) level. This is usually a safe and relatively fast optimization. *Default: False*
 
 ---
-#### `-fulloptimization`, `--fulloptimization`
+#### `-prune`
 
-The `-fulloptimization` argument specifies to run [`onnxsim`](https://github.com/daquexian/onnx-simplifier) on the fp32 model (and fp16, if set). This is a costly operation and can take many minutes or hours, if the network is complex. *Default: False*
-
+Runs reparametrization code when the network supports it.
