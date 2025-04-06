@@ -66,20 +66,30 @@ This option sets the [Frequency Distribution Loss](https://arxiv.org/abs/2402.18
 ```toml
 [train.fdl_opt]
 type = "fdl_loss"
-model = "vgg" # "resnet", "effnet", "inception"
+model = "dinov2" # "vgg", "resnet", "effnet"
 num_proj = 24
 phase_weight = 1.0
 loss_weight = 1.0
-patch_size = 5
+patch_size = 4
 stride = 1
-s1_w = 1.0
-s2_w = 1.0
-s3_w = 1.0
-s4_w = 1.0
-s5_w = 1.0
+#vgg_weights = None
+#dino_layers = None
+#dino_weights = None
 ```
-This loss uses pretrained network features. Possible networks are `"vgg"` (19), `"resnet"` (101), `"effnet"` (efficientnet v1) and `"inception"` (v3). The default value for `num_proj` is set to 24, due to heavy hit on training performance. In the official implementation however, the value 256 is used. You may increase it at the end of a finetuning process to achieve better perceptual quality.
-The `sx_w` parameters are the weight for each stage (layer) when using VGG.
+This loss uses pretrained network features. Possible networks are `"dinov2"`, `"vgg"` (19), `"resnet"` (101) and `"effnet"` (efficientnet v1). The default value for `num_proj` is set to 24, due to heavy hit on training performance. In the official implementation however, the value 256 is used. You may increase it at the end of a finetuning process to achieve better perceptual quality.
+The `*_weights` parameters are the weight for each stage (layer) when using VGG or DINOv2 backends. For `vgg_weights` it must be a list of 5 float values (for each layer), while for DINOv2 it must be a list of maximum 11 values, where the weights corresponds to each layer in order. For example, the default values are:
+
+```toml
+```toml
+[train.fdl_opt]
+type = "fdl_loss"
+vgg_weights = [0.5, 0.5, 1.0, 1.0, 1.0]
+dino_layers = [0, 1, 2, 3, 4, 5, 6, 7]
+dino_weights = [1.0, 0.5, 0.5, 1.0, 0.5, 0.5, 1.0, 0.1]
+# layer 1 of dinov2 will be weighted at 0.5 (half) in this example
+# layer 7 will be weighted 0.1
+# avoid increasing the weight above 1.0
+```
 
 ---
 ### `perceptual_opt`, `vgg_perceptual_loss`
