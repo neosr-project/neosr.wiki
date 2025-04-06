@@ -342,10 +342,12 @@ type = "calculate_ssim"
 [val.metrics.dists]
 type = "calculate_dists"
 better = "lower"
+[val.metrics.topiq]
+type = "calculate_topiq"
 ```
 
 The option `tile` sets the number of tiles each image will be cut to during validation. This prevents out of memory errors, at the expense of slower validation inference. The option `save_img` defaults to True, but when set to False, validation will run and metrics will be shown in the log, however the images won't be saved. The option `save_lq` defaults to True, and will copy the original LQ validation images into the val folder, for easier comparisons.
-Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, and/or with `tensorboard` or `wandb` (see Logger options below), as well as printed on the terminal.
+Validation results are saved in `experiments/model_name/visualization/`. The metric value can be seen on the training log file, and/or with `tensorboard` or `wandb` (see Logger options below), as well as printed on the terminal. Currently supported metrics are PSNR, SSIM, [DISTS](https://github.com/dingkeyan93/DISTS) and [TOPIQ](https://github.com/chaofengc/IQA-PyTorch).
 
 ---
 ## `path`
