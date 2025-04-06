@@ -101,6 +101,29 @@ use_sn = true
 Bellow are supported generators and their parameters.
 
 ---
+### `asid`, `asid_d8`
+
+```toml
+[network_g]
+type = "asid"
+#type = "asid_d8"
+num_in_ch = 3
+num_out_ch = 3
+num_feat = 48
+res_num = 3
+block_num = 1
+window_size = 8
+flash_attn = true
+d8 = false
+pe = false
+bias = true
+drop = 0.0
+```
+
+> [!NOTE]
+> ASID is not fully compatible with original implementation.
+
+---
 ### `atd`, `atd_light`
 
 ```toml
