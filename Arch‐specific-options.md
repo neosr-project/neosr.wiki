@@ -337,6 +337,29 @@ gc = 32
 > `rgb_mean` has been modified to neutral values, to improve stability. If inference is done using ImageNet values, it may cause different results.
 
 ---
+### `esc`, `esc_light`, `esc_large`, `esc_fp`
+
+```toml
+[network_g]
+type = "esc"
+#type = `esc_light`
+#type = `esc_large`
+#type = `esc_fp`
+dim = 64
+pdim = 16
+kernel_size = 13
+n_blocks = 5
+conv_blocks = 5
+window_size = 32
+num_heads = 4
+exp_ratio = 1.25
+attn_type = "sdpa" # "flex", "naive"
+is_fp = false
+use_dysample = true
+realsr = true
+```
+
+---
 ### `flexnet`, `metaflexnet`
 
 ```toml
