@@ -80,7 +80,6 @@ This loss uses pretrained network features. Possible networks are `"dinov2"`, `"
 The `*_weights` parameters are the weight for each stage (layer) when using VGG or DINOv2 backends. For `vgg_weights` it must be a list of 5 float values (for each layer), while for DINOv2 it must be a list of maximum 11 values, where the weights corresponds to each layer in order. For example, the default values are:
 
 ```toml
-```toml
 [train.fdl_opt]
 type = "fdl_loss"
 vgg_weights = [0.5, 0.5, 1.0, 1.0, 1.0]
