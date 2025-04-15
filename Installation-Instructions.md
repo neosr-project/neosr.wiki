@@ -41,7 +41,7 @@ git clone https://github.com/neosr-project/neosr
 - [Install `uv`](https://docs.astral.sh/uv/getting-started/installation/) by using the recommended command in their website.
 
 > [!NOTE]
-> If you're force to use an older driver (such as in a cloud env), you have to modify the [pyproject.toml](https://github.com/neosr-project/neosr/blob/master/pyproject.toml#L49) to use a version of pytorch compiled for older CUDA versions, before doing this next step.
+> If you're forced to use an older driver (such as in a cloud env), you have to modify the [pyproject.toml](https://github.com/neosr-project/neosr/blob/master/pyproject.toml#L49) to use a version of pytorch compiled for older CUDA versions, before doing this next step.
 
 - Go to the neosr folder and run:
 ```
